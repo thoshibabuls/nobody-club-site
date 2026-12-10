@@ -1,0 +1,520 @@
+/* The Nobody Club, site v4: everything that moves or answers. Plain JavaScript, no libraries, loaded with defer.
+   Each part looks for its own markup first, so one file serves every page and does nothing where its markup is absent.
+   Carried over from v3: toast, dates, calendar, share, WhatsApp, forms with the email fallback, Wear orders, the Story
+   card, the Roulette poll, the Directory and Watch data blocks, the scroll-lit words. New in v4: the how-it-works
+   steps, the title cards, the Watch screen, the turning print, the listing preview and what happens after Join. */
+(() => {
+  'use strict';
+  const d = document, root = d.documentElement;
+  const $ = (s, r = d) => r.querySelector(s);
+  const $$ = (s, r = d) => Array.from(r.querySelectorAll(s));
+  const C = Object.assign({ siteUrl: '', email: 'hello@thenobodyclub.com', instagram: 'https://www.instagram.com/thenobodyclubhyd/', whatsapp: '', formEndpoint: '' }, window.NC_CONFIG || {});
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => RM.matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  /* Titles and names in Telugu, Devanagari or Urdu script get the right lang attribute (line height and fonts follow it). */
+  const langOf = s => /[ఀ-౿]/.test(s) ? 'te' : /[ऀ-ॿ]/.test(s) ? 'hi' : /[؀-ۿ]/.test(s) ? 'ur' : '';
+  const L = s => { const l = langOf(s || ''); return l ? ' lang="' + l + '"' : ''; };
+  const json = id => { const el = d.getElementById(id); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { console.warn('The Nobody Club: could not read #' + id, e); return null; } };
+
+  root.classList.add('js');
+  d.addEventListener('touchstart', () => {}, { passive: true });
+
+  /* ---------- Toast ---------- */
+  const tst = $('#toast'); let tid = 0;
+  const toast = msg => { if (!tst) return; tst.textContent = msg; tst.classList.add('on'); clearTimeout(tid); tid = setTimeout(() => tst.classList.remove('on'), 3600); };
+
+  /* ---------- Home: the frames come up once; drop the class afterwards so a later visit in the session stays still ---------- */
+  if (root.classList.contains('first-look')) setTimeout(() => root.classList.remove('first-look'), 2000);
+
+  /* ---------- v7: a dated link hides itself once its date has passed (Home's next-up ticket) ---------- */
+  $$('[data-until]').forEach(el => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.getAttribute('data-until') || ''); if (m && new Date(+m[1], +m[2] - 1, +m[3] + 1) <= new Date()) el.hidden = true; });
+
+  /* ---------- v7: Home's fan follows a mouse in depth ----------
+     One pointermove handler on the hero, written once per frame: --mx and --my (-1 to 1) on the fan; each card's --depth scales the move.
+     Mouse only, and never with reduced motion; leaving the hero eases the cards home through their own transition. */
+  const fanEl = $('.fan'), heroEl = fanEl && fanEl.closest('.hero5');
+  if (heroEl && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced()) {
+    let fx = 0, fy = 0, raf = 0;
+    const paint = () => { raf = 0; fanEl.style.setProperty('--mx', fx.toFixed(3)); fanEl.style.setProperty('--my', fy.toFixed(3)); };
+    heroEl.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = heroEl.getBoundingClientRect();
+      fx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); fy = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    heroEl.addEventListener('pointerleave', () => { fx = 0; fy = 0; if (!raf) raf = requestAnimationFrame(paint); });
+  }
+
+  /* ---------- Scroll-lit words (v3's closing lines) ----------
+     The whole sentence stays in a visually hidden span for screen readers; an aria-hidden copy is split into words.
+     Each word gets its index (--i) and the line its count (--n): the CSS offsets each word's range on one shared
+     view timeline, so the words light one after another. Whitespace runs are kept exactly (a no-break space stays one). */
+  if (window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()') && !reduced()) {
+    $$('[data-words]').forEach(el => {
+      /* Plain text only: an element holding a link or emphasis is left whole, so its markup is never flattened (scroll-scrubbed-word-reveal). */
+      if (el.children.length || el.closest('[data-no-split]')) return;
+      const text = el.textContent.trim(), parts = text.split(/(\s+)/).filter(Boolean);
+      const vis = d.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+      let i = 0;
+      parts.forEach(p => {
+        if (/^\s+$/.test(p)) { vis.append(p); return; }
+        const s = d.createElement('span'); s.className = 'w'; s.textContent = p; s.style.setProperty('--i', i++); vis.append(s);
+      });
+      el.style.setProperty('--n', Math.max(1, i - 1));
+      const sr = d.createElement('span'); sr.className = 'vh'; sr.textContent = text;
+      el.replaceChildren(sr, vis);
+    });
+  }
+
+  /* Every step sequence is the light track (v7.css .trk): CSS view timelines, no script. */
+
+  /* ---------- v8: moving pictures ----------
+     Home's centre card, one tile in the photo band and the Directory's first stage each hold a short muted clip (5 s or less).
+     Each plays once, from its poster (its own first frame), when at least 60% of it is on screen, and then rests on its last frame:
+     no loop, so nothing moves for more than five seconds (WCAG 2.2.2). preload="none" means nothing downloads before that moment.
+     Never with reduced motion or Save-Data; then the poster simply stays. data-delay lets the hero clip wait for the first deal. */
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const clips = $$('video[data-once]');
+  if (clips.length && !reduced() && !saveData && 'IntersectionObserver' in window) {
+    const start = v => { v.muted = true; v.playsInline = true; const p = v.play(); if (p && p.catch) p.catch(() => { /* autoplay refused: the poster stays */ }); };
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const v = e.target; vio.unobserve(v);
+      const wait = +v.getAttribute('data-delay') || 0;
+      if (wait) setTimeout(() => start(v), wait); else start(v);
+    }), { threshold: .6 });
+    clips.forEach(v => vio.observe(v));
+  }
+
+  /* ---------- Photographs fade in once decoded (v6) ----------
+     Only lazy pictures that have not arrived yet. Without this script, or under reduced motion, they simply appear. A broken one is shown as is. */
+  if (!reduced()) $$('img[loading="lazy"]').forEach(img => {
+    if (img.complete) return;
+    img.classList.add('ph-wait');
+    img.addEventListener('load', () => { img.classList.remove('ph-wait'); img.classList.add('ph-in'); }, { once: true });
+    img.addEventListener('error', () => img.classList.remove('ph-wait'), { once: true });
+  });
+
+  /* ---------- Footer: an opened credits list may outgrow the screen, so the footer stops waiting underneath while it is open ---------- */
+  $$('.foot-cr').forEach(dt => dt.addEventListener('toggle', () => { const f = dt.closest('.foot'); if (f) f.classList.toggle('open', dt.open); }));
+
+  /* ---------- Photo strips (v6): a mouse can drag them; buttons step them; touch keeps native scrolling ----------
+     A drag longer than 6 px swallows the click that ends it, so dragging the Watch frames never also picks one.
+     The buttons know the ends from an IntersectionObserver on the first and last picture (no scroll listener, pack §6.6). */
+  const ICON = { '-1': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg>', '1': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>' };
+  $$('.strip').forEach(strip => {
+    const items = $$(':scope > li', strip);
+    if (items.length < 2) return;
+    const sec = strip.closest('section'), h = sec && $('h2', sec), what = h ? h.textContent.trim().toLowerCase() : 'photographs';
+    const ctl = d.createElement('div'); ctl.className = 'strip-ctl';
+    ctl.innerHTML = ['-1', '1'].map(k => '<button class="sbtn" type="button" data-step-by="' + k + '" aria-label="' + (k === '1' ? 'Next' : 'Previous') + ' photographs: ' + esc(what) + '">' + ICON[k] + '</button>').join('');
+    strip.after(ctl);
+    const [pb, nb] = $$('button', ctl);
+    /* aria-disabled, not disabled: a disabled button drops keyboard focus to the page when the strip reaches its end */
+    const off = (b, v) => b.setAttribute('aria-disabled', v ? 'true' : 'false');
+    off(pb, true); off(nb, false);
+    /* A second press during the glide steps on from where the first was heading, not from the half-way scroll position */
+    let aim = null, aimT = 0;
+    const go = dir => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      aim = Math.max(0, Math.min(max, (aim === null ? strip.scrollLeft : aim) + dir * strip.clientWidth * .8));
+      strip.scrollTo({ left: aim, behavior: reduced() ? 'auto' : 'smooth' });
+      clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 900);
+    };
+    strip.addEventListener('scrollend', () => { aim = null; });
+    ctl.addEventListener('click', e => { const b = e.target.closest('[data-step-by]'); if (b && b.getAttribute('aria-disabled') !== 'true') go(+b.getAttribute('data-step-by')); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { off(e.target === items[0] ? pb : nb, e.intersectionRatio > .95); }), { root: strip, threshold: [0, .5, .96, 1] });
+      io.observe(items[0]); io.observe(items[items.length - 1]);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(() => { ctl.hidden = strip.scrollWidth <= strip.clientWidth + 4; }).observe(strip);
+    /* Mouse drag */
+    let id = null, x0 = 0, s0 = 0, moved = false, snapT = 0;
+    strip.addEventListener('dragstart', e => e.preventDefault());
+    strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; id = e.pointerId; x0 = e.clientX; s0 = strip.scrollLeft; moved = false; aim = null; clearTimeout(snapT); });
+    strip.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 6) { moved = true; try { strip.setPointerCapture(id); } catch (x) { /* released */ } strip.classList.add('grabbing'); }
+      if (moved) strip.scrollLeft = s0 - dx;
+    });
+    const end = e => {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (!moved) return;
+      /* Settle on the nearest picture, then hand snapping back to CSS */
+      const pad = parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0;
+      let best = 0, dist = Infinity;
+      items.forEach(li => { const t = li.offsetLeft - pad; const dd = Math.abs(t - strip.scrollLeft); if (dd < dist) { dist = dd; best = t; } }); /* .strip is position: relative, so offsetLeft is measured inside it */
+      strip.scrollTo({ left: best, behavior: reduced() ? 'auto' : 'smooth' });
+      snapT = setTimeout(() => strip.classList.remove('grabbing'), reduced() ? 0 : 420);
+    };
+    strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
+    strip.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
+
+  /* ---------- Dates: past things move to Past by themselves (v3) ---------- */
+  const day = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const isPast = el => { const t = day(el.getAttribute('data-date')); return !!t && t < today; };
+  $$('[data-upcoming]').forEach(list => {
+    const sec = list.closest('section') || d.body;
+    const pastList = $('[data-past]', sec), pastH = $('[data-past-h]', sec), none = $('[data-none]', sec);
+    $$('.tk[data-date]', list).filter(isPast).forEach(ev => {
+      $$('[data-upcoming-only]', ev).forEach(x => { x.hidden = true; });
+      if (pastList) { pastList.append(ev); pastList.hidden = false; if (pastH) pastH.hidden = false; } else ev.remove();
+    });
+    if (none && !$('.tk', list)) none.hidden = false;
+  });
+  $$('[data-board-next]').forEach(el => { const t = d.getElementById(el.getAttribute('data-board-next')); if (t && isPast(t)) el.textContent = 'Nothing else is on right now'; });
+
+  /* ---------- Add to calendar: an all-day .ics file (v3) ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = t => t.getFullYear() + pad(t.getMonth() + 1) + pad(t.getDate());
+  const icsText = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const fold = line => { const out = []; let rest = line; while (rest.length > 73) { out.push(rest.slice(0, 73)); rest = rest.slice(73); } out.push(rest); return out.join('\r\n '); };
+  $$('[data-ics]').forEach(b => b.addEventListener('click', () => {
+    const ev = b.closest('[data-title]'); if (!ev) return;
+    const start = day(ev.getAttribute('data-date')); if (!start) return;
+    const end = new Date(start); end.setDate(end.getDate() + 1);
+    const url = ev.getAttribute('data-url') || '';
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Nobody Club//thenobodyclub.com//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:' + (ev.id || 'event') + '-' + ymd(start) + '@thenobodyclub.com',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+      'DTSTART;VALUE=DATE:' + ymd(start), 'DTEND;VALUE=DATE:' + ymd(end),
+      'SUMMARY:' + icsText(ev.getAttribute('data-title')), 'LOCATION:' + icsText(ev.getAttribute('data-where')), 'DESCRIPTION:' + icsText(ev.getAttribute('data-note'))];
+    if (url) lines.push('URL:' + url);
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    const a = d.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
+    a.download = (ev.getAttribute('data-file') || 'event') + '.ics';
+    d.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast('Calendar file ready. Open it to add the date.');
+  }));
+
+  /* ---------- Share (v3) ---------- */
+  $$('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const ev = b.closest('[data-title]');
+    const target = b.getAttribute('data-share') || (ev && ev.id ? '#' + ev.id : '');
+    const url = new URL(target, location.href).href;
+    const title = (ev && ev.getAttribute('data-title')) || d.title;
+    if (navigator.share) { try { await navigator.share({ title, url }); } catch (e) { /* closed */ } return; }
+    try { await navigator.clipboard.writeText(url); toast('Link copied.'); } catch (e) { toast('Could not copy. The link is in the address bar.'); }
+  }));
+
+  /* ---------- WhatsApp appears only once the club sets a number in config.js (v3) ---------- */
+  if (/^\d{8,15}$/.test(String(C.whatsapp || ''))) {
+    $$('[data-wa]').forEach(el => { el.hidden = false; (el.matches('a') ? [el] : $$('a', el)).forEach(a => { a.href = 'https://wa.me/' + C.whatsapp; }); });
+    $$('[data-no-wa]').forEach(el => { el.hidden = true; });
+  }
+
+  /* ---------- Forms (v3): errors under the field, the first takes focus; an endpoint, or an email with the answers ---------- */
+  const digits = s => String(s || '').replace(/\D/g, '');
+  const labelOf = el => {
+    const fs = el.closest('fieldset');
+    if ((el.type === 'checkbox' || el.type === 'radio') && fs) { const lg = $('legend', fs); if (lg) return lg.textContent.trim(); }
+    if (el.labels && el.labels[0]) return el.labels[0].textContent.replace(/\s*\(optional\)\s*/i, '').trim();
+    return el.name;
+  };
+  const fieldMsg = el => {
+    const v = (el.value || '').trim();
+    if (el.required && !v) return el.getAttribute('data-err') || 'This one is needed.';
+    if (v && el.hasAttribute('data-phone')) { const n = digits(v); if (n.length < 10 || n.length > 13) return 'Check the number: 10 digits, or 12 with 91 in front.'; }
+    if (v && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Check the email address.';
+    if (v && el.type === 'url') { try { const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v); if (!u.hostname.includes('.')) throw new Error('host'); } catch (e) { return 'Check the link. It should look like instagram.com/yourname.'; } }
+    return '';
+  };
+  const groupMsg = fs => { const min = +fs.getAttribute('data-min') || 0; return $$('input:checked', fs).length < min ? (fs.getAttribute('data-err') || 'Pick at least one.') : ''; };
+  let uid = 0;
+  const showErr = (el, msg) => {
+    if (!el.id) el.id = 'f' + (++uid);
+    const id = el.id + '-err';
+    let m = d.getElementById(id);
+    if (!m && !msg) return;
+    if (!m) {
+      m = d.createElement('p'); m.className = 'err'; m.id = id;
+      if (el.matches('fieldset')) el.append(m); else el.after(m);
+      const by = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      if (!by.includes(id)) el.setAttribute('aria-describedby', by.concat(id).join(' '));
+    }
+    m.textContent = msg; m.classList.toggle('on', !!msg);
+    if (el.matches('fieldset')) return;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  };
+  const check = el => { const msg = el.matches('fieldset') ? groupMsg(el) : fieldMsg(el); showErr(el, msg); return !msg; };
+  const collect = form => {
+    const rows = [], seen = new Set();
+    $$('input,select,textarea', form).forEach(el => {
+      if (!el.name || el.disabled || el.type === 'submit' || el.type === 'button') return;
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        if (seen.has(el.name)) return; seen.add(el.name);
+        const on = $$('input[name="' + el.name + '"]:checked', form);
+        if (!on.length) return;
+        if (!el.closest('fieldset')) { rows.push([labelOf(el), 'Yes']); return; }
+        rows.push([labelOf(el), on.map(i => (i.closest('label') ? i.closest('label').textContent.trim() : i.value)).join(', ')]);
+        return;
+      }
+      const v = el.value.trim(); if (v) rows.push([labelOf(el), v]);
+    });
+    return rows;
+  };
+  /* Unsent forms: typed answers raise a leave-page warning (web interface guidelines, Forms). The flag clears only once the
+     answers pass validation and are about to go, so a failed check keeps the warning and the email app opens without one. */
+  let dirty = false;
+  const SUBJECT = { join: 'Join', stage: 'Get on stage', listing: 'List me in the Directory', roulette: 'Movie Roulette seat' };
+  const nameIn = rows => ((rows.find(r => /name/i.test(r[0])) || [])[1] || '').trim();
+  const bodyOf = rows => rows.map(([k, v]) => k + ': ' + v).join('\n');
+  const mailto = (kind, rows) => {
+    const n = nameIn(rows);
+    return 'mailto:' + C.email + '?subject=' + encodeURIComponent((SUBJECT[kind] || 'Hello') + (n ? ': ' + n : '')) + '&body=' + encodeURIComponent(bodyOf(rows) + '\n\nSent from ' + location.href.split('#')[0]);
+  };
+  const send = async (kind, rows) => {
+    if (C.formEndpoint) {
+      const ctl = 'AbortController' in window ? new AbortController() : null;
+      const t = setTimeout(() => ctl && ctl.abort(), 15000);
+      try {
+        const r = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ form: kind, page: location.href.split('#')[0], sentAt: new Date().toISOString(), answers: Object.fromEntries(rows) }), signal: ctl ? ctl.signal : undefined });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return 'ok';
+      } finally { clearTimeout(t); }
+    }
+    location.href = mailto(kind, rows);
+    return 'mail';
+  };
+  $$('form[data-form]').forEach(form => {
+    const kind = form.getAttribute('data-form');
+    const notes = () => $$('[data-sent-for="' + kind + '"]');
+    let tried = false, last = '';
+    form.noValidate = true;
+    const checkable = () => $$('[required],[data-phone],input[type=email],input[type=url],fieldset[data-min]', form).filter(el => !el.disabled && !el.closest('[hidden]'));
+    form.addEventListener('focusout', e => { if (tried && checkable().includes(e.target)) check(e.target); });
+    form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
+    form.addEventListener('change', e => { const fs = e.target.closest('fieldset[data-min]'); if (fs && tried) check(fs); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      tried = true;
+      let first = null;
+      checkable().forEach(el => { if (!check(el) && !first) first = el.matches('fieldset') ? $('input', el) : el; });
+      if (first) { first.focus(); return; }
+      const rows = collect(form);
+      last = bodyOf(rows);
+      const btn = $('button[type=submit]', form), label = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); if (C.formEndpoint) btn.textContent = 'Sending…'; }
+      const wasDirty = dirty; dirty = false;
+      let how = 'fail';
+      try { how = await send(kind, rows); } catch (err) { how = 'fail'; }
+      finally { if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = label; } }
+      if (how === 'fail') dirty = wasDirty;
+      notes().forEach(n => { n.hidden = n.getAttribute('data-sent') !== how; });
+      const note = notes().find(n => !n.hidden);
+      if (how === 'fail' && note) $$('a[data-mail-fallback]', note).forEach(a => { a.href = mailto(kind, rows); });
+      if (how !== 'fail') {
+        /* Join: what happens next lights up, one step after another (once; still under reduced motion). */
+        const next = $('[data-next]'); if (next) next.classList.add('lit');
+        if (kind === 'roulette') { const pick = $('input[name="film"]:checked', form), t = note && $('[data-film-title]', note); if (pick && t) t.textContent = pick.value; }
+      }
+      if (note) { note.setAttribute('tabindex', '-1'); note.focus(); }
+    });
+    notes().forEach(n => $$('[data-copy-answers]', n).forEach(b => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(last + '\n\nTo: ' + C.email); toast('Answers copied. Paste them into an email to ' + C.email + '.'); }
+      catch (e) { toast('Could not copy. Write to ' + C.email + '.'); }
+    })));
+  });
+  $$('form[data-form]').forEach(f => {
+    f.addEventListener('input', e => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]), textarea') && e.target.value.trim()) dirty = true; });
+  });
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  const qs = new URLSearchParams(location.search);
+  const want = qs.get('want');
+  if (want && /^[a-z-]{2,24}$/.test(want)) $$('input[data-want~="' + want + '"]').forEach(i => { i.checked = true; });
+  const act = qs.get('act');
+  if (act && /^[a-z-]{2,24}$/.test(act)) $$('input[data-act="' + act + '"]').forEach(i => { i.checked = true; });
+
+  /* ---------- Wear: the message to the club is written for you (v3) ---------- */
+  const copyNow = text => {
+    const t = d.createElement('textarea'), was = d.activeElement;
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    d.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+    let ok = false; try { ok = d.execCommand('copy'); } catch (e) { ok = false; }
+    t.remove(); if (was && was.focus) was.focus({ preventScroll: true });
+    return ok;
+  };
+  $$('[data-order]').forEach(f => {
+    const item = f.getAttribute('data-order');
+    const msg = () => { const s = $('input[name="size"]:checked', f); return 'Hi, I would like ' + item + (s ? ', size ' + s.value : '') + '. Is it available, and how much is it?'; };
+    const wa = $('[data-order-wa]', f), ig = $('[data-order-ig]', f), out = $('[data-order-msg]', f);
+    const sync = () => { if (wa && /^\d{8,15}$/.test(String(C.whatsapp || ''))) wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg()); };
+    f.addEventListener('change', sync); sync();
+    f.addEventListener('submit', e => e.preventDefault());
+    if (ig) ig.addEventListener('click', () => {
+      const text = msg(), ok = copyNow(text);
+      if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      if (out) { out.textContent = (ok ? 'Copied. Paste it in the chat: ' : 'Paste this in the chat: ') + '\u201c' + text + '\u201d'; out.hidden = false; }
+      toast(ok ? 'Message copied. Paste it in the Instagram chat.' : 'Copy the message under the button, then paste it in the chat.');
+    });
+  });
+
+  /* The view a person picked (the tee's side, the frame on the screen) goes in the address, so a shared link opens on it.
+     replaceState: one history entry per page, however many taps. */
+  const setParam = (k, v) => {
+    try { const u = new URL(location.href); if (v == null) u.searchParams.delete(k); else u.searchParams.set(k, v); history.replaceState(history.state, '', u); } catch (e) { /* file:// or a locked history */ }
+  };
+
+  /* ---------- Wear: the print turns between front and back (a state change; transitions, so it can be reversed mid-turn) ----------
+     The side facing away is aria-hidden, so a screen reader hears the print that shows. ?side=front opens on the front. */
+  $$('[data-flip]').forEach(box => {
+    const btns = $$('[data-side]', box.parentElement || d), front = $('.side-f', box), backSide = $('.side-b', box);
+    const turn = (back, announce) => {
+      box.classList.toggle('back', back);
+      btns.forEach(x => x.setAttribute('aria-pressed', String((x.getAttribute('data-side') === 'back') === back)));
+      if (front) front.setAttribute('aria-hidden', String(back));
+      if (backSide) backSide.setAttribute('aria-hidden', String(!back));
+      const live = $('[data-flip-live]'); if (live && announce) live.textContent = back ? 'Showing the back of the tee.' : 'Showing the front of the tee.';
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      const back = b.getAttribute('data-side') === 'back';
+      turn(back, true); setParam('side', back ? null : 'front');
+    }));
+    if (qs.get('side') === 'front') {
+      const inner = $('.flip-in', box);
+      if (inner) inner.style.transition = 'none';
+      turn(false, false);
+      if (inner) { void inner.offsetWidth; inner.style.transition = ''; }
+    }
+  });
+
+  /* ---------- Watch: a frame from the strip goes up on the screen (a View Transition inside the page) ----------
+     ?frame=3 opens with the third frame on the screen (no transition on load). */
+  const scr = $('[data-screen]');
+  if (scr) {
+    const img = $('img', scr), cap = $('[data-screen-cap]'), frames = $$('[data-frame]');
+    const put = b => {
+      img.src = b.getAttribute('data-src'); const set = b.getAttribute('data-srcset'); if (set) img.srcset = set; img.alt = b.getAttribute('data-alt');
+      if (cap) cap.textContent = b.getAttribute('data-credit');
+      frames.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    };
+    const fromUrl = +qs.get('frame');
+    if (Number.isInteger(fromUrl) && fromUrl > 1 && fromUrl <= frames.length) put(frames[fromUrl - 1]);
+    frames.forEach((b, i) => b.addEventListener('click', () => {
+      const swap = () => put(b);
+      if (d.startViewTransition) d.startViewTransition(swap); else swap(); /* under reduced motion the CSS makes this a 150 ms crossfade */
+      setParam('frame', i ? String(i + 1) : null);
+    }));
+  }
+
+  /* ---------- Directory: your listing builds as you fill the form (the somebody theme's signature) ---------- */
+  const lf = $('form[data-form="listing"]'), me = $('[data-me]');
+  if (lf && me) {
+    const nm = $('[data-me-name]', me), cr = $('[data-me-craft]', me), rt = $('[data-me-rate]', me);
+    const draw = () => {
+      const n = ($('#ls-name', lf).value || '').trim();
+      const crafts = $$('input[name="craft"]:checked', lf).map(i => i.value.replace(/\s*\(.*\)\s*/, ''));
+      const r = $('input[name="rate"]:checked', lf);
+      nm.textContent = n || 'Your name';
+      cr.textContent = crafts.length ? crafts.slice(0, 2).join(', ') + (crafts.length > 2 ? ' and more' : '') : 'Your craft';
+      rt.textContent = r ? r.value : 'Your rate';
+      me.hidden = false;
+    };
+    lf.addEventListener('input', draw); lf.addEventListener('change', draw);
+  }
+
+  /* ---------- Join: a Story card with your name on it (v3, 1080 x 1920) ---------- */
+  const card = $('[data-card]');
+  if (card) {
+    const cv = $('canvas', card), box = $('input[name="card-name"]', card), save = $('[data-card-save]', card), share = $('[data-card-share]', card);
+    const ctx = cv.getContext('2d'), W = 1080, H = 1920;
+    const DISPLAY = 'Archivo, "Arial Narrow", sans-serif', BODY = '"Atkinson Hyperlegible Next", Arial, sans-serif';
+    const font = (weight, size, family, narrow) => { ctx.font = (narrow ? 'extra-condensed ' : '') + weight + ' ' + size + 'px ' + family; if ('fontStretch' in ctx) ctx.fontStretch = narrow ? 'extra-condensed' : 'normal'; };
+    const fit = (t, max, size) => { let s = size; font(900, s, DISPLAY, true); while (ctx.measureText(t).width > max && s > 48) { s -= 4; font(900, s, DISPLAY, true); } };
+    const draw = () => {
+      const name = ((box.value || '').trim().slice(0, 40) || 'Your name').toUpperCase();
+      ctx.fillStyle = '#141414'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f5b700'; ctx.fillRect(80, 300, W - 160, 1000);
+      ctx.fillStyle = '#141414'; ctx.textBaseline = 'alphabetic';
+      font(900, 96, DISPLAY, true); ctx.fillText('THE NOBODY CLUB', 140, 440);
+      fit(name, W - 280, 230); ctx.fillText(name, 140, 800);
+      font(900, 150, DISPLAY, true); ctx.fillText('NO.', 140, 1180); ctx.fillRect(140 + ctx.measureText('NO.').width + 28, 1166, 260, 14);
+      ctx.fillStyle = '#ffffff'; font(700, 64, BODY, false);
+      ctx.fillText('Walk in as a nobody.', 80, 1450); ctx.fillText('Walk out as somebody.', 80, 1540);
+      ctx.fillStyle = 'rgba(255,255,255,.74)'; font(700, 44, BODY, false);
+      ctx.fillText('Hyderabad. thenobodyclub.com', 80, 1640);
+    };
+    const ready = d.fonts && d.fonts.load ? Promise.all([d.fonts.load('extra-condensed 900 96px Archivo'), d.fonts.load('700 64px "Atkinson Hyperlegible Next"')]).catch(() => {}) : Promise.resolve();
+    const joinName = $('#jn-name');
+    if (joinName) joinName.addEventListener('change', () => { if (!box.value) { box.value = joinName.value; draw(); } });
+    box.addEventListener('input', draw);
+    const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
+    save.addEventListener('click', async () => {
+      const b = await blob(); if (!b) return;
+      const a = d.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'nobody-club-card.png';
+      d.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      toast('Card saved. Post it to your Story.');
+    });
+    if (share) {
+      share.hidden = !(navigator.canShare && navigator.share);
+      share.addEventListener('click', async () => {
+        const b = await blob(); if (!b) return;
+        const file = new File([b], 'nobody-club-card.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'The Nobody Club' }); } catch (e) { /* closed */ } }
+        else toast('This phone cannot share files. Save the card instead.');
+      });
+    }
+    /* The card is a 1080 x 1920 canvas: draw it only as it nears the screen, so it never competes with the first paint on a slow phone. */
+    let drawn = false;
+    const first = () => { if (drawn) return; drawn = true; draw(); ready.then(draw); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); first(); } }, { rootMargin: '600px 0px' });
+      io.observe(card);
+    } else first();
+    box.addEventListener('focus', first);
+  }
+
+  /* ---------- Movie Roulette poll (v3) ---------- */
+  const poll = json('poll-data'), pf = $('form[data-form="roulette"]');
+  if (pf && poll && poll.open && Array.isArray(poll.films) && poll.films.length) {
+    $('.films', pf).innerHTML = poll.films.map(f => {
+      const meta = [f.year, f.minutes && f.minutes + ' min', f.language, f.certificate, f.cinema && 'At ' + f.cinema].filter(Boolean).join('. ');
+      return '<label class="chip"><input type="radio" name="film" value="' + esc(f.title) + '"><span>' + esc(f.title) + (meta ? ' (' + esc(meta) + ')' : '') + '</span></label>';
+    }).join('');
+    $$('[data-poll-closed]').forEach(x => { x.hidden = true; });
+    $$('[data-poll-open]').forEach(x => { x.hidden = false; });
+    const rb = $('[data-board="roulette"]'); if (rb) rb.textContent = 'This week\u2019s poll is open';
+  }
+
+  /* ---------- The Directory: rows from the data block (v3) ---------- */
+  const RATE = { free: 'Free, for the experience', food: 'Food and fuel', paid: 'Paid, let us talk' };
+  const people = json('people-data'), pl = $('[data-people]');
+  if (pl && Array.isArray(people) && people.length) {
+    pl.innerHTML = people.map(p => {
+      const crafts = (p.crafts || []).join(', ');
+      const meta = [p.area, (p.languages || []).join(', '), RATE[p.rate]].filter(Boolean).join('. ');
+      const pic = p.work && p.work.src ? '<div class="ph ph-45"><img src="' + esc(p.work.src) + '" alt="' + esc(p.work.alt || '') + '" width="320" height="400" loading="lazy" decoding="async"></div>' : '';
+      const wa = p.whatsapp && /^\d{8,15}$/.test(p.whatsapp) ? '<a class="btn btn-2" href="https://wa.me/' + p.whatsapp + '" rel="noopener">WhatsApp</a>' :
+        '<a class="tl" href="mailto:' + C.email + '?subject=' + encodeURIComponent('Intro to ' + (p.name || '')) + '">Ask the club for an intro</a>';
+      return '<article class="pcard">' + pic + '<p class="pc-craft"' + L(p.name) + '>' + esc(p.name) + '</p>' + (crafts ? '<p>' + esc(crafts) + '</p>' : '') + (meta ? '<p class="small quiet">' + esc(meta) + '.</p>' : '') + wa + '</article>';
+    }).join('');
+    $$('[data-people-empty]').forEach(x => { x.hidden = true; });
+  }
+
+  /* ---------- Watch: originals from the data block; a light YouTube player loads only when pressed (v3) ---------- */
+  const reel = json('watch-data'), rl = $('[data-reel]');
+  if (rl && Array.isArray(reel) && reel.length) {
+    rl.innerHTML = reel.map(f => {
+      const id = /^[\w-]{11}$/.test(f.youtube || '') ? f.youtube : '';
+      const meta = [f.kind, f.year, f.minutes && f.minutes + ' min', f.language].filter(Boolean).join('. ');
+      return '<article>' + (id ? '<button class="btn" type="button" data-yt="' + id + '">Play ' + esc(f.title) + '</button>' : '') + '<h3 class="h4"' + L(f.title) + '>' + esc(f.title) + '</h3>' + (meta ? '<p class="quiet">' + esc(meta) + '.</p>' : '') + '</article>';
+    }).join('');
+    rl.hidden = false; $$('[data-watch-empty]').forEach(x => { x.hidden = true; });
+    rl.addEventListener('click', e => {
+      const b = e.target.closest('[data-yt]'); if (!b) return;
+      const f = d.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+      f.title = b.textContent.replace(/^Play /, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share'; f.allowFullscreen = true;
+      f.style.cssText = 'width:100%;aspect-ratio:16/9;border:0';
+      b.replaceWith(f); f.focus();
+    });
+  }
+})();

@@ -1,0 +1,402 @@
+/* The Nobody Club, site v4, v7 layer (11 Dec 2026): the inner pages rebuilt, Home's first screen and the step sections.
+   Loaded after site.css and uses its layers, tokens and type. The audit behind every part: ../../audit/v4-skill-audits/16-v7-pages.md
+   Parts:
+   .room   a full-bleed masthead: the page opens on its own room, with the title on the photograph
+   .trk    the light track: every step sequence on the site; a line of light runs along the rail and lights each number
+   .duo    text beside a photograph that matches the text's height (no empty columns)
+   .bnd    a full-width band in ink or frame yellow
+   Every effect is CSS. Without view timelines, or with reduced motion, everything shows in its finished, lit state. */
+
+@layer components{
+/* ---------- .room: the masthead ---------- */
+.room{--room-h:min(84svh,880px);position:relative;isolation:isolate;display:grid;align-content:end;gap:16px;min-height:var(--room-h);padding:calc(var(--space-section) + 24px) var(--pad) clamp(28px,4vw,56px);color:var(--stage);overflow:clip;background:var(--ink)}
+@media (max-width:767px){.room{--room-h:calc(100svh - var(--hdr) - var(--barh) - 24px);min-height:max(440px,var(--room-h))}}
+.room-ph{position:absolute;inset:0;z-index:-1}
+.room-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+/* The scrim: ink rising from the foot, so the title reads on any frame (measured at 7:1 or more on the worst frame) */
+.room-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(20 20 20/.9) 0%,rgb(20 20 20/.62) 34%,rgb(20 20 20/.12) 66%,rgb(20 20 20/0) 82%),linear-gradient(to bottom,rgb(20 20 20/.35),rgb(20 20 20/0) 22%)}
+.room-t{display:grid;gap:16px;max-width:1392px;width:100%;margin-inline:auto}
+.room h1{max-width:9em;font-size:3rem;line-height:.94;letter-spacing:-.025em;color:var(--stage);hyphens:none}
+.room .lede{max-width:36ch;color:rgb(255 255 255/.9);font-size:1.125rem}
+.room .acts-row{margin-top:4px}
+.room .small{max-width:62ch;color:rgb(255 255 255/.86)}
+.room{--btn-bg:var(--stage);--btn-fg:var(--ink);--btn2-fg:var(--stage);--btn2-edge:inset 0 0 0 2px var(--stage);--light:var(--frame);--light-fg:var(--ink);--focus:var(--glow);--fg:var(--stage)}
+.room .tl{color:var(--stage)}
+.room-cap{max-width:1392px;width:100%;margin-inline:auto;color:rgb(255 255 255/.72);font-size:.75rem}
+/* The yellow page keeps its ink-on-yellow button on the photograph */
+html[data-page-theme=frame-yellow] .room{--btn-bg:var(--frame);--btn-fg:var(--ink);--light:var(--stage);--light-fg:var(--ink)}
+
+/* The board below a room: one white strip of what is on this page, overlapping the photograph's foot */
+.room-board{position:relative;z-index:2;display:grid;grid-template-columns:1fr;margin:-28px var(--pad) 0;background:var(--surface);color:var(--fg);box-shadow:var(--sheet-edge),0 18px 30px -22px rgb(20 20 20/.5);border-radius:var(--r)}
+.room-board a{position:relative;isolation:isolate;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:52px;padding:12px 16px;text-decoration:none;font-weight:700}
+.room-board a+a{box-shadow:inset 0 1px 0 var(--edge)}
+.room-board a span:last-child{color:var(--quiet);font-weight:400;font-size:.875rem;text-align:right}
+.room-board a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--frame);clip-path:inset(0 100% 0 0);transition:clip-path 240ms var(--eo)}
+.room-board a:active::before{clip-path:inset(0)}
+@media (hover:hover) and (pointer:fine){.room-board a:hover::before{clip-path:inset(0)}.room-board a:hover span:last-child{color:var(--ink)}}
+@media (min-width:1024px){
+  .room-board{grid-template-columns:repeat(var(--cols,6),1fr);margin-top:-44px}
+  .room-board a{display:grid;align-content:start;justify-content:stretch;gap:4px;min-height:92px;padding:16px 20px}
+  .room-board a+a{box-shadow:inset 1px 0 0 var(--edge)}
+  .room-board a span:first-child{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.01em}
+  .room-board a span:last-child{text-align:left}
+}
+
+/* ---------- .trk: the light track ----------
+   <ol class="trk" style="--n:4"> with <li style="--i:0..n-1">: .trk-n (the number), optional .trk-ph (a photograph), h3, p.
+   From 900 px the stops sit side by side on one horizontal rail; below, they run down a vertical rail. */
+.trk{--n:4;--dot:48px;--lit-from:6%;--lit-span:30%;position:relative;display:grid;gap:28px;margin:0;padding:0;view-timeline:--trk block}
+.trk>li{--p:calc(var(--i) / max(var(--n) - 1, 1));position:relative;display:grid;grid-template-columns:var(--dot) minmax(0,1fr);column-gap:20px;row-gap:10px;align-content:start}
+.trk>li>*{grid-column:2}
+.trk-n{grid-column:1!important;grid-row:1 / span 4;position:relative;z-index:1;display:grid;place-items:center;width:var(--dot);height:var(--dot);border-radius:var(--r-btn);background:var(--frame);color:var(--ink);font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1.5rem;line-height:1;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px var(--ink)}
+.trk h3{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:1.5rem;line-height:1.04;letter-spacing:-.015em;max-width:16em}
+.trk h3+p{max-width:36ch;color:var(--quiet);text-wrap:pretty}
+.trk-ph{--ar:16/10;margin-bottom:6px;max-width:420px}
+@media (min-width:900px){.trk-ph{--ar:4/3}}
+.trk-ph::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+/* The rail: a quiet line from the first number to the last, and the light that runs along it */
+/* Phones: each stop draws its own segment of rail down to the next number; the light fills each segment in turn */
+.trk>li:not(:last-child)::before,.trk>li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--dot) / 2 - 1px);top:calc(var(--dot) / 2);bottom:-28px;width:2px;background:var(--edge);pointer-events:none}
+.trk>li:not(:last-child)::after{left:calc(var(--dot) / 2 - 2px);width:4px;background:var(--frame);transform-origin:50% 0}
+@media (min-width:900px){
+  .trk:not(.trk-v)>li::before,.trk:not(.trk-v)>li::after{content:none!important}
+  .trk:not(.trk-v)::before,.trk:not(.trk-v)::after{content:"";position:absolute;pointer-events:none;background:var(--edge)}
+  .trk:not(.trk-v)::after{background:var(--frame)}
+  .trk:not(.trk-v){grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+  .trk:not(.trk-v)>li{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .trk:not(.trk-v)>li>*{grid-column:1}
+  .trk:not(.trk-v) .trk-n{grid-row:auto;margin-bottom:10px}
+  .trk:not(.trk-v)::before,.trk:not(.trk-v)::after{left:calc(var(--dot) / 2);right:calc((100% - (var(--n) - 1) * clamp(20px,3vw,40px)) / var(--n) - var(--dot) / 2);top:calc(var(--dot) / 2 - 1px);bottom:auto;width:auto;height:2px}
+  .trk:not(.trk-v)::after{top:calc(var(--dot) / 2 - 2px);height:4px;transform-origin:0 50%}
+  .trk-ph{max-width:none}
+}
+/* Step pictures that are not photographs: the poster shown whole on yellow, and the member number set in type */
+.trk-poster{background:var(--frame)}
+.trk-poster img{inset:10% 0;height:80%;object-fit:contain;filter:drop-shadow(0 10px 14px rgb(20 20 20/.35));rotate:-2deg}
+.trk-no{display:grid;place-content:center;justify-items:center;background:var(--ink);color:var(--frame);font-family:var(--fd);font-weight:800;line-height:.86;text-align:center}
+.trk-no b{font-stretch:var(--ds);font-size:1.5rem;letter-spacing:-.01em;color:var(--stage)}
+.trk-no span{font-stretch:75%;font-size:6rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.trk-after{margin-top:var(--space-tight)}
+/* A compact track (no photographs) for short sequences: Watch and Wear */
+.trk-c{--dot:44px}
+.trk-c .trk-n{font-size:1.25rem}
+.trk-c h3{font-size:1.25rem}
+/* The unlit rail and numbers use the surrounding --edge and --quiet, so they follow each theme and band. .trk-v stays vertical at every width (narrow panels) */
+.trk-v{gap:22px}
+.trk-v>li:not(:last-child)::before,.trk-v>li:not(:last-child)::after{bottom:-22px}
+html[data-page-theme=frame-yellow] .trk::after,html[data-page-theme=frame-yellow] .trk>li::after{background:var(--ink)}
+html[data-page-theme=frame-yellow] .trk-n{background:var(--ink);color:var(--frame)}
+
+/* ---------- .duo: text beside a photograph of the same height ---------- */
+.duo{display:grid;gap:var(--space-tight)}
+.duo>.ph{--ar:4/3}
+@media (min-width:1024px){
+  .duo{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:stretch;gap:clamp(32px,4vw,64px)}
+  .duo.rev>:first-child{order:2}
+  .duo>.ph{aspect-ratio:auto;min-height:420px;height:100%}
+  .duo-t{display:grid;align-content:center;gap:16px;padding-block:24px}
+}
+.duo-t{display:grid;gap:16px;align-content:start}
+.duo-t h2{max-width:11em}
+
+/* ---------- .bnd: a full-width band ---------- */
+.bnd{margin-top:var(--space-section);padding:clamp(48px,8vw,112px) var(--pad);overflow-x:clip}
+.bnd-in{max-width:1392px;margin-inline:auto}
+.bnd-ink{background:var(--ink);color:var(--stage);--fg:var(--stage);--quiet:rgb(255 255 255/.76);--edge:rgb(255 255 255/.26);--surface:var(--ink-2);--btn-bg:var(--stage);--btn-fg:var(--ink);--btn2-fg:var(--stage);--btn2-edge:inset 0 0 0 2px var(--stage);--focus:var(--glow);--light:var(--frame);--light-fg:var(--ink);--sheet-edge:inset 0 0 0 1px rgb(255 255 255/.22);--field-edge:inset 0 0 0 2px var(--stage);--err:var(--err-dark);color-scheme:dark}
+.bnd-frame{background:var(--frame);color:var(--ink);--fg:var(--ink);--quiet:rgb(20 20 20/.82);--edge:var(--ink);--btn-bg:var(--ink);--btn-fg:var(--frame);--light:var(--stage);--light-fg:var(--ink);--focus:var(--ink);--btn2-fg:var(--ink);--btn2-edge:inset 0 0 0 2px var(--ink)}
+.bnd+.sec{padding-top:var(--space-section)}
+.bnd+.bnd{margin-top:0}
+.big-line{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:2.25rem;line-height:1.04;letter-spacing:-.022em;max-width:15em;text-wrap:balance}
+
+/* ---------- A sticky side heading beside a column of content (Experience's What's on) ---------- */
+.aside{display:grid;gap:var(--space-tight)}
+@media (min-width:1024px){
+  .aside{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,64px);align-items:start}
+  .aside>.sec-h{position:sticky;top:calc(var(--hdr) + 32px);margin:0}
+}
+.aside-sub{display:grid;gap:12px}
+.aside-sub+.aside-sub{margin-top:var(--space-tight)}
+.aside-sub>p{max-width:62ch}
+.aside-sub>h3{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:var(--heading-6);line-height:1.04;letter-spacing:-.015em}
+}
+
+@layer pages{
+/* ---------- v8: stepped type sizes (landing-page-design B1: every size on the scale; 96 px is the pack's ceiling) ---------- */
+.hero5 h1{font-size:3rem;line-height:1;letter-spacing:-.022em}
+.foot-line{font-size:2.25rem;line-height:1}
+@media (min-width:768px){
+  .hero5 h1,.room h1{font-size:4.5rem}
+  .foot-line{font-size:3.75rem}
+  .big-line{font-size:3rem}
+  .craft-list b{font-size:3.75rem}
+  .f100-t{font-size:3rem}
+}
+@media (min-width:1024px){
+  .room .lede{font-size:1.25rem}
+  .trk h3{font-size:1.875rem}
+  .trk-c h3{font-size:1.5rem}
+  .now-showing p:first-child{font-size:1.5rem}
+  .rates7 b{font-size:3rem}
+  .bands7 .wb{font-size:3rem}
+  .trk-no span{font-size:8rem}
+}
+@media (min-width:1536px) and (min-height:820px){.hero5 h1{font-size:6rem}}
+@media (min-width:1280px){
+  .room h1,.foot-line{font-size:6rem}
+  .big-line{font-size:3.75rem}
+  .craft-list b{font-size:4.5rem}
+  .stages b{font-size:1.875rem}
+}
+
+/* ---------- Home: the first screen (v7) ---------- */
+.hero5{position:relative;isolation:isolate}
+/* A stage light behind the centre card: light on the wall, never a glow on text */
+.hero5::before{content:"";position:absolute;left:50%;bottom:-8%;z-index:-1;width:min(1100px,130vw);aspect-ratio:1.5;translate:-50% 0;background:radial-gradient(closest-side,rgb(250 232 184/.95),rgb(250 232 184/.45) 45%,rgb(250 232 184/0) 100%);pointer-events:none}
+
+.fan{width:min(100%,1320px);height:clamp(250px,52vw,460px)}
+/* Pointer depth (site.js sets --mx and --my on .fan, from -1 to 1): nearer cards move further. Folded into the card's own translate, so the hover moves and the deal still work */
+.fan{--mx:0;--my:0}
+.fan-c{--depth:1;translate:calc(-50% + var(--x) + var(--push) + var(--mx) * var(--depth) * 18px) calc(var(--y) + var(--lift) + var(--my) * var(--depth) * 10px)}
+.fan-c:nth-child(1){--x:-178%;--y:58px;--rot:-15deg;--dir:-3;z-index:0;--depth:.4}
+.fan-c:nth-child(2){--x:-122%;--y:30px;--rot:-10deg;--dir:-2;z-index:1;--depth:.7}
+.fan-c:nth-child(3){--x:-63%;--y:8px;--rot:-5deg;--dir:-1;z-index:2;--depth:1;width:clamp(112px,28vw,232px);border-color:var(--stage)}
+.fan-c:nth-child(1),.fan-c:nth-child(7){width:clamp(100px,24vw,212px)}
+.fan-c:nth-child(4){--x:0%;--y:-6px;--rot:0deg;--dir:0;z-index:3;--depth:1.3;width:clamp(128px,32vw,264px);border-color:var(--frame)}
+.fan-c:nth-child(5){--x:63%;--y:8px;--rot:5deg;--dir:1;z-index:2;--depth:1}
+.fan-c:nth-child(6){--x:122%;--y:30px;--rot:10deg;--dir:2;z-index:1;--depth:.7}
+.fan-c:nth-child(7){--x:178%;--y:58px;--rot:15deg;--dir:3;z-index:0;--depth:.4}
+@media (max-width:899px){.fan-c:nth-child(1),.fan-c:nth-child(7){display:none}}
+@media (hover:hover) and (pointer:fine){
+  .fan:hover .fan-c:nth-child(1){--x:-192%;--rot:-17deg}.fan:hover .fan-c:nth-child(2){--x:-134%;--rot:-12deg}.fan:hover .fan-c:nth-child(3){--x:-70%;--rot:-6deg}
+  .fan:hover .fan-c:nth-child(4){--x:0%;--rot:0deg}
+  .fan:hover .fan-c:nth-child(5){--x:70%;--rot:6deg}.fan:hover .fan-c:nth-child(6){--x:134%;--rot:12deg}.fan:hover .fan-c:nth-child(7){--x:192%;--rot:17deg}
+}
+
+/* Next in the city: a small ticket under the fan */
+.hero-tk{display:inline-flex;align-items:stretch;min-height:48px;margin-top:8px;border-radius:var(--r-btn);background:var(--stage);color:var(--ink);text-decoration:none;box-shadow:0 0 0 2px var(--ink);font-weight:600;overflow:hidden;transition:transform var(--t-press) var(--eo)}
+.hero-tk span{display:flex;align-items:center;padding:8px 16px}
+.hero-tk b{display:flex;align-items:center;padding:8px 14px;background:var(--frame);font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1rem;border-right:2px dashed var(--ink)}
+.hero-tk:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.hero-tk span{transition:background-color 200ms var(--eo)}.hero-tk:hover span{background:var(--glow)}}
+
+/* ---------- Home hero (v8): exactly one screen ----------
+   Text block on top with a fixed rhythm (24 / 32 / 16 px, landing-page-design B2), the fan fills the rest of the screen and runs off its foot,
+   and the next-up ticket lies across the cards. Card sizes follow the screen's height too, so short laptop screens still show the whole idea. */
+.hero5{min-height:max(560px,calc(100svh - var(--hdr) - var(--barh) - env(safe-area-inset-bottom)));grid-template-rows:auto minmax(260px,1fr);align-content:stretch;gap:0;padding-top:40px;padding-bottom:0}
+@media (min-width:768px){.hero5{min-height:max(640px,calc(100svh - var(--hdr)));padding-top:64px}}
+.hero5-t{gap:0}
+.hero5 h1{max-width:13em}
+.hero5 h1{text-wrap:balance}
+@media (min-width:1024px){.hero5 h1{max-width:none}}
+.hero5 .lede{margin-top:24px;max-width:44ch}
+.hero5 .acts-row{margin-top:32px}
+.hero-proof{margin-top:16px;color:var(--quiet);font-size:.875rem;line-height:1.25rem;text-wrap:balance}
+/* Short screens (laptops at 680 to 760 px tall): a tighter top so the fan still shows */
+@media (min-width:768px) and (max-height:760px){.hero5{padding-top:32px}.hero5 .lede{margin-top:16px}.hero5 .acts-row{margin-top:24px}}
+.fan{height:auto;align-self:stretch;min-height:260px}
+.fan-c{bottom:-16px;width:clamp(120px,min(34vw,30svh),272px)}
+.fan-c:nth-child(4){width:clamp(140px,min(40vw,35svh),312px)}
+.fan-c:nth-child(1),.fan-c:nth-child(7){width:clamp(100px,min(30vw,26svh),236px)}
+@media (min-width:1600px) and (min-height:960px){.fan{width:min(100%,1520px)}.fan-c{width:min(30svh,340px)}.fan-c:nth-child(4){width:min(35svh,390px)}.fan-c:nth-child(1),.fan-c:nth-child(7){width:min(26svh,296px)}}
+@media (min-width:768px){.fan-c{bottom:-72px}}
+.hero-tk{position:absolute;left:50%;bottom:24px;z-index:8;margin:0;translate:-50% 0;white-space:nowrap;box-shadow:0 0 0 2px var(--ink),0 18px 30px -16px rgb(20 20 20/.55)}
+.hero-tk:active{transform:none;scale:.97}
+@media (max-width:420px){.hero-tk span{padding-inline:12px}.hero-tk{font-size:.875rem}}
+/* A card's real caption, shown when a mouse rests on it (from credits.json; plain text on the card's top edge, never a pill) */
+.fan-cap{position:absolute;inset:0 0 auto 0;padding:8px 12px;background:rgb(20 20 20/.82);color:var(--stage);font-size:.75rem;line-height:1rem;font-weight:600;text-align:left;opacity:0;translate:0 -6px;transition:opacity 240ms var(--eo),translate 240ms var(--eo);pointer-events:none}
+@media (hover:hover) and (pointer:fine){.fan .fan-c:hover .fan-cap{opacity:1;translate:0 0}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.fan .fan-c:hover{z-index:6}}
+
+/* ---------- Home FAQ (v8): heading and contact on the left, the questions on the right ---------- */
+.faq-wrap .faq{max-width:none}
+.faq-wrap .sec-h .lede a{white-space:nowrap}
+.tk-m{max-width:62ch}
+
+/* ---------- Experience (v7) ---------- */
+.rl-band .duo-t h2,.rl-band .duo-t .lede{color:var(--stage)}
+.rl-steps{display:grid;gap:14px;counter-reset:n;max-width:46ch}
+.rl-steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:baseline;counter-increment:n;font-size:1.125rem}
+.rl-steps li::before{content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-btn);background:var(--frame);color:var(--ink);font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1.25rem;translate:0 10px}
+.collage{position:relative;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;align-items:start}
+.collage>.ph:first-child{grid-column:1 / 11;grid-row:1;--ar:4/3}
+.collage>.ph:nth-child(2){grid-column:6 / 13;grid-row:1;--ar:16/10;margin-top:52%;box-shadow:0 0 0 6px var(--ink);z-index:1}
+.guide{display:grid;gap:var(--space-tight);align-items:center}
+.guide .ph{--ar:4/3}
+@media (min-width:1024px){.guide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.note-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:20px 0;box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 var(--edge)}
+.note-line h2{font-size:var(--heading-6)}
+.note-line p{color:var(--quiet)}
+.stage-form{display:grid;gap:var(--space-tight)}
+.stage-form .ph{--ar:4/3}
+@media (min-width:1024px){
+  .stage-form{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:clamp(32px,4vw,64px)}
+  .stage-form>.stage-pic{position:sticky;top:calc(var(--hdr) + 24px)}
+  .stage-form .ph{--ar:auto;aspect-ratio:auto;height:calc(100svh - var(--hdr) - 48px);max-height:760px}
+}
+.stage-pic .lede{margin-top:16px}
+
+/* ---------- Watch (v7): the masthead is the screen ---------- */
+.room-screen{--room-h:min(86svh,900px)}
+.room-screen .room-ph{view-transition-name:screen}
+.room-screen .room-ph .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;background:var(--ink)}
+.room-screen .room-ph::after{z-index:1}
+.room-screen .room-t{grid-template-columns:minmax(0,1fr)}
+.now-showing{display:grid;gap:2px;justify-self:start;padding:12px 18px;margin-bottom:8px;background:var(--frame);color:var(--ink);border-radius:var(--r-btn)}
+.now-showing p:first-child{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:1.25rem;line-height:1.05}
+.now-showing p+p{font-size:.875rem}
+@media (min-width:1024px){
+  .room-screen .room-t{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px}
+  .room-screen .room-t>.now-showing{grid-column:2;grid-row:1 / span 3;align-self:end;justify-self:end;margin:0}
+}
+/* Screen your film: the photograph and a ticket-like panel overlap */
+.slate{display:grid;gap:0}
+.slate>.ph{--ar:16/10}
+.slate-t{position:relative;display:grid;gap:18px;padding:clamp(24px,3vw,40px);background:var(--stage);color:var(--ink);border-radius:var(--r-ph);--fg:var(--ink);--quiet:var(--grey);--edge:rgb(20 20 20/.24);--btn-bg:var(--ink);--btn-fg:var(--stage);--light:var(--frame);--light-fg:var(--ink);--focus:var(--ink);margin:-48px 12px 0}
+.slate-t::before{content:"";position:absolute;left:0;right:0;top:-1px;height:12px;background:radial-gradient(circle at 10px -2px,var(--ground) 7px,transparent 7.5px) 0 0/20px 12px repeat-x}
+.slate-t h2{max-width:10em}
+@media (min-width:1024px){
+  .slate{grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+  .slate>.ph{grid-column:1 / 9;grid-row:1;--ar:auto;aspect-ratio:auto;height:min(78svh,720px)}
+  .slate-t{grid-column:7 / 13;grid-row:1;margin:0}
+}
+.crew-band .mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.crew-band .mosaic .ph{--ar:4/5}
+@media (min-width:768px){.crew-band .mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}.crew-band .mosaic .ph:nth-child(even){margin-top:40px}}
+.crew-band .bnd-in{display:grid;gap:var(--space-tight)}
+
+/* ---------- Wear (v7) ---------- */
+.tee7{display:grid;gap:clamp(24px,3vw,40px);padding:clamp(24px,4vw,56px);border-radius:var(--r-ph)}
+.tee7 .flip{width:min(100%,520px)}
+@media (min-width:1024px){.tee7{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:center}.tee7 .slots{grid-column:1 / -1}}
+.tee7 .slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.tee7 .slot{max-height:none;aspect-ratio:16/9;outline-color:rgb(245 183 0/.6);color:rgb(245 183 0/.9)}
+.tee7 .slot b{color:var(--frame)}
+.poster7{display:grid;gap:var(--space-tight);align-items:center}
+.poster7 .ph{max-width:520px;width:100%;justify-self:center}
+@media (min-width:1024px){.poster7{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.poster7 .sec-h{order:2}}
+/* Posters belong on walls: the club's poster hangs among the street posters, and the wall drifts as you pass */
+.wall7{display:flex;gap:12px;padding-inline:var(--pad);width:max-content;margin:0}
+/* Without scroll-driven animation (or with reduced motion) the wall simply scrolls sideways */
+.wall-vp{overflow-x:auto;overscroll-behavior-x:contain;padding-block:8px;view-timeline:--wallv block}
+.wall7 .ph{flex:none;width:clamp(220px,30vw,420px);--ar:4/5}
+.wall7 .ours{--ar:1/1.414;box-shadow:0 0 0 4px var(--ink);rotate:-1.2deg}
+.wall-cap{margin-top:12px}
+.bands7{display:grid;gap:var(--space-tight);align-items:center}
+@media (min-width:1024px){.bands7{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.bands7 .wb{font-size:2.25rem;padding:16px 32px;max-width:none}
+
+/* ---------- Directory (v7) ---------- */
+.craft-list{display:grid;margin:0;padding:0}
+.craft-list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px;padding:12px 0;text-decoration:none;box-shadow:inset 0 -1px 0 var(--edge)}
+.craft-list a:first-child{box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 var(--edge)}
+.craft-list b{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:2.25rem;line-height:1;letter-spacing:-.022em;transition:translate 360ms var(--eo),color 200ms var(--eo)}
+.craft-list .ph{display:block;width:clamp(72px,16vw,120px);--ar:4/3;border-radius:10px}
+@media (hover:hover) and (pointer:fine){
+  .craft-list a{grid-template-columns:minmax(0,1fr)}
+  .craft-list .ph{position:absolute;right:0;top:50%;width:clamp(200px,22vw,320px);translate:0 -50%;clip-path:inset(50% 50% 50% 50% round 12px);transition:clip-path 420ms var(--eo);pointer-events:none;z-index:1}
+  .craft-list a:hover .ph,.craft-list a:focus-visible .ph{clip-path:inset(0 0 0 0 round 12px)}
+  .craft-list a:hover b{translate:16px 0}
+}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:768px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.stages{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.stages li{position:relative;display:grid;align-content:end;gap:4px;min-height:clamp(200px,22vw,300px);padding:16px;border-radius:var(--r-ph);background:var(--ink);color:var(--stage);overflow:hidden;isolation:isolate}
+.stages li::before{content:"";position:absolute;left:50%;top:-30%;z-index:-1;width:150%;aspect-ratio:1;translate:-50% 0;background:radial-gradient(closest-side,rgb(250 232 184/.55),rgb(250 232 184/.12) 55%,rgb(250 232 184/0));opacity:.55;transition:opacity 420ms var(--eo)}
+.stages li::after{content:"";position:absolute;left:18%;right:18%;bottom:58px;z-index:-1;height:10px;border-radius:50%;background:rgb(250 232 184/.35);filter:blur(6px)}
+.stages b{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:1.5rem;line-height:1;letter-spacing:-.015em}
+.stages span{color:rgb(255 255 255/.76);font-size:.875rem}
+@media (hover:hover) and (pointer:fine){.stages li:hover::before{opacity:1}}
+.rates7{display:grid;gap:clamp(20px,3vw,40px)}
+@media (min-width:900px){.rates7{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rates7 li{display:grid;gap:10px;align-content:start;padding-top:20px;box-shadow:inset 0 4px 0 var(--ink)}
+.rates7 b{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:2.25rem;line-height:1;letter-spacing:-.02em}
+.rates7 span{color:var(--quiet);max-width:30ch}
+.list7{display:grid;gap:var(--space-tight)}
+@media (min-width:1024px){
+  .list7{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:clamp(32px,4vw,64px)}
+  .list7>.list-side{position:sticky;top:calc(var(--hdr) + 24px)}
+}
+.list-side{display:grid;gap:16px}
+.list-side .pcard.me{min-height:300px;padding:24px;align-content:end}
+.list-side .pcard.me[hidden]{display:grid}
+.list-side .pcard.me .pc-craft{font-size:2.25rem}
+@media (min-width:1280px){.list-side .pcard.me .pc-craft{font-size:3rem}}
+.list-side .ph{--ar:16/10}
+}
+
+@layer motion{
+@media (prefers-reduced-motion:no-preference){
+  /* The room opens: the photograph settles from a slight push-in, the title rises a line's height; leaving, the photograph drifts and darkens */
+  .room-ph img{animation:room-in 1500ms var(--eo) both}
+  .room-t>*{animation:room-rise 820ms var(--eo) both}
+  .room-t>:nth-child(2){animation-delay:90ms}.room-t>:nth-child(3){animation-delay:160ms}.room-t>:nth-child(4){animation-delay:220ms}
+  @supports (animation-timeline:view()){
+    .room{view-timeline:--room block}
+    .room-ph{animation:room-out linear both;animation-timeline:--room;animation-range:exit 0% exit 100%}
+    .room-ph::before{content:"";position:absolute;inset:0;z-index:1;background:var(--ink);opacity:0;pointer-events:none;animation:room-dim linear both;animation-timeline:--room;animation-range:exit 0% exit 100%}
+  }
+  /* Home: the headline rises line by line on the first visit */
+  html.first-look .hero5-t>*{animation:room-rise 760ms var(--eo) both}
+  html.first-look .hero5-t>:nth-child(2){animation-delay:90ms}html.first-look .hero5-t>:nth-child(3){animation-delay:160ms}
+  html.first-look .hero5::before{animation:light-up 1400ms var(--eo) 200ms both}
+  /* Seven cards deal from the centre outward */
+  html.first-look .fan-c:nth-child(n){animation-delay:0ms}
+  html.first-look .fan-c:nth-child(3),html.first-look .fan-c:nth-child(5){animation-delay:70ms}
+  html.first-look .fan-c:nth-child(2),html.first-look .fan-c:nth-child(6){animation-delay:130ms}
+  html.first-look .fan-c:nth-child(1),html.first-look .fan-c:nth-child(7){animation-delay:190ms}
+  @supports (animation-timeline:view()){
+    html.first-look .fan-c:nth-child(n){animation-delay:0ms,0s}
+    html.first-look .fan-c:nth-child(3),html.first-look .fan-c:nth-child(5){animation-delay:70ms,0s}
+    html.first-look .fan-c:nth-child(2),html.first-look .fan-c:nth-child(6){animation-delay:130ms,0s}
+    html.first-look .fan-c:nth-child(1),html.first-look .fan-c:nth-child(7){animation-delay:190ms,0s}
+  }
+
+  /* The light track */
+  @supports (animation-timeline:view()){
+    .trk::after{animation:trk-run linear both;animation-timeline:--trk;animation-range:cover var(--lit-from) cover calc(var(--lit-from) + var(--lit-span))}
+    .trk>li:not(:last-child)::after{--q:calc((var(--i) + 1) / max(var(--n) - 1, 1));animation:trk-down linear both;animation-timeline:--trk;animation-range:cover calc(var(--lit-from) + var(--lit-span) * var(--p)) cover calc(var(--lit-from) + var(--lit-span) * var(--q))}
+    .trk-n{animation:trk-lit linear both;animation-timeline:--trk;animation-range:cover calc(var(--lit-from) + var(--lit-span) * var(--p) - 1%) cover calc(var(--lit-from) + var(--lit-span) * var(--p) + 2%)}
+    .trk-ph::after{animation:trk-veil linear both;animation-timeline:--trk;animation-range:cover calc(var(--lit-from) + var(--lit-span) * var(--p) - 4%) cover calc(var(--lit-from) + var(--lit-span) * var(--p) + 4%)}
+    .trk>li>h3,.trk>li>p:not(.trk-n){animation:trk-text linear both;animation-timeline:--trk;animation-range:cover calc(var(--lit-from) + var(--lit-span) * var(--p) - 3%) cover calc(var(--lit-from) + var(--lit-span) * var(--p) + 3%)}
+    /* Posters on the wall drift sideways as the wall passes */
+    .wall-vp{overflow:clip}
+    .wall7{animation:wall-drift linear both;animation-timeline:--wallv;animation-range:cover 0% cover 100%}
+  }
+  /* Experience: the second Roulette photograph slides in over the first */
+  @supports (animation-timeline:view()){
+    .collage>.ph:nth-child(2){animation:collage-in linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    .stages li::before{animation:stage-on linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  }
+}
+@keyframes room-in{from{scale:1.12}}
+@keyframes room-rise{from{opacity:.2;translate:0 .6em}}
+@keyframes room-out{to{translate:0 14%}}
+@keyframes room-dim{to{opacity:.45}}
+@keyframes light-up{from{opacity:0;scale:.7}}
+@keyframes trk-run{from{scale:0 1}to{scale:1 1}}
+@keyframes trk-down{from{scale:1 0}to{scale:1 1}}
+@keyframes trk-lit{from{background:transparent;color:var(--quiet);box-shadow:inset 0 0 0 2px var(--edge)}}
+@keyframes trk-veil{from{opacity:.5}to{opacity:0}}
+@keyframes trk-text{from{opacity:.55}}
+@keyframes wall-drift{from{translate:6% 0}to{translate:-18% 0}}
+@keyframes collage-in{from{translate:12% 24px;rotate:3deg}}
+@keyframes stage-on{from{opacity:.12}}
+/* Reduced motion (v8 fix): only the pointer depth stands still. translate:none had dropped every card's place, so the fan collapsed into one pile */
+@media (prefers-reduced-motion:reduce){
+  .fan{--mx:0!important;--my:0!important}
+}
+}
+
+@layer components{
+/* ---------- v8: moving pictures ----------
+   Three short clips, each 5 s or less, muted, played once when it is on screen (site.js), never with reduced motion or Save-Data.
+   The poster is the clip's first frame, so the card looks the same before, during a slow load and after it ends.
+   Home centre card: an AI-generated clip (Higgsfield), labelled on the Credits page. Photo band: Charminar at night (Pexels).
+   Directory: a stage lamp (Pexels) in the first empty stage. */
+.ph video,.fan-c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.fan-c video{border-radius:inherit}
+.stages .stage-live video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.9;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent 78%);mask-image:linear-gradient(#000 35%,transparent 78%)}
+/* ---------- v8: Movie Roulette's steps use the light track too (compact, vertical, on the ink band) ---------- */
+.rl-band .trk p:not(.trk-n){align-self:center;max-width:40ch;font-size:1.125rem;line-height:1.45}
+}

@@ -1,0 +1,154 @@
+# The Nobody Club website, version 4
+
+Plain HTML, CSS and JavaScript. There is no framework, no npm and no build step. Every page opens straight from a web server.
+
+Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../audit/SITE-V4-AUDIT.md` and the plan, with every decision and its reason, in `../audit/SITE-V4-PLAN.md`. Screenshots of both versions are in `../audit/img/site-v4/before/` and `after/`, with side-by-side pairs named `compare-<page>-<width>.jpg`.
+
+## What changed from version 3
+
+- **v8 (11 Dec 2026): polish.** Every font size is on one type scale. Home's hero fills exactly one screen, with a proof line and captions on the fan. The FAQ is in two columns. Some copy is warmer. See `../audit/v4-skill-audits/17-v8-home-polish.md`.
+- **v7 (11 Dec 2026): the pages rebuilt.** Experience, Watch, Wear and Directory each open on a full-bleed photograph of their own room. Every step sequence on the site is one "light track". Home's fan has seven cards and follows a mouse in depth. The new parts are in `assets/css/v7.css`, loaded after `site.css`. See `../audit/v4-skill-audits/16-v7-pages.md` and "v7 parts" below.
+- **v6 (11 Dec 2026): effects.** Same design as v5, with better motion. How joining works and How the stage works are now stacking cards. The footer is shorter, and the photographers' names sit in a "Photo credits" disclosure. The hero fan answers the pointer, the photo band drifts at five speeds, and the inner pages get small effects. See `../audit/v4-skill-audits/14-v6-effects.md` and "v6 parts" below.
+- **v5 (10 Dec 2026): colour.** Every photograph is now in natural colour (black and white read as generic), 17 photographs of Indian stages and Hyderabad were added, Home moved to a light page modelled on communitie.in's structure, and display type is set in sentence case. See `../audit/v4-skill-audits/13-v5-redesign.md`.
+- **Pictures carry the pages.** Version 3 had one real picture. Version 4 has 41 photographs by named photographers, each under a licence that allows this use, graded to one look. Home opens on a wall of them. They stand in for the club's own photographs, which replace them slot by slot as the nights happen.
+- **Fewer words.** Home shows 27 words on a phone's first screen (version 3: 79).
+- **No AI pictures or film.** The AI hero film, seat and stage stills and tee renders are gone. The tee print is set in type, and two marked slots wait for real tee photographs.
+- **Each page is its own room.** The mode switch is gone. Each page has a fixed theme (below), and moving between pages is a cut.
+- **Fonts are self-hosted.** No request goes to Google.
+
+## Pages and their themes
+
+| Page | File | Theme | Its moment |
+|---|---|---|---|
+| Home | `index.html` | Open door (light grey, white surfaces) | A fanned stack of colour photographs, the centre card in the door's yellow, dealt out once per visit; then a band of photo columns that drift as you scroll |
+| To experience | `experience/index.html` | Cut-out (white sheets) | Title cards for how the stage works, with the board of what's on |
+| To watch | `watch/index.html` | After hours, cinema | A screen and a strip of frames; tap a frame to put it on the screen |
+| To wear | `wear/index.html` | Frame yellow | The tee print turns between front and back |
+| To be found | `directory/index.html` | Somebody | A live preview of your listing as you fill the form |
+| Join | `join/index.html` | Open door (light grey) | The steps after joining light up when the form is sent |
+| Picture credits | `credits/index.html` | After hours | Every photograph, its author, source and licence |
+| Privacy and terms | `privacy/index.html` | After hours | A draft; the `{{…}}` parts are for the club. It stays out of search until they are filled. |
+| Not found | `404.html` | After hours | Root paths, so it only works on a real server |
+
+The themes are tokens at the top of `assets/css/site.css`, under `html[data-page-theme=…]`. The locked palette is `#FFFFFF`, `#141414`, `#F5B700` and `#FAE8B8`. Frame yellow is never used for text on white.
+
+## What moves
+
+Each moving part has one job. With reduced motion turned on, nothing moves and nothing is hidden.
+
+1. **Page cuts.** The browser's own cross-document View Transitions. Each theme has its cut (a wipe, a drop, a fade for the cinema), and a page always enters with its own cut, wherever you came from: the pages sit side by side, so no move between them implies an order. Only the browser's Back (a step back through history) plays the cut the other way. Browsers without View Transitions just change page.
+2. **The wall lights up.** On the first visit to Home in a session, the photographs come up from dark in a stagger (520 ms each). Never twice.
+3. **The light track (v7).** Every step sequence (Home, Experience, Watch, Wear) sits on one rail. As the section crosses the screen, a line of light runs along the rail and lights each number in turn, with its photograph and words. CSS only: a named view timeline on the list (`--trk`). Without scroll-driven animation, or with reduced motion, every step shows lit.
+4. **The closing lines** light word by word as they scroll in. CSS scroll-driven animation: one view timeline per line, and each word's range starts a step later (`--i` of `--n`, set by `site.js`). Screen readers get the whole sentence once.
+5. **The Watch screen and the Wear print** change only when tapped.
+
+## Taps, hover and focus
+
+- **Press.** The phone's grey tap flash is off, so every control answers on press: buttons and pictures give a little (scale 0.97 and 0.98), rows and links in text take a faint tint of their text colour (`--tint`), and phone-bar tabs take the current tab's colours. With reduced motion, pictures dim instead.
+- **Hover** only where a mouse can hover (`(hover: hover) and (pointer: fine)`), so nothing sticks after a tap.
+- **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
+- **Zoom** always works, strips included (`touch-action: manipulation`).
+
+## v8 parts
+
+The audit and plan behind this pass are in `../audit/v4-skill-audits/18-v7-v8-full-skill-audit.md`.
+
+**Moving pictures** (`assets/video/`)
+- Each clip has a WebM file, an MP4 file and a WebP poster (its first frame).
+- The markup is `<video data-once muted playsinline preload="none" poster="…" aria-hidden="true" tabindex="-1">`.
+- `site.js` plays each clip once when 60% of it is on screen, then leaves it on its last frame. There is no loop, and nothing moves for more than 5 seconds (WCAG 2.2.2).
+- A clip never plays with reduced motion or Save-Data.
+- `data-delay` holds a clip back by that many milliseconds. The hero clip waits 950 ms for the first deal.
+- The three clips:
+  - `hero-mic`: Home, the yellow centre card. **AI-generated** with Higgsfield (Seedance 2.5). It shows no people and no event, and it is labelled on the Credits page, in the footer and in the FAQ.
+  - `charminar-night`: Home, one tile in the photo band. Video by Balaraju Bhukya on Pexels (Pexels Licence), trimmed to 4.5 s past a close face.
+  - `spotlight`: Directory, the first empty stage. Video by Nino Souza on Pexels (Pexels Licence).
+- Clips are credited in `assets/credits.json` (`"type": "video"`) and listed first on the Credits page.
+
+**Other changes**
+- Movie Roulette's steps are a compact vertical light track (`.trk.trk-c.trk-v`) on the ink band.
+- The masthead photographs no longer animate `filter` while you scroll. An ink veil (`.room-ph::before`) fades in instead, which the compositor can run.
+- On phones, `scroll-padding-bottom` keeps focus and anchors above the bottom bar.
+- With reduced motion, the fan keeps its shape. Only the pointer depth stops.
+- Cache tags are `?v=v8`.
+
+## v7 parts
+
+- **Room masthead.** `<div class="room" id="room" style="--op:50% 40%">` holds `.room-ph` (one photograph, cover, with `--op` as its focus point) and `.room-t` (h1, lede, buttons). Watch's room is `section.room.room-screen#screen`; its `.room-ph` carries `data-screen`, so tapping a frame still changes it. Experience adds `nav.room-board` (set `--cols` to the number of links) under its room.
+- **Light track.** `<ol class="trk" role="list" style="--n:4">`, then `<li style="--i:0">` counting from 0, each holding `p.trk-n` (the number), an optional `div.ph.trk-ph` (a photograph; `.trk-poster` shows the poster whole, `.trk-no` sets the member number in type), `h3` and `p`. Add `.trk-c` for the compact size without photographs, and `.trk-v` to keep it vertical at every width (Watch's ticket panel). From 900 px the stops sit side by side; below that they run down a vertical rail.
+- **Bands.** `section.bnd.bnd-ink` or `.bnd-frame`, with `.bnd-in` inside. Each band sets its own colours, buttons and focus ring, and clips at its own edges.
+- **Directory.** `nav.craft-list` holds one link per craft: `b` for the name, `span.ph` for its photograph. `ul.stages` is the empty index. `.list7` holds the form and `.list-side`, the live preview (`[data-me]`, visible from the start) and a photograph.
+- **Unused after v7.** The `.stk` stacking-card rules and the old `.mast` and `.board` masthead rules are still in `site.css`, but no page uses them.
+- **Cache tags.** Every page loads `site.css`, `v7.css`, `config.js` and `site.js` with `?v=v7`.
+
+## v6 parts
+
+- **Stacking cards.** Markup: `<ol class="stk" role="list" style="--n:4">`, then one `<li class="stk-i" style="--i:0">` per step, counting from 0. Each card holds `.stk-pic` (a photograph, or `.stk-no` for the type panel) and `.stk-t` (`p.stk-n` with the step number, `h3`, `p`). Set `--n` to the number of cards; the offsets and scales come from `--i` and `--n`.
+- **Footer.** `footer.foot > .foot-in` holds three parts: `p.foot-line` (the sign-off line), `.foot-row` (`nav.foot-nav` with the five pages and `p.foot-reach` with Instagram, email and the hidden WhatsApp link), and `.foot-end` (logo, `p.foot-meta`, the Privacy link and `details.foot-cr`, the "Photo credits" disclosure with the page's photographers). From 768 px wide and 640 px tall the footer is `position: sticky; bottom: 0`, so the page lifts off it at the end. `site.js` adds `.open` to the footer while the credits are open, so a long list scrolls normally.
+- **Strip controls.** `site.js` adds `div.strip-ctl` after every `.strip` with two or more items: Previous and Next buttons (`button.sbtn`, named after the section's heading). The ends use `aria-disabled`, not `disabled`, so keyboard focus stays on the button. The controls hide when the strip does not overflow. A mouse can also drag a strip; a drag longer than 6 px does not count as a click.
+- **Cache tags.** Every page loads `assets/css/site.css?v=v6` and `assets/js/site.js?v=v6`. Change the tag on all 9 pages when either file changes. Photographs keep `?v=v5`.
+
+## Pictures and credits
+
+- Photographs: `assets/img/<slug>-800.webp` and `<slug>-1600.webp` (some sources stop at 1024 px). Served with `srcset`, fixed sizes and lazy loading below the first screen.
+- Every photograph has a record in `assets/credits.json`: file, sizes, subject, source page, author, licence and its link, the date the licence was checked, whether people can be recognised, the pages that use it (`used_on`, as `page#section`), its alt text and its grade. The Credits page and each page's footer are built from the same facts. A footer names the page's photographers in the order their photographs appear.
+- No photograph appears twice on one page (Home has 38 different ones, the club poster included). Two repeats are deliberate. On Watch, the frame on the screen is also in the strip below it. On Wear, the club poster hangs as the product and again on the wall of street posters.
+- Licences used: CC BY, CC BY-SA, CC0 and Public Domain Mark. No NC or ND licences.
+- To replace a photograph with the club's own, keep the file names and sizes, then remove or update its record in `credits.json` and on the Credits page.
+- Share image: `assets/img/og.jpg`, 1200 x 630, made from the brand type and one credited photograph.
+
+## Changing content
+
+Most content is written straight into the HTML. Three parts read from a data block on their page. While a list is empty, the page shows an honest empty state.
+
+| What | Where |
+|---|---|
+| Movie Roulette poll | `experience/index.html`, `#poll-data` |
+| Directory listings | `directory/index.html`, `#people-data` |
+| Watch | `watch/index.html`, `#watch-data` |
+
+The shapes are the same as in version 3 (see `../site/README.md`). Names and titles in Telugu, Devanagari or Urdu script are tagged with the right `lang` and get room above and below.
+
+Events are tickets, links that fill things in (`?act=`, `?want=`, `?q=`), Wear orders and the Story card all work as in version 3.
+
+Two views can be linked to: `watch/index.html?frame=3` opens with the third frame on the screen, and `wear/index.html?side=front` opens on the front of the tee. Tapping a frame or a side updates the address without adding history entries.
+
+## Settings
+
+`assets/js/config.js`, unchanged from version 3: `formEndpoint` (empty: forms open an email with every answer filled in), `whatsapp` (empty: no WhatsApp buttons) and `siteUrl`.
+
+## Running it locally
+
+From the `nobody` folder:
+
+```
+python -m http.server 4319 --bind 127.0.0.1 --directory site-v4
+```
+
+Then open http://127.0.0.1:4319. The project's `.claude/launch.json` has the same command under the name `site-v4`.
+
+## Measured on 10 December 2026 (after the pass-4 fixes)
+
+| Check | Result |
+|---|---|
+| Layout shift (CLS), Slow 4G, cache off | 0 on all 16 loads (8 pages at 390 and 1440 px) |
+| Largest paint (LCP) | 1.55 to 2.07 s at 390 px with 4x CPU slowdown; 1.39 to 1.64 s at 1440 px |
+| Sideways scroll | None from 305 to 1920 px, on 9 pages at 9 widths |
+| Touch targets | All at least 44 x 44 px |
+| Keyboard | Every stop on all 9 pages (332 at 390 px) has a focus ring of at least 3:1 against what is behind it |
+| Press and hover | Every control answers a press; hover only for mouse pointers |
+| Screen-reader tree | One h1 per page, no skipped heading levels, no unnamed control, no empty list items (Chrome's accessibility tree, read in order; not a live screen reader) |
+| Text over the Watch screen | At least 15.3:1 on every frame |
+| Without JavaScript | Every page reads in full |
+| Home first screen on a phone | 27 words |
+
+After the v6 effects pass (11 December 2026): still no sideways scroll on 9 pages at 9 widths, every target at least 44 px, no console errors, and CLS of 0.0022 or less. Home's LCP is 2.35 to 2.41 s at 390 px and 2.42 to 2.72 s at 1440 px (median 2.48 s) on Slow 4G with the cache off. Focus rings are at least 3:1 on every stop tested. The details are in `../audit/v4-skill-audits/14-v6-effects.md`, under "Results".
+
+The full record of the four audit passes is in `../audit/v4-skill-audits/` (start with its `README.md`).
+
+## Before going live
+
+1. Everything in version 3's list still applies: the domain, forms and privacy, and the open questions (Nights cadence, the WhatsApp number, merch prices and sizes, the Katyayani & Co. label).
+2. Photographs of the real tees for the two marked slots on Wear.
+3. The club's own photographs, to replace the credited ones as they come.
+4. Telugu, Devanagari and Urdu fonts, once listings in those scripts exist.

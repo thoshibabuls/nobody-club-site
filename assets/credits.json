@@ -1,0 +1,1886 @@
+[
+ {
+  "slug": "spotlight",
+  "type": "video",
+  "file": "assets/video/spotlight.mp4",
+  "subject": "A stage lamp burning (moving picture)",
+  "author": "Nino Souza",
+  "licence": "Pexels Licence",
+  "licence_url": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/video/spotlight-1535482/",
+  "provider": "pexels",
+  "checked": "2026-12-11",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "adapted": true,
+  "alt": "",
+  "note": "Cropped to 3:4, 5 s, no sound.",
+  "used_on": [
+   "directory/index.html"
+  ]
+ },
+ {
+  "slug": "charminar-night",
+  "type": "video",
+  "file": "assets/video/charminar-night.mp4",
+  "subject": "Charminar at night, Hyderabad (moving picture)",
+  "author": "Balaraju Bhukya",
+  "licence": "Pexels Licence",
+  "licence_url": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/video/charminar-night-street-hyderabad-20031164/",
+  "provider": "pexels",
+  "checked": "2026-12-11",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "adapted": true,
+  "alt": "",
+  "note": "Trimmed to 4.5 s (from 2.0 s, past a close face) and cropped to 3:4.",
+  "used_on": [
+   "index.html"
+  ]
+ },
+ {
+  "slug": "hero-mic",
+  "type": "video",
+  "file": "assets/video/hero-mic.mp4",
+  "subject": "An empty microphone under a spotlight (moving picture)",
+  "author": "AI-generated with Higgsfield",
+  "licence": "Generated for The Nobody Club",
+  "licence_url": "",
+  "source": "Higgsfield, model Seedance 2.5, 11 December 2026",
+  "provider": "higgsfield",
+  "checked": "2026-12-11",
+  "ai_generated": true,
+  "people_identifiable": false,
+  "adapted": true,
+  "alt": "",
+  "note": "Not a photograph of a real night. Re-encoded to 5 s, no sound.",
+  "used_on": [
+   "index.html"
+  ]
+ },
+ {
+  "file": "assets/img/food-stall-night-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 55176
+   },
+   {
+    "w": 1600,
+    "px": 1600,
+    "h": 1200,
+    "bytes": 126638
+   }
+  ],
+  "subject": "Street food stall at night, Hyderabad",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=181396187",
+  "author": "STLLR Photo",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "wikimedia",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A street food stall lit up at night in Hyderabad",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "food-stall-night"
+ },
+ {
+  "file": "assets/img/headlights-street-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 449,
+    "bytes": 19412
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 575,
+    "bytes": 28438
+   }
+  ],
+  "subject": "A dark street with headlights, Hyderabad",
+  "source": "https://www.flickr.com/photos/58385162@N05/6115560797",
+  "author": "Mahin Fayaz",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "404.html"
+  ],
+  "alt": "Headlights on a dark street in Hyderabad",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "headlights-street"
+ },
+ {
+  "file": "assets/img/light-trails-1-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 565,
+    "bytes": 15976
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 723,
+    "bytes": 23490
+   }
+  ],
+  "subject": "Traffic light trails at night, Hyderabad",
+  "source": "https://www.flickr.com/photos/35631458@N02/3547413705",
+  "author": "kalyan02",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "experience/index.html"
+  ],
+  "alt": "Car lights streaking down a Hyderabad road at night",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "light-trails-1"
+ },
+ {
+  "file": "assets/img/auto-night-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 1067,
+    "bytes": 53704
+   },
+   {
+    "w": 1600,
+    "px": 1600,
+    "h": 2133,
+    "bytes": 165724
+   }
+  ],
+  "subject": "Auto rickshaw at night",
+  "source": "https://wordpress.org/photos/photo/71765bde7b/",
+  "author": "Satyam Vishwakarma (Satya)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "provider": "wordpress",
+  "checked": "2026-12-10",
+  "licence_check": "ok: publicdomain/zero",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "An auto rickshaw parked under a street light at night",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "auto-night"
+ },
+ {
+  "file": "assets/img/mic-grey-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 11150
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 15710
+   }
+  ],
+  "subject": "Microphone on a stand",
+  "source": "https://www.flickr.com/photos/135396164@N05/25862728632",
+  "author": "freestocks.org",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: publicdomain/zero",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "watch/index.html",
+   "directory/index.html"
+  ],
+  "alt": "A microphone on a stand against warm, out-of-focus lights",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "mic-grey"
+ },
+ {
+  "file": "assets/img/mic-red-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 23104
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 31546
+   }
+  ],
+  "subject": "Microphone under stage light",
+  "source": "https://www.flickr.com/photos/16638697@N00/555287661",
+  "author": "eschipul",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "An old-style microphone glowing under red stage light",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "mic-red"
+ },
+ {
+  "file": "assets/img/stage-stool-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 525,
+    "bytes": 46204
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 672,
+    "bytes": 66374
+   }
+  ],
+  "subject": "An audience facing a stage with a stool",
+  "source": "https://www.flickr.com/photos/43948404@N00/3734837951",
+  "author": "batmoo",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html",
+   "experience/index.html"
+  ],
+  "alt": "An audience facing a lit stage with one stool and a microphone",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "stage-stool"
+ },
+ {
+  "file": "assets/img/audience-faces-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 525,
+    "bytes": 50402
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 672,
+    "bytes": 75378
+   }
+  ],
+  "subject": "An audience during a show",
+  "source": "https://www.flickr.com/photos/43948404@N00/3734839253",
+  "author": "batmoo",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "An audience watching a show, faces lit by the stage",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "audience-faces"
+ },
+ {
+  "file": "assets/img/theatre-interval-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 64664
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 93864
+   }
+  ],
+  "subject": "A theatre audience at the interval",
+  "source": "https://www.flickr.com/photos/89165847@N00/10690288613",
+  "author": "mikecogh",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A small theatre between acts, the audience in their seats",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "theatre-interval"
+ },
+ {
+  "file": "assets/img/open-mic-bar-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 550,
+    "bytes": 69092
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 704,
+    "bytes": 102596
+   }
+  ],
+  "subject": "An open mic night at a small music bar",
+  "source": "https://www.flickr.com/photos/81464596@N00/16433812461",
+  "author": "James Willamor",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A band playing an open mic night in a small bar",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "open-mic-bar"
+ },
+ {
+  "file": "assets/img/hands-to-stage-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 525,
+    "bytes": 14258
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 672,
+    "bytes": 19398
+   }
+  ],
+  "subject": "Hands raised to a lit stage",
+  "source": "https://www.flickr.com/photos/45409431@N00/9391593778",
+  "author": "marfis75",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "wear/index.html"
+  ],
+  "alt": "Hands raised against a bright stage",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "hands-to-stage"
+ },
+ {
+  "file": "assets/img/film-posters-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 536,
+    "bytes": 86614
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 686,
+    "bytes": 134304
+   }
+  ],
+  "subject": "Hand-printed film posters on a wall",
+  "source": "https://www.flickr.com/photos/18259771@N00/3412231504",
+  "author": "Paul Keller",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "experience/index.html",
+   "wear/index.html"
+  ],
+  "alt": "Hand-printed film posters pasted on a yellow wall",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "film-posters"
+ },
+ {
+  "file": "assets/img/reading-light-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 536,
+    "bytes": 19440
+   },
+   {
+    "w": 1600,
+    "px": 1023,
+    "h": 685,
+    "bytes": 28208
+   }
+  ],
+  "subject": "A poetry reading under one light",
+  "source": "https://www.flickr.com/photos/34814793@N02/3538511706",
+  "author": "paulinebalba",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html",
+   "directory/index.html"
+  ],
+  "alt": "A poet reading under a single warm light",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "reading-light"
+ },
+ {
+  "file": "assets/img/reading-dark-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 24990
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 37714
+   }
+  ],
+  "subject": "A reading in a dark room",
+  "source": "https://www.flickr.com/photos/14246736@N06/6467108627",
+  "author": "kellywritershouse",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html",
+   "directory/index.html"
+  ],
+  "alt": "A reader at a microphone in a dark room",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "reading-dark"
+ },
+ {
+  "file": "assets/img/rapper-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 570,
+    "bytes": 16156
+   },
+   {
+    "w": 1600,
+    "px": 1023,
+    "h": 729,
+    "bytes": 29902
+   }
+  ],
+  "subject": "A performer with a microphone",
+  "source": "https://www.flickr.com/photos/41431665@N07/30456436870",
+  "author": "COD Newsroom",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A performer rapping into a hand-held microphone",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "rapper"
+ },
+ {
+  "file": "assets/img/open-mic-lectern-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 36842
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 57464
+   }
+  ],
+  "subject": "A speaker at an open mic",
+  "source": "https://www.flickr.com/photos/14246736@N06/5588581173",
+  "author": "kellywritershouse",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html",
+   "watch/index.html"
+  ],
+  "alt": "A speaker at a lectern at an open mic night",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "open-mic-lectern"
+ },
+ {
+  "file": "assets/img/blank-screen-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 467,
+    "bytes": 25412
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 598,
+    "bytes": 35062
+   }
+  ],
+  "subject": "A cinema audience facing a blank screen",
+  "source": "https://www.flickr.com/photos/24226200@N00/1125019024",
+  "author": "ToastyKen",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "experience/index.html",
+   "watch/index.html"
+  ],
+  "alt": "An audience in the dark facing a lit, blank screen",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "blank-screen"
+ },
+ {
+  "file": "assets/img/crowd-behind-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 17834
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 24530
+   }
+  ],
+  "subject": "An audience seen from behind",
+  "source": "https://www.flickr.com/photos/13071852@N00/4907228804",
+  "author": "treehouse1977",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "join/index.html"
+  ],
+  "alt": "An audience seen from behind, their heads against the light",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "crowd-behind"
+ },
+ {
+  "file": "assets/img/projector-booth-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 532,
+    "bytes": 48260
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 681,
+    "bytes": 75056
+   }
+  ],
+  "subject": "A projectionist in the booth",
+  "source": "https://www.flickr.com/photos/41894175704@N01/5071332589",
+  "author": "Jace",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "experience/index.html",
+   "watch/index.html"
+  ],
+  "alt": "A projectionist working beside a film projector",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "projector-booth"
+ },
+ {
+  "file": "assets/img/small-stage-band-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 450,
+    "bytes": 35350
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 576,
+    "bytes": 51924
+   }
+  ],
+  "subject": "A band on a small stage",
+  "source": "https://www.flickr.com/photos/44882119@N00/5791232350",
+  "author": "FunGi_ (Trading)",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html",
+   "experience/index.html"
+  ],
+  "alt": "A band playing on a small stage",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "small-stage-band"
+ },
+ {
+  "file": "assets/img/smoke-crowd-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 36380
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 97186
+   }
+  ],
+  "subject": "A crowd in stage smoke",
+  "source": "https://www.flickr.com/photos/41057838@N00/2637837059",
+  "author": "i eated a cookie",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "experience/index.html",
+   "wear/index.html"
+  ],
+  "alt": "A crowd seen through stage smoke and light",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "smoke-crowd"
+ },
+ {
+  "file": "assets/img/cinema-hall-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 533,
+    "bytes": 50684
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 682,
+    "bytes": 78460
+   }
+  ],
+  "subject": "A cinema hall with its audience",
+  "source": "https://www.flickr.com/photos/78787798@N04/7331104838",
+  "author": "Direitos Urbanos",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "experience/index.html",
+   "watch/index.html"
+  ],
+  "alt": "A cinema hall with red seats and an audience waiting",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "cinema-hall"
+ },
+ {
+  "file": "assets/img/posters-pillar-1-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 82322
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 125360
+   }
+  ],
+  "subject": "Posters on a street pillar",
+  "source": "https://www.flickr.com/photos/95413346@N00/16158438597",
+  "author": "Elvert Barnes",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "wear/index.html"
+  ],
+  "alt": "Event posters pasted on a street pillar",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "posters-pillar-1"
+ },
+ {
+  "file": "assets/img/castro-audience-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 32282
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 45424
+   }
+  ],
+  "subject": "An old cinema with its screen lit",
+  "source": "https://www.flickr.com/photos/35034347485@N01/482691307",
+  "author": "allaboutgeorge",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "watch/index.html"
+  ],
+  "alt": "An old picture palace, the screen lit and the audience in the dark",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "castro-audience"
+ },
+ {
+  "file": "assets/img/projector-booth-2-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 590,
+    "bytes": 73694
+   },
+   {
+    "w": 1600,
+    "px": 1023,
+    "h": 755,
+    "bytes": 119834
+   }
+  ],
+  "subject": "A film projector in its booth",
+  "source": "https://www.flickr.com/photos/41894175704@N01/5071329129",
+  "author": "Jace",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "watch/index.html"
+  ],
+  "alt": "A film projector in a projection booth",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "projector-booth-2"
+ },
+ {
+  "file": "assets/img/projector-reels-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 57260
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 91408
+   }
+  ],
+  "subject": "A film projector with its reels",
+  "source": "https://www.flickr.com/photos/65172294@N00/261011199",
+  "author": "get directly down",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "watch/index.html"
+  ],
+  "alt": "A film projector with its reels turning",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "projector-reels"
+ },
+ {
+  "file": "assets/img/civic-theatre-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 629,
+    "bytes": 73024
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 805,
+    "bytes": 113906
+   }
+  ],
+  "subject": "A picture palace interior, archive photograph",
+  "source": "https://www.flickr.com/photos/35759981@N08/15785225167",
+  "author": "Archives New Zealand",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "watch/index.html"
+  ],
+  "alt": "An old picture palace seen from the balcony, archive photograph",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "civic-theatre"
+ },
+ {
+  "file": "assets/img/barkly-theatre-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 650,
+    "bytes": 95234
+   },
+   {
+    "w": 1600,
+    "px": 1000,
+    "h": 812,
+    "bytes": 144990
+   }
+  ],
+  "subject": "A single-screen cinema interior, archive photograph",
+  "source": "https://www.flickr.com/photos/60849810@N05/6924351981",
+  "author": "State Library Victoria Collections",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "watch/index.html"
+  ],
+  "alt": "A single-screen cinema's empty seats, archive photograph",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "barkly-theatre"
+ },
+ {
+  "file": "assets/img/windsor-theatre-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 630,
+    "bytes": 96182
+   },
+   {
+    "w": 1600,
+    "px": 1000,
+    "h": 788,
+    "bytes": 147784
+   }
+  ],
+  "subject": "A single-screen cinema interior, archive photograph",
+  "source": "https://www.flickr.com/photos/60849810@N05/6778236358",
+  "author": "State Library Victoria Collections",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "watch/index.html"
+  ],
+  "alt": "A single-screen cinema with its stage and screen, archive photograph",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "windsor-theatre"
+ },
+ {
+  "file": "assets/img/cine-camera-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 30810
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 50554
+   }
+  ],
+  "subject": "A film projector in the dark",
+  "source": "https://www.flickr.com/photos/26673904@N00/4106850809",
+  "author": "big-ashb",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "watch/index.html"
+  ],
+  "alt": "A film projector in a dark booth, its lamp glowing",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "cine-camera"
+ },
+ {
+  "file": "assets/img/posters-pillar-2-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 61476
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 92786
+   }
+  ],
+  "subject": "Posters on a street pillar",
+  "source": "https://www.flickr.com/photos/95413346@N00/16156534298",
+  "author": "Elvert Barnes",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "wear/index.html"
+  ],
+  "alt": "Posters for a music night on a street pillar",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "posters-pillar-2"
+ },
+ {
+  "file": "assets/img/guitar-close-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 30418
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 45782
+   }
+  ],
+  "subject": "Hands on a guitar, close",
+  "source": "https://www.flickr.com/photos/59606411@N00/563682853",
+  "author": "spatulated",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "directory/index.html"
+  ],
+  "alt": "A close view of fingers on a guitar neck",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "guitar-close"
+ },
+ {
+  "file": "assets/img/guitar-chord-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 20996
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 29616
+   }
+  ],
+  "subject": "A guitar chord",
+  "source": "https://www.flickr.com/photos/186095195@N02/49404266548",
+  "author": "chocolatedazzles",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "directory/index.html"
+  ],
+  "alt": "A hand holding a chord on a guitar",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "guitar-chord"
+ },
+ {
+  "file": "assets/img/keyboard-room-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 532,
+    "bytes": 43736
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 681,
+    "bytes": 62038
+   }
+  ],
+  "subject": "A musician at a keyboard",
+  "source": "https://www.flickr.com/photos/95254030@N04/11126197236",
+  "author": "K A J O",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "directory/index.html"
+  ],
+  "alt": "A musician at a keyboard in a rehearsal room",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "keyboard-room"
+ },
+ {
+  "file": "assets/img/rehearsal-room-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 39370
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 55846
+   }
+  ],
+  "subject": "A band rehearsal room",
+  "source": "https://www.flickr.com/photos/95058225@N04/14195160750",
+  "author": "Historyworks Photography",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "directory/index.html"
+  ],
+  "alt": "A band rehearsing in a small studio",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "rehearsal-room"
+ },
+ {
+  "file": "assets/img/film-crew-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 673,
+    "bytes": 95994
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 861,
+    "bytes": 141282
+   }
+  ],
+  "subject": "A film crew on set",
+  "source": "https://www.flickr.com/photos/75348994@N00/269586482",
+  "author": "jai Mansson’s photography",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "watch/index.html",
+   "directory/index.html"
+  ],
+  "alt": "A film crew working a camera on set",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "film-crew",
+  "author_note": "Source spells it jai Mansson's photography. (straight apostrophe, final full stop); typographic form shown on the site."
+ },
+ {
+  "file": "assets/img/poster-a4-2026-800.webp",
+  "subject": "The Nobody Club A4 poster, 2026",
+  "source": "The Nobody Club",
+  "author": "The Nobody Club",
+  "licence": "The club's own",
+  "checked": "2026-12-10",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "experience/index.html",
+   "wear/index.html"
+  ],
+  "alt": "The Nobody Club's 2026 A4 poster",
+  "slug": "poster-a4-2026"
+ },
+ {
+  "file": "assets/img/singer-guitar-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 535,
+    "bytes": 54134
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 685,
+    "bytes": 76626
+   }
+  ],
+  "subject": "A singer with a guitar",
+  "source": "https://www.flickr.com/photos/90374288@N00/4404900423",
+  "author": "naveen p. m.",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A singer with a guitar, eyes closed, under warm light",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "singer-guitar",
+  "title_at_source": "Ameeth Thomas & Siddharth Srinivasan/Junkyard Groove"
+ },
+ {
+  "file": "assets/img/string-light-stage-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 75974
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 123720
+   }
+  ],
+  "subject": "An outdoor stage under string lights",
+  "source": "https://www.flickr.com/photos/75938119@N04/39889446952",
+  "author": "cat_collector",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A band on an outdoor stage hung with string lights at night",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "string-light-stage",
+  "title_at_source": "A music jam in a beach cafe, Arambol, India"
+ },
+ {
+  "file": "assets/img/dance-troupe-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 640,
+    "bytes": 55678
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 819,
+    "bytes": 77976
+   }
+  ],
+  "subject": "A dance troupe on stage",
+  "source": "https://www.flickr.com/photos/34128007@N04/5423609672",
+  "author": "Prayitno / Thank you for (12 millions +) view",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A dance troupe in bright costumes under coloured stage lights",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "dance-troupe",
+  "title_at_source": "INDIA Dance"
+ },
+ {
+  "file": "assets/img/dancers-light-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 640,
+    "bytes": 43812
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 819,
+    "bytes": 63914
+   }
+  ],
+  "subject": "Dancers in stage light",
+  "source": "https://www.flickr.com/photos/34128007@N04/5423612588",
+  "author": "Prayitno / Thank you for (12 millions +) view",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "Two dancers in green and red skirts under spotlights",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "dancers-light",
+  "title_at_source": "Jay Ho India Dances"
+ },
+ {
+  "file": "assets/img/dance-group-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 640,
+    "bytes": 38500
+   },
+   {
+    "w": 1600,
+    "px": 1023,
+    "h": 819,
+    "bytes": 54024
+   }
+  ],
+  "subject": "A dance group performing",
+  "source": "https://www.flickr.com/photos/34128007@N04/5423006589",
+  "author": "Prayitno / Thank you for (12 millions +) view",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "Dancers swirling wide skirts on a lit stage",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "dance-group",
+  "title_at_source": "Bollywood Dancers"
+ },
+ {
+  "file": "assets/img/saree-dance-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 35370
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 54436
+   }
+  ],
+  "subject": "Dancers in sarees",
+  "source": "https://www.flickr.com/photos/35468147898@N01/1838827739",
+  "author": "the_steve_cox",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "Three dancers in white sarees mid-step",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "saree-dance",
+  "title_at_source": "Indian Classical Dance"
+ },
+ {
+  "file": "assets/img/theatre-play-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 61992
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 97604
+   }
+  ],
+  "subject": "A theatre play on stage",
+  "source": "https://www.flickr.com/photos/92269745@N00/5985975616",
+  "author": "ralph and jenny",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "watch/index.html"
+  ],
+  "alt": "Actors in costume on a theatre stage during a play",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "theatre-play",
+  "title_at_source": "'Much Ado About Nothing'"
+ },
+ {
+  "file": "assets/img/charminar-street-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 600,
+    "bytes": 74026
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 768,
+    "bytes": 113714
+   }
+  ],
+  "subject": "A street leading to Charminar, Hyderabad",
+  "source": "https://www.flickr.com/photos/56796376@N00/3920181637",
+  "author": "mckaysavage",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A busy street in the old city with Charminar at its end",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "charminar-street",
+  "title_at_source": "India - Hyderabad - 130 - Charminar"
+ },
+ {
+  "file": "assets/img/charminar-crowd-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 577,
+    "bytes": 80982
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 739,
+    "bytes": 130546
+   }
+  ],
+  "subject": "A crowd near Charminar, Hyderabad",
+  "source": "https://www.flickr.com/photos/64297698@N07/7846521564",
+  "author": "Debajyoti_Das",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [],
+  "alt": "A crowd of people in the old city near Charminar",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "charminar-crowd",
+  "title_at_source": "Eerie Atmosphere @ Charminar"
+ },
+ {
+  "file": "assets/img/charminar-sky-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 682,
+    "bytes": 58352
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 873,
+    "bytes": 89742
+   }
+  ],
+  "subject": "Charminar, Hyderabad",
+  "source": "https://www.flickr.com/photos/72029179@N00/3305853097",
+  "author": "abhinaba",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "Charminar against a blue sky",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "charminar-sky",
+  "title_at_source": "Charminar, Hyderabad"
+ },
+ {
+  "file": "assets/img/flower-seller-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 547,
+    "bytes": 64576
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 700,
+    "bytes": 90426
+   }
+  ],
+  "subject": "A flower seller, Hyderabad",
+  "source": "https://www.flickr.com/photos/58385162@N05/6864963791",
+  "author": "Mahin Fayaz",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A woman selling marigolds and roses at a market stall",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "flower-seller",
+  "title_at_source": "business"
+ },
+ {
+  "file": "assets/img/laad-bazaar-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 351,
+    "bytes": 67714
+   },
+   {
+    "w": 1600,
+    "px": 1023,
+    "h": 449,
+    "bytes": 106226
+   }
+  ],
+  "subject": "Laad Bazaar, Hyderabad",
+  "source": "https://www.flickr.com/photos/51668926@N00/6111054896",
+  "author": "ruffin_ready",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html",
+   "join/index.html"
+  ],
+  "alt": "Laad Bazaar’s shops and shoppers, Charminar behind",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "laad-bazaar",
+  "title_at_source": "Hyderabad bazaar"
+ },
+ {
+  "file": "assets/img/drum-circle-smile-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 768,
+    "bytes": 64650
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 983,
+    "bytes": 95934
+   }
+  ],
+  "subject": "A drum circle",
+  "source": "https://www.flickr.com/photos/52243088@N00/12710370054",
+  "author": "Joel’s Goa Pics",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A young woman laughing as she plays a hand drum",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "drum-circle-smile",
+  "title_at_source": "Drums Circle by Arthur Fernandes",
+  "author_note": "Source spells it Joel's Goa Pics (straight apostrophe); typographic form shown on the site."
+ },
+ {
+  "file": "assets/img/kebabs-night-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 534,
+    "bytes": 44508
+   },
+   {
+    "w": 1600,
+    "px": 1024,
+    "h": 683,
+    "bytes": 62448
+   }
+  ],
+  "subject": "Kebabs at a night food stall, Hyderabad",
+  "source": "https://www.flickr.com/photos/40873058@N00/9453890725",
+  "author": "saish746",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "provider": "flickr",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/2.0",
+  "ai_generated": false,
+  "people_identifiable": false,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "Kebabs piled on a plate at a night food stall",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "kebabs-night",
+  "title_at_source": "Ready for sell"
+ },
+ {
+  "file": "assets/img/open-mic-series-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 450,
+    "bytes": 46190
+   },
+   {
+    "w": 1600,
+    "px": 1280,
+    "h": 720,
+    "bytes": 97934
+   }
+  ],
+  "subject": "A group on stage at an open mic night",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=200085783",
+  "author": "Suyash Dwivedi",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "provider": "wikimedia",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/4.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html",
+   "experience/index.html"
+  ],
+  "alt": "Performers taking a bow together on a small stage at an open mic night",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "open-mic-series",
+  "title_at_source": "Open Mic Series - Celebrating Creativity Beyond Wikimedia - WikiConference India 2026 - Kochi 026"
+ },
+ {
+  "file": "assets/img/open-mic-speaker-800.webp",
+  "sizes": [
+   {
+    "w": 800,
+    "px": 800,
+    "h": 1199,
+    "bytes": 91066
+   },
+   {
+    "w": 1600,
+    "px": 1280,
+    "h": 1919,
+    "bytes": 212180
+   }
+  ],
+  "subject": "A speaker at an open mic",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=200085709",
+  "author": "Suyash Dwivedi",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "provider": "wikimedia",
+  "checked": "2026-12-10",
+  "licence_check": "ok: licenses/by-sa/4.0",
+  "ai_generated": false,
+  "people_identifiable": true,
+  "used_on": [
+   "index.html"
+  ],
+  "alt": "A man speaking into a microphone at an open mic",
+  "grade": "natural colour",
+  "adapted": true,
+  "slug": "open-mic-speaker",
+  "title_at_source": "Open Mic Series - Celebrating Creativity Beyond Wikimedia - WikiConference India 2026 - Kochi 010"
+ }
+]
