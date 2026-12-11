@@ -49,6 +49,24 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v9.3: the joining steps come alive; page headers open when their photograph arrives
+
+- **Home, How joining works** (scroll-scrubbed on `--trk`, tied to the light reaching each step):
+  - photographs wipe in (`trk-wipe`);
+  - each number sends out one ring (`.trk-n::after`);
+  - the step 1 poster is scanned (`.trk-poster::before`);
+  - the member number rolls like an odometer to 047 (`.trk-no .odo`, three digit strips that rest on 047).
+- **Header photographs (Merch, Watch, Experience, Directory):**
+  - **Held dark:** each stays dark until it has arrived; site.js adds `.room.is-open` (at 2.4 s at most), and without the script CSS opens it at 2.6 s with `room-hold`.
+  - **How each opens:** per page theme, set by `--room-closed` and `--room-opened`:
+    - Watch: a curtain parting;
+    - Merch: a print pulled up;
+    - Directory: a spotlight widening (`circle()`);
+    - Experience: the lights coming up (opacity).
+  - **Heading:** it sits in `.rv` and rises through its own line.
+  - **Preloading:** each header photograph is preloaded.
+  - **Reduced motion:** no held state and no movement.
+
 ## v9.2: Merch, a Home button, and a photo wall that scrolls along
 
 - **Wear is now Merch.**
