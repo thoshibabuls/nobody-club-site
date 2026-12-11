@@ -78,13 +78,24 @@
   const clips = $$('video[data-once]');
   if (clips.length && !reduced() && !saveData && 'IntersectionObserver' in window) {
     const start = v => { v.muted = true; v.playsInline = true; const p = v.play(); if (p && p.catch) p.catch(() => { /* autoplay refused: the poster stays */ }); };
+    /* v8.1: each time a clip comes back on screen it plays again from the start (once per visit to it, still 5 s at most),
+       and with a mouse, pointing at a clip that has finished plays it again. Off screen it pauses, so nothing runs unseen. */
     const vio = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const v = e.target; vio.unobserve(v);
-      const wait = +v.getAttribute('data-delay') || 0;
-      if (wait) setTimeout(() => start(v), wait); else start(v);
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (v.dataset.seen === 'in') return;
+        v.dataset.seen = 'in';
+        try { v.currentTime = 0; } catch (x) { /* not loaded yet */ }
+        const wait = v.dataset.plays ? 0 : (+v.getAttribute('data-delay') || 0);
+        v.dataset.plays = String((+v.dataset.plays || 0) + 1);
+        if (wait) setTimeout(() => start(v), wait); else start(v);
+      } else if (v.dataset.seen === 'in') { v.dataset.seen = 'out'; v.pause(); }
     }), { threshold: .6 });
-    clips.forEach(v => vio.observe(v));
+    clips.forEach(v => {
+      vio.observe(v);
+      const host = v.closest('.fan-c, .ph') || v.parentElement;
+      host.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse' && (v.ended || v.paused) && v.dataset.seen === 'in') { try { v.currentTime = 0; } catch (x) {} start(v); } });
+    });
   }
 
   /* ---------- Photographs fade in once decoded (v6) ----------

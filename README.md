@@ -49,6 +49,21 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v8.1: one step design per page
+
+The user's review of v8 said it was the "same design everywhere": the light track was on five sections, and the six empty stages looked identical. Each step section now takes its design from its page's own world:
+
+- **Home, How joining works:** the light track, with photographs. It stays as the site's signature.
+- **Experience, How the stage works:** ticket stubs (`ol.stubs > li.stub`). Each has a photograph, a torn edge with notches, and a number on the tear. They are a row of four on desktop and swipe sideways on phones.
+- **Experience, Movie Roulette:** four large yellow numerals on the ink band (`ol.nums`).
+- **Watch, Screen your film:** frames on a film strip (`ol.reel`). Its sprocket holes roll as the strip passes the screen.
+- **Wear, How ordering works:** three swing tags with a punched hole (`ol.tags > li.tag`). They hang at small angles and swing when the pointer reaches them.
+- **Directory, the index:** each empty stage shows its own craft, dimly lit and brighter on hover. The photographs are `theatre-play`, `projector-reels`, `mic-red`, `open-mic-lectern`, `small-stage-band` and `projector-booth`. The lamp clip was removed: it barely moved, so it looked like a still image.
+
+Also in v8.1:
+- The first fan card is `charminar-crowd`; the open-mic photograph cropped badly at that size.
+- On Experience, What's on lost the sub-headings that repeated the tickets' own names. "Every Saturday evening" moved into the Nobody Nights ticket.
+
 ## v8 parts
 
 The audit and plan behind this pass are in `../audit/v4-skill-audits/18-v7-v8-full-skill-audit.md`.
@@ -56,13 +71,12 @@ The audit and plan behind this pass are in `../audit/v4-skill-audits/18-v7-v8-fu
 **Moving pictures** (`assets/video/`)
 - Each clip has a WebM file, an MP4 file and a WebP poster (its first frame).
 - The markup is `<video data-once muted playsinline preload="none" poster="…" aria-hidden="true" tabindex="-1">`.
-- `site.js` plays each clip once when 60% of it is on screen, then leaves it on its last frame. There is no loop, and nothing moves for more than 5 seconds (WCAG 2.2.2).
+- `site.js` plays each clip from the start whenever 60% of it comes on screen, then leaves it on its last frame. Off screen it pauses. With a mouse, pointing at a finished clip plays it again. There is no loop, and nothing moves for more than 5 seconds unasked (WCAG 2.2.2).
 - A clip never plays with reduced motion or Save-Data.
 - `data-delay` holds a clip back by that many milliseconds. The hero clip waits 950 ms for the first deal.
 - The three clips:
   - `hero-mic`: Home, the yellow centre card. **AI-generated** with Higgsfield (Seedance 2.5). It shows no people and no event, and it is labelled on the Credits page, in the footer and in the FAQ.
   - `charminar-night`: Home, one tile in the photo band. Video by Balaraju Bhukya on Pexels (Pexels Licence), trimmed to 4.5 s past a close face.
-  - `spotlight`: Directory, the first empty stage. Video by Nino Souza on Pexels (Pexels Licence).
 - Clips are credited in `assets/credits.json` (`"type": "video"`) and listed first on the Credits page.
 
 **Other changes**

@@ -1,25 +1,5 @@
 [
  {
-  "slug": "spotlight",
-  "type": "video",
-  "file": "assets/video/spotlight.mp4",
-  "subject": "A stage lamp burning (moving picture)",
-  "author": "Nino Souza",
-  "licence": "Pexels Licence",
-  "licence_url": "https://www.pexels.com/license/",
-  "source": "https://www.pexels.com/video/spotlight-1535482/",
-  "provider": "pexels",
-  "checked": "2026-12-11",
-  "ai_generated": false,
-  "people_identifiable": false,
-  "adapted": true,
-  "alt": "",
-  "note": "Cropped to 3:4, 5 s, no sound.",
-  "used_on": [
-   "directory/index.html"
-  ]
- },
- {
   "slug": "charminar-night",
   "type": "video",
   "file": "assets/video/charminar-night.mp4",
@@ -258,7 +238,8 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
-   "index.html"
+   "index.html",
+   "directory/index.html"
   ],
   "alt": "An old-style microphone glowing under red stage light",
   "grade": "natural colour",
@@ -292,8 +273,7 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
-   "index.html",
-   "experience/index.html"
+   "index.html"
   ],
   "alt": "An audience facing a lit stage with one stool and a microphone",
   "grade": "natural colour",
@@ -605,7 +585,8 @@
   "people_identifiable": true,
   "used_on": [
    "index.html",
-   "watch/index.html"
+   "watch/index.html",
+   "directory/index.html"
   ],
   "alt": "A speaker at a lectern at an open mic night",
   "grade": "natural colour",
@@ -711,7 +692,8 @@
   "people_identifiable": true,
   "used_on": [
    "experience/index.html",
-   "watch/index.html"
+   "watch/index.html",
+   "directory/index.html"
   ],
   "alt": "A projectionist working beside a film projector",
   "grade": "natural colour",
@@ -746,7 +728,8 @@
   "people_identifiable": true,
   "used_on": [
    "index.html",
-   "experience/index.html"
+   "experience/index.html",
+   "directory/index.html"
   ],
   "alt": "A band playing on a small stage",
   "grade": "natural colour",
@@ -955,7 +938,8 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
-   "watch/index.html"
+   "watch/index.html",
+   "directory/index.html"
   ],
   "alt": "A film projector with its reels turning",
   "grade": "natural colour",
@@ -1383,7 +1367,8 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
-   "index.html"
+   "index.html",
+   "experience/index.html"
   ],
   "alt": "A band on an outdoor stage hung with string lights at night",
   "grade": "natural colour",
@@ -1559,7 +1544,8 @@
   "people_identifiable": false,
   "used_on": [
    "index.html",
-   "watch/index.html"
+   "watch/index.html",
+   "directory/index.html"
   ],
   "alt": "Actors in costume on a theatre stage during a play",
   "grade": "natural colour",
@@ -1628,7 +1614,9 @@
   "licence_check": "ok: licenses/by-sa/2.0",
   "ai_generated": false,
   "people_identifiable": false,
-  "used_on": [],
+  "used_on": [
+   "index.html"
+  ],
   "alt": "A crowd of people in the old city near Charminar",
   "grade": "natural colour",
   "adapted": true,
@@ -1839,7 +1827,6 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
-   "index.html",
    "experience/index.html"
   ],
   "alt": "Performers taking a bow together on a small stage at an open mic night",
