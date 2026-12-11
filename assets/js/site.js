@@ -110,6 +110,20 @@
     }
   }
 
+  /* ---------- The photo band (v9.2): phones show three columns, so the fourth and fifth columns' photographs join them ----------
+     Ten photographs to a column on a phone, six on wider screens; moving the same elements keeps the photographs loaded only once. */
+  const cols = $$('.cols > .col');
+  if (cols.length === 5 && window.matchMedia) {
+    const homeTiles = cols.map(c => Array.from(c.children));
+    const mq = matchMedia('(max-width:767px)');
+    const lay = () => {
+      if (mq.matches) { homeTiles[3].forEach((t, k) => cols[k < 4 ? 0 : 2].append(t)); homeTiles[4].forEach((t, k) => cols[k < 4 ? 1 : 2].append(t)); }
+      else homeTiles.forEach((ts, k) => ts.forEach(t => cols[k].append(t)));
+    };
+    lay();
+    if (mq.addEventListener) mq.addEventListener('change', lay); else if (mq.addListener) mq.addListener(lay);
+  }
+
   /* ---------- Photographs fade in once decoded (v6) ----------
      Only lazy pictures that have not arrived yet. Without this script, or under reduced motion, they simply appear. A broken one is shown as is. */
   if (!reduced()) $$('img[loading="lazy"]').forEach(img => {

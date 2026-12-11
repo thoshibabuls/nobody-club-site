@@ -204,6 +204,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "watch/index.html",
    "directory/index.html"
   ],
@@ -411,7 +412,7 @@
   "people_identifiable": false,
   "used_on": [
    "index.html",
-   "wear/index.html"
+   "merch/index.html"
   ],
   "alt": "Hands raised against a bright stage",
   "grade": "natural colour",
@@ -447,7 +448,7 @@
   "used_on": [
    "index.html",
    "experience/index.html",
-   "wear/index.html"
+   "merch/index.html"
   ],
   "alt": "Hand-printed film posters pasted on a yellow wall",
   "grade": "natural colour",
@@ -692,6 +693,7 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
+   "index.html",
    "experience/index.html",
    "watch/index.html",
    "directory/index.html"
@@ -766,7 +768,7 @@
   "used_on": [
    "index.html",
    "experience/index.html",
-   "wear/index.html"
+   "merch/index.html"
   ],
   "alt": "A crowd seen through stage smoke and light",
   "grade": "natural colour",
@@ -836,7 +838,8 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
-   "wear/index.html"
+   "index.html",
+   "merch/index.html"
   ],
   "alt": "Event posters pasted on a street pillar",
   "grade": "natural colour",
@@ -905,6 +908,7 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
+   "index.html",
    "watch/index.html"
   ],
   "alt": "A film projector in a projection booth",
@@ -939,6 +943,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "watch/index.html",
    "directory/index.html"
   ],
@@ -974,6 +979,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "watch/index.html"
   ],
   "alt": "An old picture palace seen from the balcony, archive photograph",
@@ -1008,6 +1014,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "watch/index.html"
   ],
   "alt": "A single-screen cinema's empty seats, archive photograph",
@@ -1042,6 +1049,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "watch/index.html"
   ],
   "alt": "A single-screen cinema with its stage and screen, archive photograph",
@@ -1076,6 +1084,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "watch/index.html"
   ],
   "alt": "A film projector in a dark booth, its lamp glowing",
@@ -1110,7 +1119,8 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
-   "wear/index.html"
+   "index.html",
+   "merch/index.html"
   ],
   "alt": "Posters for a music night on a street pillar",
   "grade": "natural colour",
@@ -1144,6 +1154,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "directory/index.html"
   ],
   "alt": "A close view of fingers on a guitar neck",
@@ -1178,6 +1189,7 @@
   "ai_generated": false,
   "people_identifiable": false,
   "used_on": [
+   "index.html",
    "directory/index.html"
   ],
   "alt": "A hand holding a chord on a guitar",
@@ -1212,6 +1224,7 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
+   "index.html",
    "directory/index.html"
   ],
   "alt": "A musician at a keyboard in a rehearsal room",
@@ -1246,6 +1259,7 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
+   "index.html",
    "directory/index.html"
   ],
   "alt": "A band rehearsing in a small studio",
@@ -1301,7 +1315,7 @@
   "used_on": [
    "index.html",
    "experience/index.html",
-   "wear/index.html"
+   "merch/index.html"
   ],
   "alt": "The Nobody Club's 2026 A4 poster",
   "slug": "poster-a4-2026"
@@ -1828,6 +1842,7 @@
   "ai_generated": false,
   "people_identifiable": true,
   "used_on": [
+   "index.html",
    "experience/index.html"
   ],
   "alt": "Performers taking a bow together on a small stage at an open mic night",

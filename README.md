@@ -49,6 +49,21 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v9.2: Merch, a Home button, and a photo wall that scrolls along
+
+- **Wear is now Merch.**
+  - The folder is `merch/`. Every link, label, title and the sitemap say Merch.
+  - `wear/index.html` forwards to `merch/index.html`, keeping `?tee=` and any `#section`, so old links still work.
+- **Home button:** Home is the first item in the header menu, the footer menu and the phone bar. It is marked current on Home.
+  - The phone bar holds six tabs.
+  - Its labels step down to 11 px under 420 px wide, and to 10 px under 360 px.
+- **Home opens at the top:** a reload starts there (`history.scrollRestoration = 'manual'` when there is no `#section` in the address).
+- **The photo band is a longer wall:**
+  - 30 photographs in five columns of six; on phones, three columns of ten, because site.js moves columns four and five's photographs into the three that show.
+  - The window's height follows its width (`aspect-ratio`), so the columns always hold more than it shows.
+  - Whole columns move with the scroll, alternate ones the other way, at five speeds.
+  - With reduced motion, the wall stands still.
+
 ## v9: the club's own tees, Wear in their colours, no free offer
 
 - **Wear has a new theme, `print`:** black ground (#0b0a09), the cream of the tees' lettering (#efe4cb) and the antique gold of their illustrations (#c8a062). The yellow is gone. The theme tokens are in v7.css (v9 block, base layer).

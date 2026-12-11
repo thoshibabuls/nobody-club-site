@@ -607,3 +607,34 @@ html.vt-tee::view-transition-old(root),html.vt-tee::view-transition-new(root){an
 .film .clip-btn::before{border-block-width:9px;border-left-width:14px}
 .film .clip-btn[data-state=playing]::before{width:14px;height:18px;border-inline-width:5px}
 }
+
+/* ===================== v9.2 (12 Dec 2026): Merch, a Home button, and a photo wall that scrolls along ===================== */
+@layer components{
+/* six tabs on the phone bar now (Home first); the labels step down a size where six would crowd */
+.bar{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(58px,1.1fr)}
+@media (max-width:419px){.bar a{font-size:.6875rem}}
+@media (max-width:359px){.bar a{font-size:.625rem;letter-spacing:-.01em}}
+/* the band is a window onto five tall columns (three on phones, holding all the photographs); its height follows its width,
+   so the columns always hold more than the window shows and their travel never shows an empty edge */
+.cols{height:auto;aspect-ratio:3/5;max-height:96svh}
+.col{display:grid;gap:10px;align-content:start}
+.col:nth-child(n+4){display:none}
+@media (min-width:768px){
+  .cols{aspect-ratio:16/10;max-height:94svh}
+  .col:nth-child(n+4){display:grid}
+  .col{gap:16px}
+  .col:nth-child(even){margin-top:0}
+}
+}
+@layer motion{
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  /* whole columns move as the page scrolls, alternate ones the other way, so the wall scrolls along at five speeds */
+  .cols .ph{animation:none}
+  .col{animation:drift linear both;animation-timeline:--river;animation-range:cover 0% cover 100%}
+  .col:nth-child(1){--from:0cqh;--to:-70cqh}
+  .col:nth-child(2){--from:-70cqh;--to:0cqh}
+  .col:nth-child(3){--from:-8cqh;--to:-70cqh}
+  .col:nth-child(4){--from:-66cqh;--to:-4cqh}
+  .col:nth-child(5){--from:-4cqh;--to:-64cqh}
+}}
+}
