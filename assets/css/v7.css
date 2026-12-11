@@ -694,3 +694,84 @@ html[data-page-theme=cut-out] .room{--room-closed:inset(0 0 0 0);--room-o0:0}
 @keyframes trk-scan{0%{opacity:0;translate:0 -100%}14%{opacity:1}86%{opacity:1}100%{opacity:0;translate:0 0}}
 @keyframes odo-roll{from{translate:0 0}}
 }
+
+/* ===================== v9.4 (12 Dec 2026): a wall that fills wide screens; Watch as a cinema; a film strip; Merch's rail ===================== */
+@layer components{
+/* the photo wall: an explicit height. With aspect-ratio, max-height also capped the width, so wide screens got a narrow wall pushed left */
+.cols{aspect-ratio:auto;max-height:none;height:min(166vw,96svh)}
+@media (min-width:768px){.cols{aspect-ratio:auto;max-height:none;height:min(62.5vw,94svh)}}
+
+/* ---------- Watch: a cinema. The picture is a screen in a dark room; its own colours spill onto the walls ---------- */
+.room.room-cinema{--room-h:auto;min-height:0;align-content:start;gap:clamp(22px,3vw,40px);padding:clamp(28px,5vw,72px) var(--pad) clamp(28px,4vw,56px);background:#070707;isolation:isolate}
+.room-cinema .room-ph{position:relative;inset:auto;z-index:1;width:min(100%,1180px);margin-inline:auto;aspect-ratio:16/9;border-radius:6px;overflow:hidden;
+  box-shadow:0 0 0 1px rgb(255 255 255/.08),0 40px 100px -40px rgb(0 0 0/.95)}
+@media (min-width:900px){.room-cinema .room-ph{aspect-ratio:2.39/1}}
+.room-cinema .room-ph::after{background:linear-gradient(to bottom,rgb(0 0 0/0) 70%,rgb(0 0 0/.28))}
+.room-cinema .room-t{max-width:1180px;margin-inline:auto}
+.room-cinema .room-cap{max-width:1180px}
+/* the light the screen throws into the room, and the projector's beam over the seats */
+/* --screen-img: written in the page relative to this stylesheet (../img/…), and by site.js as a full address */
+.cine-glow{position:absolute;left:50%;top:0;z-index:-1;width:min(130%,1600px);height:min(78vw,760px);translate:-50% -8%;pointer-events:none;
+  background:var(--screen-img) center/cover no-repeat;filter:blur(80px) saturate(1.5);opacity:.5}
+.room-cinema::before{content:"";position:absolute;left:50%;top:0;z-index:-1;width:min(120%,1500px);height:min(60vw,640px);translate:-50% -30%;pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 0%,rgb(255 236 200/.1),rgb(255 236 200/0) 70%)}
+
+/* ---------- The frames row is a strip of film: sprocket holes run along both edges and travel with it ---------- */
+#frames{overflow-x:clip} /* the strip feeds in from beyond the right edge; nothing may spill sideways */
+.frames.film{padding-block:30px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Crect x='5' y='2' width='14' height='10' rx='2.5' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 0 7px/24px 14px repeat-x local,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Crect x='5' y='2' width='14' height='10' rx='2.5' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 0 calc(100% - 7px)/24px 14px repeat-x local,
+  #0a0a0a}
+.film .frame .ph img{filter:grayscale(.55) brightness(.72);transition:filter 360ms var(--eo),scale 520ms var(--eo)}
+.film .frame[aria-pressed=true] .ph img{filter:none}
+.film .frame[aria-pressed=true] span{color:var(--stage)}
+.film .frame[aria-pressed=true] span::before{content:"On the screen";display:block;margin-bottom:2px;color:var(--frame);font-size:.75rem;font-weight:700}
+.film .frame:focus-visible .ph img{filter:none}
+@media (hover:hover) and (pointer:fine){.film .frame:hover .ph img{filter:none;scale:1.04}}
+
+/* ---------- Merch: the club's tees on a rail ---------- */
+.mhero{position:relative;display:grid;gap:clamp(20px,3vw,36px);padding:clamp(28px,5vw,64px) var(--pad) clamp(32px,4vw,56px);background:var(--ground);color:var(--fg);overflow:clip;isolation:isolate}
+.mhero::after{content:"";position:absolute;left:50%;top:0;z-index:-1;width:min(140%,1600px);height:80%;translate:-50% -20%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 30%,rgb(239 228 203/.12),rgb(239 228 203/0) 70%)}
+.mh-rail{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,24px);max-width:1180px;width:100%;margin:0 auto;padding:34px 0 0}
+.mh-rail::before{content:"";position:absolute;left:-2%;right:-2%;top:14px;height:4px;border-radius:2px;background:var(--rail);transform-origin:50% 50%}
+.mh-rail>li{transform-origin:50% -20px;rotate:var(--tilt)}
+.mh-tee{position:relative;display:block;border-radius:var(--r)}
+.mh-tee::before{content:"";position:absolute;left:50%;top:-22px;width:18px;height:16px;translate:-50% 0;border:2px solid var(--rail);border-bottom:0;border-radius:11px 11px 0 0}
+.mh-tee img{display:block;width:100%;height:auto;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
+.mh-tee:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media (max-width:699px){.mh-rail{grid-template-columns:repeat(3,minmax(0,1fr))}.mh-rail>li:first-child,.mh-rail>li:last-child{display:none}}
+.mh-t{display:grid;gap:16px;max-width:1180px;width:100%;margin:0 auto}
+.mh-t h1{font-size:var(--heading-1);line-height:.94;letter-spacing:-.025em;max-width:10em;overflow:clip;padding-bottom:.1em;margin-bottom:-.1em}
+.mh-t h1 .rv{display:inline-block}
+.mh-t .lede{max-width:36ch;color:var(--quiet)}
+.mh-t .small{max-width:62ch;color:var(--quiet)}
+}
+@layer motion{
+@media (prefers-reduced-motion:no-preference){
+  /* Watch: the room's light comes up with the curtain; the screen's light settles last */
+  html.js .room-cinema:not(.is-open) .cine-glow{animation:glow-hold 0s 2.6s both}
+  .room-cinema.is-open .cine-glow{animation:cine-lamp 1700ms var(--eo) 250ms both}
+  /* the film feeds in from the right as the row arrives */
+  @supports (animation-timeline:view()){
+    .frames.film{animation:film-feed linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  }
+  /* Merch: the rail draws, then the tees drop onto it and swing to rest, the centre one first */
+  html.js .mhero:not(.is-in) .mh-rail>li{animation:tee-hold 0s 2.6s both}
+  html.js .mhero:not(.is-in) .mh-rail::before{animation:rail-hold 0s 2.6s both}
+  .mhero.is-in .mh-rail::before{animation:rail-draw 650ms var(--eo) both}
+  .mhero.is-in .mh-rail>li{animation:tee-drop 1150ms cubic-bezier(.2,.8,.25,1) calc(120ms + var(--k) * 70ms - var(--k) * var(--k) * 6ms) backwards} /* backwards only: once it lands, the tee is back on its own rotate, so hover can swing it */
+  .mhero .mh-t h1 .rv{animation:rv-up 900ms var(--eo) 160ms both}
+  .mhero .mh-t>.lede{animation:room-rise 760ms var(--eo) 300ms both}
+  .mhero .mh-t>.acts-row{animation:room-rise 700ms var(--eo) 380ms both}
+  .mhero .mh-t>.small{animation:room-fade 600ms var(--eo) 440ms both}
+  @media (hover:hover) and (pointer:fine){.mh-rail>li{transition:rotate 600ms var(--eo),translate 300ms var(--eo)}.mh-rail>li:hover{rotate:calc(var(--tilt) * -1.8);translate:0 -6px}}
+}
+@keyframes glow-hold{from{opacity:0}to{opacity:.5}}
+@keyframes cine-lamp{from{opacity:0;scale:.8}to{opacity:.5;scale:1}}
+@keyframes film-feed{from{translate:22% 0;opacity:.4}}
+@keyframes tee-hold{from{translate:0 -90px;opacity:0;rotate:-12deg}to{translate:0 0;opacity:1;rotate:var(--tilt)}}
+@keyframes rail-hold{from{scale:0 1}to{scale:1 1}}
+@keyframes rail-draw{from{scale:0 1}}
+@keyframes tee-drop{0%{translate:0 -90px;opacity:0;rotate:-12deg}45%{translate:0 8px;opacity:1;rotate:5deg}70%{translate:0 -2px;rotate:calc(var(--tilt) - 2deg)}100%{translate:0 0;opacity:1;rotate:var(--tilt)}}
+}

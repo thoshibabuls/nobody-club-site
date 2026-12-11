@@ -49,6 +49,26 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v9.4: a wall that fills wide screens; Watch is a cinema; Merch is a rail of tees; creative page names
+
+- **Photo wall:** an explicit height (`min(62.5vw, 94svh)` on desktop). With `aspect-ratio`, `max-height` also capped the width, so wide screens got a narrow wall pushed to the left.
+- **Page names, in the voice of "To be found":**
+  - Watch is "To be seen";
+  - Experience is "To be there";
+  - Merch is "Made by nobodies", the line printed on the tee.
+  - The Home tiles use the same names.
+- **Watch header (`.room-cinema`):** the picture is a screen (2.39:1 on desktop, 16:9 on phones) in a dark room.
+  - **Room light:** `.cine-glow` is a blurred copy of the picture, through `--screen-img`, that comes up after the curtain opens.
+  - **Changing picture:** picking a frame changes the screen and the room's light. site.js writes a full address, because a `url()` in a custom property resolves against the stylesheet.
+- **Frames row (`.frames.film`):**
+  - **Film look:** sprocket holes run along both edges and travel with the strip (`background-attachment: local`).
+  - **Arrival:** the strip feeds in from the right as it arrives.
+  - **Frames:** they stay dim until you point at one; the one on the screen says so.
+- **Merch header (`.mhero`):** five of the club's tees hang on a rail (three on phones).
+  - **On load:** once the pictures have arrived, the rail draws and the tees drop on and swing to rest, the centre one first.
+  - **Hover:** a tee swings.
+  - **Tap:** a tee picks itself on the stage below and scrolls there. Without the script it is a `?tee=` link.
+
 ## v9.3: the joining steps come alive; page headers open when their photograph arrives
 
 - **Home, How joining works** (scroll-scrubbed on `--trk`, tied to the light reaching each step):

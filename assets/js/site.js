@@ -139,6 +139,24 @@
     setTimeout(open, 2400);
   });
 
+  /* ---------- Merch (v9.4): the tees drop onto the rail once their pictures have arrived ----------
+     A tee on the rail is a link to ?tee=…#tees; with the script it picks that tee on the stage below and scrolls there instead. */
+  const mh = $('.mhero');
+  if (mh) {
+    const imgs = $$('.mh-tee img', mh);
+    let shown = false;
+    const show = () => { if (shown) return; shown = true; requestAnimationFrame(() => mh.classList.add('is-in')); };
+    Promise.all(imgs.map(i => (i.complete && i.naturalWidth) ? Promise.resolve() : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })))
+      .then(() => Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null))).then(show);
+    setTimeout(show, 2400);
+    $$('.mh-tee', mh).forEach(a => a.addEventListener('click', e => {
+      const pickBtn = $('.tee-pick[data-tee="' + a.getAttribute('data-tee') + '"]'), target = $('#tees');
+      if (!pickBtn || !target) return;
+      e.preventDefault(); pickBtn.click();
+      target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    }));
+  }
+
   /* ---------- Photographs fade in once decoded (v6) ----------
      Only lazy pictures that have not arrived yet. Without this script, or under reduced motion, they simply appear. A broken one is shown as is. */
   if (!reduced()) $$('img[loading="lazy"]').forEach(img => {
@@ -504,6 +522,8 @@
     const put = b => {
       img.src = b.getAttribute('data-src'); const set = b.getAttribute('data-srcset'); if (set) img.srcset = set; img.alt = b.getAttribute('data-alt');
       if (cap) cap.textContent = b.getAttribute('data-credit');
+      /* v9.4: the room around the screen takes the new picture's light */
+      const room = scr.closest('.room-cinema'); if (room) room.style.setProperty('--screen-img', 'url("' + new URL(b.getAttribute('data-src'), location.href).href + '")'); /* a full address: a url() in a custom property resolves against the stylesheet, not the page */
       frames.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     };
     const fromUrl = +qs.get('frame');
