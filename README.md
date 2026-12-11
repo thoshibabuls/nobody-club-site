@@ -49,6 +49,28 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v9: the club's own tees, Wear in their colours, no free offer
+
+- **Wear has a new theme, `print`:** black ground (#0b0a09), the cream of the tees' lettering (#efe4cb) and the antique gold of their illustrations (#c8a062). The yellow is gone. The theme tokens are in v7.css (v9 block, base layer).
+- **Ten real tees:** the designs and mockups come from the club's Drive folder (Redturtle/Nobody - Tees), in `assets/img/tees/`:
+  - `<slug>-tee-{240,640,1200}.webp` and `<slug>-print-{520,1000}.webp`;
+  - the five light-background mockups were cut out and set on the same black ground as the five Gemini mockups;
+  - every frame is cropped above the Gemini watermark;
+  - the page says they are mockups, five made with Gemini, and so does the Credits page.
+- **The tee stage (`[data-tees]`, data in `#tee-data`):**
+  - pick a tee on the rail and it moves onto the stage (same-document view transition, `tee-morph`);
+  - the name, colour swatch and the order form's item follow the pick, and `?tee=<slug>` opens a shared link on it;
+  - Tee and Print switch between mockup and artwork, with a clip-path wipe;
+  - the rail swings on hover and scrolls on phones (a tab stop while it overflows);
+  - the light behind the tee comes up on scroll.
+  - With reduced motion, a pick changes the stage at once.
+- **Copy:**
+  - the footer reads "Hyd. Founded by Mr Nobody, 2026.";
+  - every "free for the first hundred" and "never pay" offer is gone, because membership is a paid community;
+  - the Home FAQ asks "Is membership free?" (no) and "Can I buy the tees?", and the FAQ schema matches;
+  - Join says "Paid membership. Price on request."
+  - The stage offer for performers and free Directory listing are unchanged.
+
 ## v8.3: video you can see
 
 The user could not see the video: each clip played once for 5 seconds in a small card, then held still and read as a photo.

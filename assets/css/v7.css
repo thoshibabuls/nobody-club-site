@@ -501,3 +501,91 @@ a,button,summary,label,.chip{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){.clip-btn{transition:none}.clip-btn:active{scale:none}}
 .has-clip .fan-cap{padding-right:60px}
 }
+
+/* ===================== v9 (11 Dec 2026): Wear in the colours of its own tees ===================== */
+/* The yellow is gone from Wear. The new theme, "print", is taken from the ten tees: black ground, the cream of their lettering,
+   the antique gold of their illustrations. Contrast on the ground: cream 15.6:1, gold 8.1:1. */
+@layer base{
+:root{--cream:#efe4cb;--gold:#c8a062;--print-ink:#0b0a09}
+html[data-page-theme=print]{
+  --ground:var(--print-ink);--fg:var(--cream);--quiet:rgb(239 228 203/.76);--surface:#171512;--surface-2:#201d19;--edge:rgb(239 228 203/.24);
+  --sheet-edge:inset 0 0 0 1px rgb(239 228 203/.24);--light:var(--gold);--light-fg:var(--print-ink);
+  --btn-bg:var(--cream);--btn-fg:var(--print-ink);--btn2-fg:var(--cream);--btn2-edge:inset 0 0 0 2px var(--cream);
+  --focus:var(--gold);--field-bg:var(--stage);--field-fg:var(--ink);--field-edge:inset 0 0 0 2px var(--cream);
+  --top-bg:var(--print-ink);--ph:#171512;--tear:rgb(239 228 203/.5);--r:4px;--hl:var(--gold);--err:var(--err-dark);
+  --foot-bg:#141210;--rail:rgb(239 228 203/.34);
+  color-scheme:dark;
+}
+html[data-page-theme=print]::view-transition-new(root){animation-name:cut-from-left}
+html[data-page-theme=print][data-dir=back]::view-transition-new(root){animation-name:cut-from-right}
+}
+@layer components{
+html[data-page-theme=print] .room{--btn-bg:var(--cream);--btn-fg:var(--print-ink);--light:var(--gold);--light-fg:var(--print-ink)}
+html[data-page-theme=print] .wb{background:var(--cream);color:var(--print-ink)}
+html[data-page-theme=print] .wb::after{background:var(--gold)}
+html[data-page-theme=print] .wall7 .ours{box-shadow:0 0 0 4px var(--cream)}
+html[data-page-theme=print] .tag{background:var(--cream);color:var(--print-ink)}
+html[data-page-theme=print] .tag::before{background:var(--ground);box-shadow:inset 0 0 0 3px rgb(11 10 9/.85)}
+html[data-page-theme=print] .tag p{color:rgb(11 10 9/.8)}
+
+/* ---------- the tee stage ---------- */
+.tee-stage{--sw:#1b1b1b;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "rail" "order";margin-top:8px}
+.tee-stage>*{min-width:0}
+@media (min-width:1024px){.tee-stage{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"view order" "rail rail";column-gap:clamp(32px,4vw,64px);align-items:center}}
+.tee-view{grid-area:view;position:relative;display:grid;justify-items:center;gap:14px;isolation:isolate}
+/* the pool of light the tee stands in: cream, warmed toward the tee's own colour */
+.tee-light{position:absolute;left:50%;top:46%;z-index:-1;width:min(150%,900px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--sw) 35%,rgb(239 228 203/.42)) 0%,rgb(239 228 203/.2) 56%,rgb(239 228 203/.08) 78%,transparent 100%);transition:background 600ms var(--eo)}
+.tee-frame{position:relative;display:grid;width:min(100%,560px)}
+.tee-frame>img{grid-area:1/1;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 6%,#000 92%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 6%,#000 92%,transparent);mask-composite:intersect}
+/* the print slides up over the tee like a sheet pulled from the press, and back down */
+.tee-frame>.tee-print{align-self:center;justify-self:center;width:86%;clip-path:inset(100% 0 0 0);transition:clip-path 460ms var(--eo)}
+.tee-frame[data-show-state=print] .tee-print{clip-path:inset(0 0 0 0)}
+.tee-img{transition:opacity 360ms var(--eo)}
+.tee-frame[data-show-state=print] .tee-img{opacity:.18}
+.tee-switch{display:flex;gap:8px}
+.tee-switch .tb{min-width:88px;justify-content:center;background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cream) 50%,transparent)}
+.tee-switch .tb[aria-pressed=true]{background:var(--cream);color:var(--print-ink);box-shadow:none}
+/* ---------- the rail: all ten hang from it; the one on the stage hangs a little lower ---------- */
+.tee-rail{grid-area:rail;position:relative;padding-top:26px}
+.tee-rail::before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:2px;background:var(--rail)}
+.tee-picks{display:grid;grid-auto-flow:column;grid-auto-columns:96px;gap:10px;margin:0;padding:6px var(--pad) 12px;margin-inline:calc(-1 * var(--pad));
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:thin}
+.tee-picks:focus-visible{outline-offset:-3px}
+@media (min-width:1024px){.tee-picks{grid-auto-flow:row;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;padding:6px 0 0;margin-inline:0}}
+.tee-picks>li{scroll-snap-align:start}
+.tee-pick{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--r);
+  transform-origin:50% -14px;transition:rotate 560ms var(--eo),translate 260ms var(--eo)}
+.tee-pick::before{content:"";position:absolute;left:50%;top:-17px;width:14px;height:13px;translate:-50% 0;border:2px solid var(--rail);border-bottom:0;border-radius:9px 9px 0 0}
+.tee-pick img{display:block;width:100%;height:auto;border-radius:var(--r);opacity:.72;transition:opacity 260ms var(--eo);
+  -webkit-mask:radial-gradient(closest-side,#000 78%,transparent);mask:radial-gradient(closest-side,#000 78%,transparent)}
+.tee-pick[aria-pressed=true]{translate:0 6px}
+.tee-pick[aria-pressed=true] img{opacity:1}
+.tee-pick[aria-pressed=true]::after{content:"";position:absolute;left:22%;right:22%;bottom:-8px;height:3px;border-radius:2px;background:var(--gold)}
+.tee-pick:active{scale:.96}
+@media (hover:hover) and (pointer:fine){.tee-pick:hover img{opacity:1}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tee-pick:hover{rotate:-4deg}.tee-picks>li:nth-child(even) .tee-pick:hover{rotate:4deg}}
+/* ---------- the order panel follows the pick ---------- */
+.tee-order{grid-area:order;align-content:start;gap:14px}
+.tee-order h3{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:var(--heading-4);line-height:1;letter-spacing:-.018em;text-wrap:balance}
+.tee-colour{display:flex;align-items:center;gap:10px;font-weight:600}
+.tee-colour .sw{width:18px;height:18px;border-radius:4px;background:var(--sw);box-shadow:inset 0 0 0 1px rgb(239 228 203/.45)}
+.tee-note{max-width:44ch}
+/* ---------- the move from the rail to the stage ---------- */
+html.vt-tee::view-transition-old(root),html.vt-tee::view-transition-new(root){animation:none}
+::view-transition-group(tee-morph){animation-duration:460ms;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){
+  .tee-print,.tee-img,.tee-pick,.tee-pick img,.tee-light{transition:none}
+  .tee-frame[data-show-state=print] .tee-print{clip-path:inset(0 0 0 0)}
+  .tee-pick:active{scale:none}
+}
+}
+@layer motion{
+/* the light comes up as the stage arrives on screen */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .tee-light{animation:tee-light-on linear both;animation-timeline:view();animation-range:entry 5% cover 40%}
+}}
+@keyframes tee-light-on{from{opacity:.25;scale:.82}}
+}

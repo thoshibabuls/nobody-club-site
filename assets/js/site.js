@@ -374,8 +374,8 @@
     return ok;
   };
   $$('[data-order]').forEach(f => {
-    const item = f.getAttribute('data-order');
-    const msg = () => { const s = $('input[name="size"]:checked', f); return 'Hi, I would like ' + item + (s ? ', size ' + s.value : '') + '. Is it available, and how much is it?'; };
+    /* v9: read the item each time, because the tee stage changes it when a different tee is picked */
+    const msg = () => { const s = $('input[name="size"]:checked', f); return 'Hi, I would like ' + f.getAttribute('data-order') + (s ? ', size ' + s.value : '') + '. Is it available, and how much is it?'; };
     const wa = $('[data-order-wa]', f), ig = $('[data-order-ig]', f), out = $('[data-order-msg]', f);
     const sync = () => { if (wa && /^\d{8,15}$/.test(String(C.whatsapp || ''))) wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg()); };
     f.addEventListener('change', sync); sync();
@@ -393,6 +393,56 @@
   const setParam = (k, v) => {
     try { const u = new URL(location.href); if (v == null) u.searchParams.delete(k); else u.searchParams.set(k, v); history.replaceState(history.state, '', u); } catch (e) { /* file:// or a locked history */ }
   };
+
+  /* ---------- Wear (v9): ten tees on a stage ----------
+     Pick a tee on the rail: it moves onto the stage (a same-document view transition, so the small tee grows into the big one),
+     its name, colour and the order form follow, and ?tee= in the address opens a shared link on it. Tee and Print switch the stage
+     between the mockup and the artwork. No motion with reduced motion; without view transitions the stage simply changes. */
+  const stage = $('[data-tees]'), teeData = json('tee-data');
+  if (stage && teeData) {
+    const img = $('[data-tee-img]', stage), prt = $('[data-tee-print]', stage), frame = $('.tee-frame', stage), form = $('.tee-order', stage);
+    const picks = $$('.tee-pick', stage), live = $('[data-tee-live]', stage), base = '../assets/img/tees/', v = '?v=v9';
+    const set = (sl, kind, ws) => ws.map(w => base + sl + '-' + kind + '-' + w + '.webp' + v + ' ' + w + 'w').join(', ');
+    let cur = 0;
+    const apply = i => {
+      const t = teeData[i]; cur = i;
+      img.srcset = set(t.slug, 'tee', [640, 1200]); img.src = base + t.slug + '-tee-640.webp' + v; img.alt = t.teeAlt;
+      prt.srcset = set(t.slug, 'print', [520, 1000]); prt.src = base + t.slug + '-print-520.webp' + v; prt.alt = t.printAlt;
+      $('[data-tee-name]', stage).textContent = t.name;
+      const line = $('[data-tee-line]', stage); line.textContent = t.line; line.hidden = !t.line;
+      $('[data-tee-colour]', stage).textContent = 'Shown on a ' + t.colour + ' tee';
+      stage.style.setProperty('--sw', t.hex);
+      form.setAttribute('data-order', 'the ' + t.name.replace(/[.?!]+$/, '') + ' tee (' + t.colour + ')');
+      form.dispatchEvent(new Event('change'));
+      picks.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    };
+    const pick = (i, from) => {
+      if (i === cur) return;
+      const t = teeData[i];
+      const swap = () => { apply(i); setParam('tee', t.slug); if (live) live.textContent = t.name + ', on a ' + t.colour + ' tee.'; };
+      if (reduced() || !d.startViewTransition || !from) { swap(); return; }
+      /* load the new picture first, so the transition never grows into an empty frame */
+      const pre = new Image(); pre.sizes = img.sizes; pre.srcset = set(t.slug, 'tee', [640, 1200]); pre.src = base + t.slug + '-tee-640.webp' + v;
+      const thumb = $('img', from);
+      (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        thumb.style.viewTransitionName = 'tee-morph'; img.style.viewTransitionName = 'none';
+        d.documentElement.classList.add('vt-tee');
+        const vt = d.startViewTransition(() => { thumb.style.viewTransitionName = ''; swap(); img.style.viewTransitionName = 'tee-morph'; });
+        vt.finished.finally(() => { img.style.viewTransitionName = ''; d.documentElement.classList.remove('vt-tee'); });
+      });
+    };
+    picks.forEach((b, k) => b.addEventListener('click', () => pick(k, b)));
+    /* the tee and print switch */
+    const showBtns = $$('[data-show]', stage);
+    showBtns.forEach(b => b.addEventListener('click', () => {
+      const which = b.getAttribute('data-show');
+      frame.setAttribute('data-show-state', which);
+      showBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (live) live.textContent = which === 'print' ? 'Showing the print.' : 'Showing the tee.';
+    }));
+    /* a shared link opens on its tee */
+    try { const q = new URL(location.href).searchParams.get('tee'); const k = teeData.findIndex(t => t.slug === q); if (k > 0) apply(k); } catch (e) {}
+  }
 
   /* ---------- Wear: the print turns between front and back (a state change; transitions, so it can be reversed mid-turn) ----------
      The side facing away is aria-hidden, so a screen reader hears the print that shows. ?side=front opens on the front. */
