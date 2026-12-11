@@ -49,6 +49,20 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v8.3: video you can see
+
+The user could not see the video: each clip played once for 5 seconds in a small card, then held still and read as a photo.
+Where a browser refused autoplay, no button offered to play it, so the video never showed at all.
+
+- **Seamless loops:** both clips are re-encoded as loops, under the same file names.
+  - The microphone plays forward then back: 10 s, with no visible cut.
+  - Charminar crossfades its last 0.75 s into its start: 3.75 s.
+- **When a clip plays:** while it is on screen; it pauses when it leaves.
+- **Pause and play button:** site.js adds one to each clip (`.clip-btn`, top corner, 44 px). A pause by the visitor holds until they press play again.
+  - The button meets WCAG 2.2.2: nothing moves for more than 5 s without a way to stop it.
+  - It also lets the clip play where it does not start by itself: reduced motion, Save-Data, or blocked autoplay.
+- **Markup:** `video[data-clip="…"]` names the clip for the button's label; `data-delay` still waits for the first deal.
+
 ## v8.2: fixes from the live audit
 
 These fixes come from the audit of the live v8.1 site (`nobody/audit/v4-skill-audits/19-v81-live-full-skill-audit.md`).

@@ -69,34 +69,45 @@
 
   /* Step sequences are pure CSS: Home's light track, Experience's stubs, Watch's film strip, Wear's tags (v7.css). */
 
-  /* ---------- v8: moving pictures ----------
-     Home's centre card and one tile in the photo band each hold a short muted clip (5 s or less).
-     A clip plays from its poster (its own first frame) when at least 60% of it is on screen, and rests on its last frame:
-     no loop, so nothing moves for more than five seconds at a time (WCAG 2.2.2). preload="none": nothing downloads before then.
-     Never with reduced motion or Save-Data; then the poster simply stays. data-delay lets the hero clip wait for the first deal. */
-  const saveData = !!(navigator.connection && navigator.connection.saveData);
-  const clips = $$('video[data-once]');
-  if (clips.length && !reduced() && !saveData && 'IntersectionObserver' in window) {
-    const start = v => { v.muted = true; v.playsInline = true; const p = v.play(); if (p && p.catch) p.catch(() => { /* autoplay refused: the poster stays */ }); };
-    /* v8.1: each time a clip comes back on screen it plays again from the start (once per visit to it, still 5 s at most),
-       and with a mouse, pointing at a clip that has finished plays it again. Off screen it pauses, so nothing runs unseen. */
-    const vio = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) {
-        if (v.dataset.seen === 'in') return;
-        v.dataset.seen = 'in';
-        try { v.currentTime = 0; } catch (x) { /* not loaded yet */ }
-        const wait = v.dataset.plays ? 0 : (+v.getAttribute('data-delay') || 0);
-        v.dataset.plays = String((+v.dataset.plays || 0) + 1);
-        /* v8.2: the first-deal wait checks the clip is still on screen, so a quick scroll away never starts it unseen */
-        if (wait) setTimeout(() => { if (v.dataset.seen === 'in') start(v); }, wait); else start(v);
-      } else if (v.dataset.seen === 'in') { v.dataset.seen = 'out'; v.pause(); }
-    }), { threshold: .6 });
+  /* ---------- Moving pictures (v8.3: video you can see) ----------
+     Home's centre card and one tile in the photo band each hold a short muted clip, encoded as a seamless loop
+     (the microphone pushes in and drifts back; Charminar crossfades into its own start). A clip plays while it is on screen
+     and pauses when it leaves, so nothing runs unseen. Each clip has a visible pause and play button:
+     - nothing moves for more than five seconds without a way to stop it (WCAG 2.2.2);
+     - the clip can still be played where it does not start by itself: reduced motion, Save-Data, or a browser that blocks autoplay.
+     A pause by the visitor holds until they press play again. preload="none": nothing downloads before a clip is wanted.
+     data-delay lets the hero clip wait for the first deal, and the wait checks the clip is still on screen. */
+  const clips = $$('video[data-clip]');
+  if (clips.length) {
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    const auto = !reduced() && !saveData;
+    const play = v => { v.muted = true; v.playsInline = true; const p = v.play(); if (p && p.catch) p.catch(() => { /* not allowed to start by itself: the button says Play */ }); };
     clips.forEach(v => {
-      vio.observe(v);
       const host = v.closest('.fan-c, .ph') || v.parentElement;
-      host.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse' && (v.ended || v.paused) && v.dataset.seen === 'in') { try { v.currentTime = 0; } catch (x) {} start(v); } });
+      const name = v.getAttribute('data-clip');
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'clip-btn';
+      const show = on => { btn.dataset.state = on ? 'playing' : 'paused'; btn.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
+      show(false);
+      host.classList.add('has-clip'); host.appendChild(btn);
+      v.addEventListener('playing', () => show(true));
+      v.addEventListener('pause', () => show(false));
+      btn.addEventListener('click', () => {
+        if (v.paused) { v.dataset.user = 'play'; play(v); } else { v.dataset.user = 'pause'; v.pause(); }
+      });
     });
+    if ('IntersectionObserver' in window) {
+      const vio = new IntersectionObserver(es => es.forEach(e => {
+        const v = e.target;
+        v.dataset.on = e.isIntersecting ? '1' : '0';
+        if (!e.isIntersecting) { if (!v.paused) v.pause(); return; }
+        if (v.dataset.user === 'pause' || !(auto || v.dataset.user === 'play')) return;
+        const wait = v.dataset.began ? 0 : (+v.getAttribute('data-delay') || 0);
+        v.dataset.began = '1';
+        if (wait) setTimeout(() => { if (v.dataset.on === '1' && v.dataset.user !== 'pause') play(v); }, wait); else play(v);
+      }), { threshold: .5 });
+      clips.forEach(v => vio.observe(v));
+    }
   }
 
   /* ---------- Photographs fade in once decoded (v6) ----------
