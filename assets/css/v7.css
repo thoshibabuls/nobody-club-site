@@ -389,14 +389,11 @@ html[data-page-theme=frame-yellow] .trk-n{background:var(--ink);color:var(--fram
 
 @layer components{
 /* ---------- v8: moving pictures ----------
-   Three short clips, each 5 s or less, muted, played once when it is on screen (site.js), never with reduced motion or Save-Data.
+   Two short clips, each 5 s or less, muted, played when on screen (site.js), never with reduced motion or Save-Data.
    The poster is the clip's first frame, so the card looks the same before, during a slow load and after it ends.
-   Home centre card: an AI-generated clip (Higgsfield), labelled on the Credits page. Photo band: Charminar at night (Pexels).
-   Directory: a stage lamp (Pexels) in the first empty stage. */
+   Home centre card: an AI-generated clip (Higgsfield), labelled on the Credits page. Photo band: Charminar at night (Pexels). */
 .ph video,.fan-c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
 .fan-c video{border-radius:inherit}
-.stages .stage-live video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.9;
-  -webkit-mask-image:linear-gradient(#000 35%,transparent 78%);mask-image:linear-gradient(#000 35%,transparent 78%)}
 /* ---------- v8: Movie Roulette's steps use the light track too (compact, vertical, on the ink band) ---------- */
 .rl-band .trk p:not(.trk-n){align-self:center;max-width:40ch;font-size:1.125rem;line-height:1.45}
 }
@@ -412,7 +409,6 @@ html[data-page-theme=frame-yellow] .trk-n{background:var(--ink);color:var(--fram
 @media (min-width:1024px){.stubs{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding:4px 0 0;margin-inline:0}}
 .stub{position:relative;display:grid;grid-template-rows:auto 1fr;color:var(--fg)}
 .stub-pic{--ar:4/3;border-radius:var(--r-ph) var(--r-ph) 0 0;box-shadow:var(--sheet-edge)}
-.stub-pic img{transition:scale 600ms var(--eo)}
 /* The notched paper is a layer behind the words (::after), so the mask that cuts the notches never clips the number sitting on the tear */
 .stub-t{position:relative;isolation:isolate;display:grid;gap:8px;align-content:start;padding:30px 20px 22px}
 .stub-t::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--surface);border-radius:0 0 var(--r-ph) var(--r-ph);box-shadow:var(--sheet-edge);
@@ -423,13 +419,13 @@ html[data-page-theme=frame-yellow] .trk-n{background:var(--ink);color:var(--fram
 html[data-page-theme=cut-out] .stub-n{border-radius:0}
 .stub-t h3{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:1.5rem;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 .stub-t p{color:var(--quiet);font-size:1rem;text-wrap:pretty}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.stub:hover .stub-pic img{scale:1.05}}
 
 /* ---------- A film strip: Watch, Screen your film ---------- */
 .reel{position:relative;display:grid;margin:0;padding:6px 40px;view-timeline:--reel block;background:var(--ink);color:var(--stage);border-radius:10px;overflow:hidden;isolation:isolate}
 /* the sprocket holes run down both edges and roll as the strip passes, like film through a gate */
-.reel::before,.reel::after{content:"";position:absolute;top:-24px;bottom:-24px;width:12px;z-index:-1;background:radial-gradient(circle,rgb(255 255 255/.9) 0 3.5px,transparent 4px) 50% 0/12px 24px repeat-y}
-.reel::before{left:14px}.reel::after{right:14px}
+/* v8.2: rounded-rectangle perforations at film proportions (wider than tall, 0.42 of the pitch), not round dots */
+.reel::before,.reel::after{content:"";position:absolute;top:-24px;bottom:-24px;width:16px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24'%3E%3Crect x='1' y='7' width='14' height='10' rx='2.5' fill='%23fff' fill-opacity='.9'/%3E%3C/svg%3E") 50% 0/16px 24px repeat-y}
+.reel::before{left:12px}.reel::after{right:12px}
 .reel>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;box-shadow:inset 0 -2px 0 rgb(255 255 255/.14)}
 .reel>li:last-child{box-shadow:none}
 .reel-n{font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:2.25rem;line-height:.9;color:var(--frame);font-variant-numeric:tabular-nums}
@@ -469,4 +465,24 @@ html[data-page-theme=cut-out] .stub-n{border-radius:0}
   .reel::before,.reel::after{animation:reel-roll linear both;animation-timeline:--reel;animation-range:cover 0% cover 100%}
 }}
 @keyframes reel-roll{from{translate:0 0}to{translate:0 48px}}
+}
+
+/* ===================== v8.2 (11 Dec 2026): fixes from the live v8.1 audit (audit 19) ===================== */
+@layer components{
+/* phones: the site gives its own press feedback, so the browser's grey tap flash goes; no double-tap wait on controls */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,.chip{touch-action:manipulation}
+.tile:active::after{opacity:1;transition-duration:0s}
+/* the stub row: while it scrolls sideways it is a tab stop (site.js); its ring sits inside the full-bleed row */
+.stubs:focus-visible{outline-offset:-3px}
+/* the Directory's stages: each card is one link to the listing form (the whole card is the target), labels wrap rather than clip */
+.stages li{grid-template-columns:minmax(0,1fr);transition:scale var(--t-press) var(--eo)}
+.stages b{overflow-wrap:anywhere;hyphens:auto}
+.stage-go{display:grid;gap:4px;color:inherit;text-decoration:none}
+.stage-go::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.stage-go:focus-visible{outline:none}
+.stage-go:focus-visible::after{outline:3px solid var(--frame);outline-offset:-3px}
+.stages li:has(.stage-go:focus-visible)>img{opacity:.7}
+.stages li:has(.stage-go:active){scale:.98}
+@media (prefers-reduced-motion:reduce){.stages li{transition:none}.stages li:has(.stage-go:active){scale:none}}
 }

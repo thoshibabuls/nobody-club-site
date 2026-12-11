@@ -49,6 +49,22 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v8.2: fixes from the live audit
+
+These fixes come from the audit of the live v8.1 site (`nobody/audit/v4-skill-audits/19-v81-live-full-skill-audit.md`).
+
+- **Directory stages are links:** each empty stage in The index links to the listing form (`a.stage-go[href="#list"]`). Following it ticks that stage's craft (`data-craft`, site.js). Crew ticks nothing, since crew covers many crafts. The whole card is the target, with a focus ring and a press state. Labels wrap at large text sizes instead of being clipped.
+- **Experience's stub row and the keyboard:** while the row scrolls sideways (under 1024 px), it is a tab stop named by its heading (`data-scroller`, site.js), so arrow keys scroll it. When it fits, it is not a tab stop.
+- **The hero clip's first-deal wait:** it checks the clip is still on screen before playing, so a quick scroll away never starts it unseen.
+- **Home fan on phones:**
+  - the two cards hidden under 900 px are `loading="lazy"`, so phones never download them;
+  - the four side cards are `fetchpriority="low"`, so the display font and the hero poster arrive first.
+- **Phones:** no grey tap flash (`-webkit-tap-highlight-color`); `touch-action: manipulation` on controls; Home tiles show their frame on press.
+- **Film strip:** perforations are rounded rectangles at film proportions, not dots.
+- **Ticket stubs:** the photos no longer zoom on hover, since the stubs are not links.
+- **Brand name:** the logo links carry `translate="no"`.
+- **Cleanup:** the dead `.stage-live` rules are gone, and stale comments are corrected.
+
 ## v8.1: one step design per page
 
 The user's review of v8 said it was the "same design everywhere": the light track was on five sections, and the six empty stages looked identical. Each step section now takes its design from its page's own world:

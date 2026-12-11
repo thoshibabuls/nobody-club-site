@@ -67,12 +67,12 @@
     });
   }
 
-  /* Every step sequence is the light track (v7.css .trk): CSS view timelines, no script. */
+  /* Step sequences are pure CSS: Home's light track, Experience's stubs, Watch's film strip, Wear's tags (v7.css). */
 
   /* ---------- v8: moving pictures ----------
-     Home's centre card, one tile in the photo band and the Directory's first stage each hold a short muted clip (5 s or less).
-     Each plays once, from its poster (its own first frame), when at least 60% of it is on screen, and then rests on its last frame:
-     no loop, so nothing moves for more than five seconds (WCAG 2.2.2). preload="none" means nothing downloads before that moment.
+     Home's centre card and one tile in the photo band each hold a short muted clip (5 s or less).
+     A clip plays from its poster (its own first frame) when at least 60% of it is on screen, and rests on its last frame:
+     no loop, so nothing moves for more than five seconds at a time (WCAG 2.2.2). preload="none": nothing downloads before then.
      Never with reduced motion or Save-Data; then the poster simply stays. data-delay lets the hero clip wait for the first deal. */
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   const clips = $$('video[data-once]');
@@ -88,7 +88,8 @@
         try { v.currentTime = 0; } catch (x) { /* not loaded yet */ }
         const wait = v.dataset.plays ? 0 : (+v.getAttribute('data-delay') || 0);
         v.dataset.plays = String((+v.dataset.plays || 0) + 1);
-        if (wait) setTimeout(() => start(v), wait); else start(v);
+        /* v8.2: the first-deal wait checks the clip is still on screen, so a quick scroll away never starts it unseen */
+        if (wait) setTimeout(() => { if (v.dataset.seen === 'in') start(v); }, wait); else start(v);
       } else if (v.dataset.seen === 'in') { v.dataset.seen = 'out'; v.pause(); }
     }), { threshold: .6 });
     clips.forEach(v => {
@@ -114,6 +115,14 @@
      A drag longer than 6 px swallows the click that ends it, so dragging the Watch frames never also picks one.
      The buttons know the ends from an IntersectionObserver on the first and last picture (no scroll listener, pack §6.6). */
   const ICON = { '-1': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg>', '1': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>' };
+  /* v8.2: a row that scrolls sideways (Experience's stubs under 1024 px) is a tab stop only while it overflows */
+  const scrollers = $$('[data-scroller]');
+  if (scrollers.length) {
+    const fit = () => scrollers.forEach(sc => { if (sc.scrollWidth > sc.clientWidth + 1) sc.tabIndex = 0; else sc.removeAttribute('tabindex'); });
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.documentElement); else addEventListener('resize', fit);
+  }
+
   $$('.strip').forEach(strip => {
     const items = $$(':scope > li', strip);
     if (items.length < 2) return;
@@ -418,6 +427,11 @@
 
   /* ---------- Directory: your listing builds as you fill the form (the somebody theme's signature) ---------- */
   const lf = $('form[data-form="listing"]'), me = $('[data-me]');
+  /* v8.2: each empty stage in The index is a link to this form; following it ticks that stage's craft */
+  if (lf) $$('a[data-craft]').forEach(a => a.addEventListener('click', () => {
+    const box = $$('input[name="craft"]', lf).find(i => i.value === a.getAttribute('data-craft'));
+    if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+  }));
   if (lf && me) {
     const nm = $('[data-me-name]', me), cr = $('[data-me-craft]', me), rt = $('[data-me-rate]', me);
     const draw = () => {
