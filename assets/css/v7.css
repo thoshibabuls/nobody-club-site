@@ -589,3 +589,21 @@ html.vt-tee::view-transition-old(root),html.vt-tee::view-transition-new(root){an
 }}
 @keyframes tee-light-on{from{opacity:.25;scale:.82}}
 }
+
+/* ===================== v9.1 (12 Dec 2026): a video nobody can miss ===================== */
+/* The user could not find the video: the hero's clip is a small card. The Charminar clip now has its own band, straight under the hero,
+   at full size, and it opens the dark chapter that the photo band continues. */
+@layer components{
+.film{--fg:var(--stage);--quiet:rgb(255 255 255/.8);--focus:var(--glow);--btn-bg:var(--stage);--btn-fg:var(--ink);--light:var(--frame);--light-fg:var(--ink);
+  margin-top:var(--space-chapter);padding-block:var(--space-section) 0;background:var(--ink);color:var(--stage);color-scheme:dark}
+.film+.river{margin-top:0}
+.film-in{display:grid;gap:var(--space-tight);align-items:center}
+@media (min-width:768px){.film-in{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px)}}
+.film-v{--ar:3/4;width:100%;max-width:min(560px,62svh);justify-self:center;border-radius:var(--r-ph);box-shadow:0 0 0 1px rgb(255 255 255/.14),0 30px 80px -30px rgb(245 183 0/.35)}
+.film-t{display:grid;gap:16px;align-content:center}
+.film-t h2{font-size:var(--heading-2);max-width:9em;text-wrap:balance}
+.film-t .lede{color:var(--quiet);max-width:30ch}
+.film .clip-btn{top:auto;right:auto;bottom:14px;left:14px;width:56px;height:56px}
+.film .clip-btn::before{border-block-width:9px;border-left-width:14px}
+.film .clip-btn[data-state=playing]::before{width:14px;height:18px;border-inline-width:5px}
+}
