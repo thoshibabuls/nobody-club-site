@@ -124,6 +124,21 @@
     if (mq.addEventListener) mq.addEventListener('change', lay); else if (mq.addListener) mq.addListener(lay);
   }
 
+  /* ---------- Page headers (v9.3): the photograph opens once it has arrived ----------
+     Until then the room stays dark (v7.css, html.js), so the picture never pops in half loaded. One already decoded opens on the next frame;
+     a broken or slow one opens anyway at 2.4 s, and CSS opens it at 2.6 s if this script never runs. */
+  $$('.room').forEach(room => {
+    const img = $('.room-ph img', room); if (!img) return;
+    let done = false;
+    const open = () => { if (done) return; done = true; requestAnimationFrame(() => room.classList.add('is-open')); };
+    if (img.complete && img.naturalWidth) open();
+    else {
+      img.addEventListener('load', () => { (img.decode ? img.decode() : Promise.resolve()).then(open, open); }, { once: true });
+      img.addEventListener('error', open, { once: true });
+    }
+    setTimeout(open, 2400);
+  });
+
   /* ---------- Photographs fade in once decoded (v6) ----------
      Only lazy pictures that have not arrived yet. Without this script, or under reduced motion, they simply appear. A broken one is shown as is. */
   if (!reduced()) $$('img[loading="lazy"]').forEach(img => {
