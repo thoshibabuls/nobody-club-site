@@ -3,6 +3,7 @@ import { validJoin, validListing, validStage } from './validate.js';
 import { accessEmail } from './access.js';
 
 const HOUR = 3600e3;
+const FIRST = 19; // the first number a public join can get
 const LIMIT = 5; // posts per route, per visitor, per hour (RATE_LIMIT overrides, for local tests)
 
 const SEC = {
@@ -69,35 +70,36 @@ async function post(request, env, route, validate, save) {
 }
 
 const saveJoin = env => async (m, ipHash) => {
-  const sql = 'INSERT INTO members (number, name, email, instagram, wants, guide, ip_hash) ' +
-    'SELECT COALESCE(MAX(number), 1) + 1, ?, ?, ?, ?, ?, ? FROM members RETURNING number';
+  // 001 is the founder and 002 to 018 are kept back, so the first public number is 019.
+  const sql = 'INSERT INTO members (number, name, whatsapp, email, wants, guide, ip_hash) ' +
+    'SELECT MAX(COALESCE(MAX(number), 0), ' + (FIRST - 1) + ') + 1, ?, ?, ?, ?, ?, ? FROM members RETURNING number';
   for (let i = 0; i < 2; i++) {
     try {
-      const row = await env.DB.prepare(sql).bind(m.name, m.email, m.instagram, JSON.stringify(m.wants), m.guide, ipHash).first();
+      const row = await env.DB.prepare(sql).bind(m.name, m.whatsapp, m.email, JSON.stringify(m.wants), m.guide, ipHash).first();
       return out(200, { ok: true, number: row.number });
     } catch (e) {
       const msg = String(e && e.message || e);
-      if (/UNIQUE.*members\.email/i.test(msg)) return out(409, { ok: false, error: 'already' });
+      if (/UNIQUE.*members\.whatsapp/i.test(msg)) return out(409, { ok: false, error: 'already' });
       if (!/UNIQUE|PRIMARY/i.test(msg) || i) throw e;
     }
   }
 };
 
 const saveListing = env => async (l, ipHash) => {
-  await env.DB.prepare('INSERT INTO listings (name, email, instagram, crafts, area, languages, rate, link, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)')
-    .bind(l.name, l.email, l.instagram, JSON.stringify(l.crafts), l.area, l.languages, l.rate, l.link, ipHash).run();
+  await env.DB.prepare('INSERT INTO listings (name, whatsapp, email, crafts, area, languages, rate, link, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)')
+    .bind(l.name, l.whatsapp, l.email, JSON.stringify(l.crafts), l.area, l.languages, l.rate, l.link, ipHash).run();
   return out(200, { ok: true });
 };
 
 const saveStage = env => async (s, ipHash) => {
-  await env.DB.prepare('INSERT INTO stage_requests (name, email, what, link, note, ip_hash) VALUES (?,?,?,?,?,?)')
-    .bind(s.name, s.email, s.what, s.link, s.note, ipHash).run();
+  await env.DB.prepare('INSERT INTO stage_requests (name, whatsapp, email, what, link, note, ip_hash) VALUES (?,?,?,?,?,?,?)')
+    .bind(s.name, s.whatsapp, s.email, s.what, s.link, s.note, ipHash).run();
   return out(200, { ok: true });
 };
 
 async function publicListings(env) {
   const { results } = await env.DB.prepare(
-    "SELECT id, name, instagram, crafts, area, languages, rate, link FROM listings WHERE status = 'approved' ORDER BY id DESC LIMIT 500").all();
+    "SELECT id, name, crafts, area, languages, rate, link FROM listings WHERE status = 'approved' ORDER BY id DESC LIMIT 500").all();
   return out(200, results.map(r => ({ ...r, crafts: JSON.parse(r.crafts || '[]') })), { 'Cache-Control': 'public, max-age=60' });
 }
 

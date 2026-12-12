@@ -755,25 +755,31 @@
         (crafts ? '<ul class="dx-tags" role="list">' + crafts + '</ul>' : '') + (meta ? '<p class="small quiet">' + meta + '</p>' : '') +
         '<p class="dx-acts">' + work + ig + intro + '</p></article>';
     };
+    /* Search first: nobody shows until someone types or picks a craft. */
+    const first = $('[data-dx-first]');
     const render = () => {
       const t = (q && q.value || '').trim().toLowerCase();
-      const shown = people.filter(p => (!craft || (p.crafts || []).includes(craft)) &&
-        (!t || [p.name, (p.crafts || []).join(' '), p.area, p.languages].join(' ').toLowerCase().includes(t)));
+      const asked = t.length > 0 || !!craft;
+      const shown = asked ? people.filter(p => (!craft || (p.crafts || []).includes(craft)) &&
+        (!t || [p.name, (p.crafts || []).join(' '), p.area, p.languages].join(' ').toLowerCase().includes(t))) : [];
       pl.innerHTML = shown.map(card).join('');
-      if (count) count.textContent = shown.length === people.length ? people.length + (people.length === 1 ? ' person listed' : ' people listed') : shown.length + ' of ' + people.length;
-      if (none) none.hidden = shown.length > 0;
+      pl.classList.toggle('in', shown.length > 0);
+      const n = people.length;
+      if (count) count.textContent = !n ? 'Nobody has listed yet. The first name could be yours.' :
+        !asked ? n + (n === 1 ? ' person is listed. Search to find them.' : ' people are listed. Search to find them.') :
+        shown.length + (shown.length === 1 ? ' match' : ' matches');
+      if (none) none.hidden = !asked || shown.length > 0 || !n;
+      if (first) first.hidden = n > 0;
     };
     const setup = () => {
       if (!people.length) return;
-      $$('[data-people-empty]').forEach(x => { x.hidden = true; });
-      if (tools) tools.hidden = false;
       const all = [...new Set(people.flatMap(p => p.crafts || []))].sort();
       if (chips) {
-        craft = ''; chips.innerHTML = ['<button type="button" class="dx-chip" aria-pressed="true" data-c="">Everyone</button>'].concat(all.map(c => '<button type="button" class="dx-chip" aria-pressed="false" data-c="' + esc(c) + '">' + esc(short(c)) + '</button>')).join('');
+        craft = ''; chips.innerHTML = all.map(c => '<button type="button" class="dx-chip" aria-pressed="false" data-c="' + esc(c) + '">' + esc(short(c)) + '</button>').join('');
       }
       render();
     };
-    if (chips) chips.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; craft = b.getAttribute('data-c'); $$('[data-c]', chips).forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+    if (chips) chips.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; craft = on ? b.getAttribute('data-c') : ''; $$('[data-c]', chips).forEach(x => x.setAttribute('aria-pressed', String(on && x === b))); render(); });
     if (q) q.addEventListener('input', render);
     if (people.length) setup();
     api().then(cfg => cfg && fetch('/api/listings', { headers: { Accept: 'application/json' } }).then(r => r.ok ? r.json() : []).then(list => {

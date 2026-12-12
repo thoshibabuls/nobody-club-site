@@ -9,15 +9,16 @@
   const list = v => { try { return JSON.parse(v || '[]').join(', '); } catch (e) { return ''; } };
   const when = v => v ? new Date(v).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
   const COLS = {
-    members: [['No.', r => String(r.number).padStart(3, '0')], ['Name', r => r.name], ['Email', r => r.email], ['Instagram', r => r.instagram ? '@' + r.instagram : ''], ['Turns up for', r => list(r.wants)], ['Guide', r => r.guide ? 'Yes' : ''], ['Joined', r => when(r.created_at)]],
-    listings: [['Status', r => r.status], ['Name', r => r.name], ['Email', r => r.email], ['Crafts', r => list(r.crafts)], ['Rate', r => RATE[r.rate] || r.rate], ['Area', r => r.area], ['Languages', r => r.languages], ['Link', r => r.link], ['Sent', r => when(r.created_at)]],
-    stage: [['Name', r => r.name], ['Email', r => r.email], ['What', r => r.what], ['Link', r => r.link], ['Note', r => r.note], ['Sent', r => when(r.created_at)]]
+    members: [['No.', r => String(r.number).padStart(3, '0')], ['Name', r => r.name], ['WhatsApp', r => r.whatsapp], ['Email', r => r.email], ['Turns up for', r => list(r.wants)], ['Guide', r => r.guide ? 'Yes' : ''], ['Joined', r => when(r.created_at)]],
+    listings: [['Status', r => r.status], ['Name', r => r.name], ['WhatsApp', r => r.whatsapp], ['Email', r => r.email], ['Crafts', r => list(r.crafts)], ['Rate', r => RATE[r.rate] || r.rate], ['Area', r => r.area], ['Languages', r => r.languages], ['Link', r => r.link], ['Sent', r => when(r.created_at)]],
+    stage: [['Name', r => r.name], ['WhatsApp', r => r.whatsapp], ['Email', r => r.email], ['What', r => r.what], ['Link', r => r.link], ['Note', r => r.note], ['Sent', r => when(r.created_at)]]
   };
   let data = null, tab = 'members';
   const say = m => { state.hidden = !m; state.textContent = m; };
 
   const cell = (k, v) => {
     if (k === 'Link' && /^https?:\/\//.test(v)) return '<td><a href="' + esc(v) + '" rel="noopener noreferrer" target="_blank">Open</a></td>';
+    if (k === 'WhatsApp' && /^\d{11,15}$/.test(v)) return '<td><a href="https://wa.me/' + v + '" rel="noopener noreferrer" target="_blank">+' + esc(v) + '</a></td>';
     if (k === 'Email' && v) return '<td><a href="mailto:' + esc(v) + '">' + esc(v) + '</a></td>';
     if (k === 'Status') return '<td><span class="adm-st adm-' + esc(v) + '">' + esc(v) + '</span></td>';
     return '<td>' + esc(v) + '</td>';

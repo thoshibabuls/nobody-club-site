@@ -24,6 +24,14 @@ export function isEmail(v) {
   return typeof v === 'string' && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 }
 
+// A WhatsApp number as digits with the country code: 10-digit Indian numbers get 91 in front. null when not a number.
+export function cleanPhone(v) {
+  let d = String(v == null ? '' : v).replace(/\D/g, '');
+  if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  if (d.length === 10) d = '91' + d;
+  return d.length >= 11 && d.length <= 15 ? d : null;
+}
+
 // '' when empty, null when invalid, else a bare lower-case handle.
 export function cleanInstagram(v) {
   let s = cleanText(v, 120);
@@ -51,28 +59,26 @@ const pick = (arr, allowed) => Array.isArray(arr) ? [...new Set(arr.filter(x => 
 function person(b) {
   const name = cleanText(b.name, 60);
   if (!name) return fail('name', 'Add your name.');
+  const whatsapp = cleanPhone(b.whatsapp);
+  if (!whatsapp) return fail('whatsapp', 'Add your WhatsApp number: 10 digits, or with the country code.');
   const email = cleanText(b.email, 254).toLowerCase();
-  if (!isEmail(email)) return fail('email', 'Add an email we can reach you on.');
-  return { ok: true, name, email };
+  if (email && !isEmail(email)) return fail('email', 'Check the email, or leave it empty.');
+  return { ok: true, name, whatsapp, email };
 }
 
 export function validJoin(b = {}) {
   const p = person(b); if (!p.ok) return p;
-  const instagram = cleanInstagram(b.instagram);
-  if (instagram === null) return fail('instagram', 'That doesn’t look like an Instagram handle.');
-  return { ok: true, value: { name: p.name, email: p.email, instagram, wants: pick(b.wants, WANTS), guide: b.guide ? 1 : 0 } };
+  return { ok: true, value: { name: p.name, whatsapp: p.whatsapp, email: p.email, wants: pick(b.wants, WANTS), guide: b.guide ? 1 : 0 } };
 }
 
 export function validListing(b = {}) {
   const p = person(b); if (!p.ok) return { ...p, error: p.field === 'name' ? 'Add the name you want to be found by.' : p.error };
-  const instagram = cleanInstagram(b.instagram);
-  if (instagram === null) return fail('instagram', 'That doesn’t look like an Instagram handle.');
   const crafts = pick(b.crafts, CRAFTS);
   if (!crafts.length) return fail('crafts', 'Pick at least one craft.');
   if (!RATES.includes(b.rate)) return fail('rate', 'Pick a rate. Free is as respected as paid.');
   const link = cleanUrl(b.link);
   if (link === null) return fail('link', 'Add a full web link, or leave it empty.');
-  return { ok: true, value: { name: p.name, email: p.email, instagram, crafts, rate: b.rate, link,
+  return { ok: true, value: { name: p.name, whatsapp: p.whatsapp, email: p.email, crafts, rate: b.rate, link,
     area: cleanText(b.area, 60), languages: cleanText(b.languages, 80) } };
 }
 
@@ -82,5 +88,5 @@ export function validStage(b = {}) {
   if (!what) return fail('what', 'Tell us what you do on stage.');
   const link = cleanUrl(b.link);
   if (link === null) return fail('link', 'Add a full web link, or leave it empty.');
-  return { ok: true, value: { name: p.name, email: p.email, what, link, note: cleanText(b.note, 500) } };
+  return { ok: true, value: { name: p.name, whatsapp: p.whatsapp, email: p.email, what, link, note: cleanText(b.note, 500) } };
 }

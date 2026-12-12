@@ -44,41 +44,45 @@
 </section>
 
 <section class="sec wrap" id="index" aria-labelledby="index-h">
-<div class="sec-h"><h2 id="index-h">The index</h2><p class="lede">Everyone here started as a nobody. Including the founder.</p></div>
-<div class="dx-tools" data-dx-tools hidden>
+<div class="sec-h"><h2 id="index-h">Find someone</h2><p class="lede">Search by name, craft, area or language. Everyone here started as a nobody, including the founder.</p></div>
+<div class="dx-tools" data-dx-tools>
 <div class="fld dx-search"><label for="dx-q">Search the index</label><input class="inp" id="dx-q" type="search" autocomplete="off" spellcheck="false" placeholder="A name, a craft, an area, a language"></div>
 <div class="dx-chips" role="group" aria-label="Show one craft" data-dx-chips></div>
-<p class="small quiet dx-count" aria-live="polite" data-dx-count></p>
+<p class="small quiet dx-count" aria-live="polite" data-dx-count>Nobody has listed yet. The first name could be yours.</p>
 </div>
 <div class="people dx" data-people></div>
 <p class="copy dx-none" data-dx-none hidden>Nobody matches that yet. Try another word, or <a href="#list">list yourself</a> under it.</p>
-<div class="dx-first" data-people-empty><p class="h4">The first name here could be yours.</p><p class="copy">Listing is free, and so is browsing. We check every listing before it goes up.</p><p class="acts-row"><a class="btn" href="#list">List yourself</a></p></div>
+<div class="dx-first" data-dx-first><p class="h4">The first name here could be yours.</p><p class="copy">Listing is free, and so is searching. We check every listing before it goes up.</p><p class="acts-row"><a class="btn" href="#list">List yourself</a></p></div>
 <script type="application/json" id="people-data">[]</script>
 </section>
 
 <section class="sec wrap" id="rates" aria-labelledby="rates-h">
-<div class="sec-h"><h2 id="rates-h">Three rates, equal weight</h2><p class="lede quiet">Put a rate if you charge one, or put free for the experience. Both are equally respected here.</p></div>
-<ul class="rates7" role="list"><li><b>Free, for the experience.</b></li><li><b>Food and fuel.</b></li><li><b>Paid, let us talk.</b></li></ul>
+<div class="sec-h"><h2 id="rates-h">Three rates. Same respect.</h2><p class="lede quiet">Pick the one that is true for you today. Nobody here ranks people by what they charge.</p></div>
+<ul class="rates11" role="list">
+<li><p class="r-k">Free</p><h3>For the experience</h3><p>You are building a reel, a name, a habit. The credit is the pay, and that is fine.</p></li>
+<li><p class="r-k">Food and fuel</p><h3>Cover the costs</h3><p>Biryani after the shoot and the auto home. Nobody should lose money making something.</p></li>
+<li><p class="r-k">Paid</p><h3>Let us talk</h3><p>You have done this before and you are good at it. Say your rate, and the club helps you hold it.</p></li>
+</ul>
 </section>
 
 <section class="sec wrap sec-last" id="list" aria-labelledby="list-h">
 <div class="list7">
 <div>
-<div class="sec-h"><h2 id="list-h">List yourself</h2><p class="lede">Free to list. Your email stays with the club; people reach you through us, or through the Instagram and link you add.</p></div>
+<div class="sec-h"><h2 id="list-h">List yourself</h2><p class="lede">Free to list. Your number stays with the club; people reach you through us, or through the link to your work.</p></div>
 <form class="form" data-form="listing">
 <div class="fld"><label for="ls-name">Name or stage name</label><input class="inp" id="ls-name" name="name" type="text" autocomplete="name" autocapitalize="words" required data-err="Add the name you want to be found by."></div>
-<div class="fld"><label for="ls-email">Email</label><input class="inp" id="ls-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required data-err="Add an email the club can reach you on."></div><div class="fld"><label for="ls-ig">Instagram (optional)</label><input class="inp" id="ls-ig" name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourhandle"></div>
+<div class="fld-row"><div class="fld"><label for="ls-wa">WhatsApp number</label><input class="inp" id="ls-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required data-phone data-err="Add a WhatsApp number the club can reach you on." placeholder="98765 43210"></div><div class="fld"><label for="ls-email">Email (optional)</label><input class="inp" id="ls-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"></div></div>
 <fieldset class="fs" data-min="1" data-err="Pick at least one craft."><legend>Your crafts</legend><div class="chips"><label class="chip"><input type="checkbox" name="craft" value="Acting (lead, supporting, theatre)"><span>Acting (lead, supporting, theatre)</span></label><label class="chip"><input type="checkbox" name="craft" value="Junior artist"><span>Junior artist</span></label><label class="chip"><input type="checkbox" name="craft" value="Dubbing and voice"><span>Dubbing and voice</span></label><label class="chip"><input type="checkbox" name="craft" value="Stand up"><span>Stand up</span></label><label class="chip"><input type="checkbox" name="craft" value="Improv"><span>Improv</span></label><label class="chip"><input type="checkbox" name="craft" value="Poetry and spoken word"><span>Poetry and spoken word</span></label><label class="chip"><input type="checkbox" name="craft" value="Storytelling"><span>Storytelling</span></label><label class="chip"><input type="checkbox" name="craft" value="Rap"><span>Rap</span></label><label class="chip"><input type="checkbox" name="craft" value="Music (vocals, instruments, production)"><span>Music (vocals, instruments, production)</span></label><label class="chip"><input type="checkbox" name="craft" value="Writing (screen, stage, lyrics)"><span>Writing (screen, stage, lyrics)</span></label><label class="chip"><input type="checkbox" name="craft" value="Direction"><span>Direction</span></label><label class="chip"><input type="checkbox" name="craft" value="Assistant direction (1st AD, 2nd AD)"><span>Assistant direction (1st AD, 2nd AD)</span></label><label class="chip"><input type="checkbox" name="craft" value="Cinematography and camera"><span>Cinematography and camera</span></label><label class="chip"><input type="checkbox" name="craft" value="Editing"><span>Editing</span></label><label class="chip"><input type="checkbox" name="craft" value="Colour"><span>Colour</span></label><label class="chip"><input type="checkbox" name="craft" value="Sound (recording, design, mix)"><span>Sound (recording, design, mix)</span></label><label class="chip"><input type="checkbox" name="craft" value="Production design and art"><span>Production design and art</span></label><label class="chip"><input type="checkbox" name="craft" value="Costume"><span>Costume</span></label><label class="chip"><input type="checkbox" name="craft" value="Makeup"><span>Makeup</span></label><label class="chip"><input type="checkbox" name="craft" value="Photography"><span>Photography</span></label><label class="chip"><input type="checkbox" name="craft" value="Graphic design and posters"><span>Graphic design and posters</span></label><label class="chip"><input type="checkbox" name="craft" value="Animation"><span>Animation</span></label><label class="chip"><input type="checkbox" name="craft" value="Choreography and dance"><span>Choreography and dance</span></label><label class="chip"><input type="checkbox" name="craft" value="Production and line producing"><span>Production and line producing</span></label><label class="chip"><input type="checkbox" name="craft" value="Casting"><span>Casting</span></label></div></fieldset>
-<div class="fld"><label for="ls-area">Area of Hyderabad (optional)</label><input class="inp" id="ls-area" name="area" type="text" autocomplete="address-level3"></div>
-<div class="fld"><label for="ls-lang">Languages (optional)</label><input class="inp" id="ls-lang" name="languages" type="text" autocomplete="off" placeholder="Telugu, Hindi, Urdu, English…"></div>
+<div class="fld-row"><div class="fld"><label for="ls-area">Area of Hyderabad (optional)</label><input class="inp" id="ls-area" name="area" type="text" autocomplete="address-level3"></div><div class="fld"><label for="ls-lang">Languages (optional)</label><input class="inp" id="ls-lang" name="languages" type="text" autocomplete="off" placeholder="Telugu, Hindi, Urdu, English…"></div></div>
 <fieldset class="fs" data-min="1" data-err="Pick a rate. Free is as respected as paid."><legend>Your rate</legend><div class="chips"><label class="chip"><input type="radio" name="rate" value="free"><span>Free, for the experience</span></label><label class="chip"><input type="radio" name="rate" value="food"><span>Food and fuel</span></label><label class="chip"><input type="radio" name="rate" value="paid"><span>Paid, let us talk</span></label></div></fieldset>
 <div class="fld"><label for="ls-link">A link to your work (optional)</label><span class="hint" id="ls-link-hint">A reel, a clip, a poster, a voice note. Work first.</span><input class="inp" id="ls-link" name="link" type="url" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="url" aria-describedby="ls-link-hint" placeholder="youtube.com/yourwork…"></div>
 
 <p class="hint">Without it, people ask the club for an intro.</p>
 <div class="form-foot"><button class="btn" type="submit">List me</button><span class="price">Free to list</span></div>
+<p class="follow small">Follow <a href="https://www.instagram.com/thenobodyclubhyd/" rel="noopener">@thenobodyclubhyd</a> on Instagram. Dates, line-ups and new members go up there first.</p>
 </form>
-<div class="sent" data-sent-for="listing" data-sent="ok" hidden><p class="h4">Sent.</p><p class="copy">We check every listing before it goes up, and email you when it is live.</p></div>
-<div class="sent" data-sent-for="listing" data-sent="mail" hidden><p class="h4">Almost sent.</p><p class="copy">Your email app should be open with your answers filled in. Press send and it reaches us. We check every listing before it goes up, and email you when it is live.</p><p class="copy small quiet">If no email app opened, copy your answers and send them to reachthenobodyclub@gmail.com.</p><p class="acts-row"><button class="btn btn-2" type="button" data-copy-answers>Copy my answers</button></p></div>
+<div class="sent" data-sent-for="listing" data-sent="ok" hidden><p class="h4">Sent.</p><p class="copy">We check every listing before it goes up, and tell you on WhatsApp when it is live.</p></div>
+<div class="sent" data-sent-for="listing" data-sent="mail" hidden><p class="h4">Almost sent.</p><p class="copy">Your email app should be open with your answers filled in. Press send and it reaches us. We check every listing before it goes up, and tell you on WhatsApp when it is live.</p><p class="copy small quiet">If no email app opened, copy your answers and send them to reachthenobodyclub@gmail.com.</p><p class="acts-row"><button class="btn btn-2" type="button" data-copy-answers>Copy my answers</button></p></div>
 <div class="sent" data-sent-for="listing" data-sent="fail" hidden><p class="copy"><span data-fail-msg></span> That didn’t go through. Try again in a minute, or <a data-mail-fallback href="mailto:reachthenobodyclub@gmail.com">send it by email</a>.</p></div>
 </div>
 <div class="list-side">
