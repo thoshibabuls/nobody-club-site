@@ -880,3 +880,21 @@ h2 .hand,h3 .hand{font-size:1.75rem;vertical-align:middle;margin-left:12px;lette
 .foot-reach .hn-ig{font-size:1.25rem;margin-left:-4px}
 .foot-reach .hn-ig::after{width:36px;height:22px}
 @media (max-width:767.98px){h2 .hand{display:block;margin:6px 0 0}.hn-search{margin-left:60px}.hn-walk{top:18%;font-size:1.4rem}.foot-reach .hn-ig{display:none}}
+
+/* v11.3 Home: the founder's note; joining as a screenplay */
+.mf-note{max-width:30em;font-size:1.0625rem;line-height:1.6;color:#2c2a24}
+.mf-sign{font-family:Caveat,'Segoe Print',cursive;font-weight:700;font-size:2rem;line-height:1;color:#141414;rotate:-2deg;display:flex;align-items:baseline;gap:10px}
+.mf-sign span{font-family:var(--fd);font-size:.875rem;letter-spacing:.08em;color:#8a6a00;rotate:0deg}
+.script{display:grid;gap:14px;max-width:880px;margin-top:8px;counter-reset:sc}
+.sc{position:relative;padding:22px 24px 22px 28px;border-radius:6px;background:#fbf9f3;color:#1d1b16;box-shadow:0 1px 0 rgb(0 0 0/.06),0 14px 30px -22px rgb(0 0 0/.45);font-family:'Courier Prime','Courier New',Courier,monospace;font-size:1rem;line-height:1.6}
+.sc::before{content:"";position:absolute;left:10px;top:18px;bottom:18px;width:2px;background:repeating-linear-gradient(#d9d2c3 0 6px,transparent 6px 12px)}
+.sc-h{font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.sc-h span{display:inline-block;margin-right:10px;padding:1px 8px;border-radius:4px;background:#141414;color:#f5b700;font-size:.8125rem;letter-spacing:.06em}
+.sc-a{margin-top:6px;max-width:58ch}
+.sc-a b{background:rgb(245 183 0/.35);padding:0 3px;font-weight:700}
+.sc-d{margin:8px 0 0 min(20%,120px);max-width:40ch}
+.sc-d span{display:block;text-transform:uppercase;font-weight:700;margin-bottom:-2px;padding-left:min(10%,60px)}
+.sc-t{margin-top:10px;text-align:right;text-transform:uppercase;font-weight:700}
+@media (min-width:900px){.script{grid-template-columns:repeat(2,minmax(0,1fr))}.sc:nth-child(2){translate:0 28px}.sc:nth-child(4){translate:0 28px}}
+@media (prefers-reduced-motion:no-preference){.sc{animation:sc-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@keyframes sc-in{from{opacity:0;transform:translateY(24px) rotate(-.6deg)}}

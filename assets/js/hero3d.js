@@ -9,17 +9,34 @@ const host = document.querySelector('.stage3d');
 const hero = document.querySelector('.hero5');
 const nameIn = document.getElementById('nm-i');
 const nameOut = document.querySelector('.nm-o');
-let flash = () => {}, chalk = () => {}, lookAtBoard = () => {};
+let flash = () => {}, chalk = () => {}, lookAtBoard = () => {}, aimCraft = () => {};
 const joinAs = document.querySelector('[data-join-as]');
-
-if (nameIn && nameOut) {
+/* v11.3: pick your thing and the followspot finds it on stage; add your name and it goes on tonight's list.
+   Both travel to the Join form. */
+const picks = [...document.querySelectorAll('.pick3d .pk')];
+const st = { name: '', craft: null };
+const sync = () => {
+  const c = st.craft, line = (st.name || (c ? 'you' : '')) + (c ? ' · ' + c.dataset.craft.toLowerCase() : '');
+  if (nameOut) nameOut.textContent = st.name ? `, ${st.name}` : '';
+  chalk(line);
+  if (!joinAs) return;
+  joinAs.hidden = !st.name && !c;
+  const q = new URLSearchParams(); if (st.name) q.set('name', st.name); if (c) q.set('want', c.dataset.want.toLowerCase().replace(/\s+/g, '-'));
+  joinAs.href = 'join/index.html' + (q.toString() ? '?' + q : '');
+  const b = joinAs.querySelector('b'); if (b) b.textContent = st.name || (c ? c.dataset.as : '');
+};
+picks.forEach(btn => btn.addEventListener('click', () => {
+  const on = st.craft !== btn; st.craft = on ? btn : null;
+  picks.forEach(x => x.setAttribute('aria-pressed', String(on && x === btn)));
+  if (on) aimCraft(btn.dataset.craft);
+  sync();
+}));
+picks.forEach(x => x.setAttribute('aria-pressed', 'false'));
+if (nameIn) {
   nameIn.addEventListener('input', () => {
-    const v = nameIn.value.replace(/\s+/g, ' ').trim().slice(0, 24);
-    nameOut.textContent = v ? `, ${v}` : '';
-    if (v) flash();
-    chalk(v); if (v) lookAtBoard();
-    /* v11.1: your name goes on tonight's list, and Join carries it to the form */
-    if (joinAs) { joinAs.hidden = !v; joinAs.href = 'join/index.html' + (v ? '?name=' + encodeURIComponent(v) : ''); const b = joinAs.querySelector('b'); if (b) b.textContent = v; }
+    st.name = nameIn.value.replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (st.name) { flash(); if (!st.craft) lookAtBoard(); }
+    sync();
   });
   nameIn.form && nameIn.form.addEventListener('submit', e => e.preventDefault());
 }
@@ -160,7 +177,7 @@ async function start() {
       mat.map = tx; tx.needsUpdate = true; mat.needsUpdate = true;
     });
     chalk('');
-    if (nameIn && nameIn.value.trim()) chalk(nameIn.value.trim().slice(0, 24));
+    sync();
   } }); blob(-1.95, -1.55, 1.3, 1.0);
 
   /* Poetry: a painted stool */
@@ -236,6 +253,7 @@ async function start() {
   hero.addEventListener('pointerdown', e => onMove(e.clientX, e.clientY), { passive: true });
   flash = () => { burst = Math.max(burst, 0.3); lastMove = performance.now(); };
   lookAtBoard = () => { aim.set(-1.95, STAGE, -1.2); lastMove = performance.now(); };
+  aimCraft = c => { const pr = props.find(x => x.userData.craft === c); if (!pr) return; aim.set(pr.position.x, STAGE, pr.position.z + 0.2); lastMove = performance.now(); burst = Math.max(burst, 0.25); };
 
   /* the film finish (desktop): bloom only on what is truly bright, still grain, a soft vignette, then the colour pass */
   let composer = null;
