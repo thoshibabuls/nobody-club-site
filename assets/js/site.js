@@ -474,6 +474,9 @@
   });
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   const qs = new URLSearchParams(location.search);
+  /* v11.2: a film title typed on the Watch marquee arrives in the stage form's note */
+  const qf = (qs.get('film') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (qf) { const sn = $('#st-note'); if (sn && !sn.value) sn.value = 'My film: ' + qf; }
   /* v11.1: a name typed on Home arrives in the Join form */
   const qn = (qs.get('name') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (qn) { const jn = $('#jn-name'); if (jn && !jn.value) jn.value = qn; }

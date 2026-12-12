@@ -19,12 +19,12 @@
 <link rel="preload" href="../assets/fonts/archivo-var-latin.woff2?v=v5" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/poppins-400-latin.woff2?v=v110" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="../assets/img/castro-audience-800.webp?v=v5" imagesrcset="../assets/img/castro-audience-800.webp?v=v5 800w, ../assets/img/castro-audience-1600.webp?v=v5 1024w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="../assets/css/site.css?v=v111">
+<link rel="stylesheet" href="../assets/css/site.css?v=v112">
 <link rel="stylesheet" href="../assets/css/v7.css?v=v94">
-<link rel="stylesheet" href="../assets/css/v10.css?v=v111">
+<link rel="stylesheet" href="../assets/css/v10.css?v=v112">
 <script src="../assets/js/config.js?v=v8" defer></script>
-<script src="../assets/js/site.js?v=v111" defer></script>
-<script src="../assets/js/watch-leader.js?v=v111" defer></script>
+<script src="../assets/js/site.js?v=v112" defer></script>
+<script src="../assets/js/watch-marquee.js?v=v112" defer></script>
 <script src="../assets/js/v10.js?v=v10" defer></script>
 </head>
 <body>
@@ -34,35 +34,52 @@
 <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../merch/index.html">Merch</a><a href="../watch/index.html" aria-current="page">Watch</a><a href="../experience/index.html">Experience</a><a href="../directory/index.html">Directory</a><a class="nav-join" href="../join/index.html">Join</a></nav>
 </header>
 <main id="main">
-<section class="room room-screen room-cinema proj" id="screen" aria-labelledby="watch-h" style="--screen-img:url('../img/castro-audience-800.webp?v=v5')">
-<div class="cine-glow" aria-hidden="true"></div><div class="proj-beam" aria-hidden="true"></div>
-<div class="room-ph" data-screen><div class="ph"><img src="../assets/img/castro-audience-800.webp?v=v5" srcset="../assets/img/castro-audience-800.webp?v=v5 800w, ../assets/img/castro-audience-1600.webp?v=v5 1024w" sizes="100vw" width="800" height="534" alt="An old picture palace, the screen lit and the audience in the dark" fetchpriority="high" decoding="async"></div><div class="proj-title"><h1 id="watch-h">Nobody’s premiere.</h1><p class="proj-empty" data-watch-empty>Nothing on yet. The first member film premieres here.</p></div></div><div class="proj-seats" aria-hidden="true"></div>
-<div class="room-t">
-<p class="lede">Original films, made by our members.</p>
-<p class="acts-row"><a class="btn" href="../experience/index.html?act=filmmakers#stage">Screen your film</a><a class="tl" href="#make">How it works</a></p>
+<section class="mq-hero" id="screen" aria-labelledby="watch-h">
+<div class="mq-bg" aria-hidden="true"><img src="../assets/img/castro-audience-1600.webp?v=v5" width="1024" height="683" alt="" decoding="async" fetchpriority="high"></div>
+<div class="mq-in wrap">
+<div class="mq" role="img" aria-label="A cinema marquee that reads: Now showing, your film, a Nobody premiere" data-marquee>
+<div class="mq-bulbs mq-top" aria-hidden="true"></div><div class="mq-bulbs mq-bot" aria-hidden="true"></div>
+<p class="mq-k">Now showing</p>
+<p class="mq-row" data-mq-row1 aria-hidden="true"></p>
+<p class="mq-row mq-row2" data-mq-row2 aria-hidden="true"></p>
+<p class="mq-sub" aria-hidden="true">Hyderabad · Members only · Free entry</p>
 </div>
-<p class="room-cap"><span data-screen-cap>Photograph: allaboutgeorge, CC BY 2.0.</span> <span>The photograph is not of a club screening.</span></p>
+<span class="hand ar-ul mq-note" aria-hidden="true">yours could be first</span>
+<div class="mq-copy">
+<h1 id="watch-h">Nobody’s premiere.</h1>
+<p class="lede">Every film a member makes gets a real premiere: a screen, a full room, and the title up in lights. No rent, no fee, no cut.</p>
+<form class="mq-form" autocomplete="off"><label for="mq-i">Try it: put your film on the marquee</label><input class="inp" id="mq-i" type="text" maxlength="18" placeholder="Your film’s title" spellcheck="false"></form>
+<p class="acts-row"><a class="btn" href="../experience/index.html?act=filmmakers#stage" data-mq-book>Book your premiere</a><a class="tl" href="#night">What the night is like</a></p>
+</div>
+</div>
 </section>
+
 <div class="wrap" data-reel hidden></div>
 <script type="application/json" id="watch-data">[]</script>
 
-<section class="sec" id="frames" aria-labelledby="frames-h">
-<div class="wrap sec-h"><h2 id="frames-h">While the screen waits</h2><p class="lede quiet">Old picture palaces and the booths behind them, while ours waits. Use the arrows, or swipe.</p><p class="vh" id="frame-hint">Puts this photograph on the screen above.</p></div>
-<ul class="strip frames film" role="list"><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="true" data-src="../assets/img/castro-audience-800.webp?v=v5" data-srcset="../assets/img/castro-audience-800.webp?v=v5 800w, ../assets/img/castro-audience-1600.webp?v=v5 1024w" data-alt="An old picture palace, the screen lit and the audience in the dark" data-credit="Photograph: allaboutgeorge, CC BY 2.0."><div class="ph "><img src="../assets/img/castro-audience-800.webp?v=v5" srcset="../assets/img/castro-audience-800.webp?v=v5 800w, ../assets/img/castro-audience-1600.webp?v=v5 1024w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="534" alt="" loading="lazy" decoding="async"></div><span>An old cinema with its screen lit</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/civic-theatre-800.webp?v=v5" data-srcset="../assets/img/civic-theatre-800.webp?v=v5 800w, ../assets/img/civic-theatre-1600.webp?v=v5 1024w" data-alt="An old picture palace seen from the balcony, archive photograph" data-credit="Photograph: Archives New Zealand, CC BY 2.0."><div class="ph "><img src="../assets/img/civic-theatre-800.webp?v=v5" srcset="../assets/img/civic-theatre-800.webp?v=v5 800w, ../assets/img/civic-theatre-1600.webp?v=v5 1024w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="629" alt="" loading="lazy" decoding="async"></div><span>A picture palace interior, archive photograph</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/barkly-theatre-800.webp?v=v5" data-srcset="../assets/img/barkly-theatre-800.webp?v=v5 800w, ../assets/img/barkly-theatre-1600.webp?v=v5 1000w" data-alt="A single-screen cinema&#x27;s empty seats, archive photograph" data-credit="Photograph: State Library Victoria Collections, CC BY 2.0."><div class="ph "><img src="../assets/img/barkly-theatre-800.webp?v=v5" srcset="../assets/img/barkly-theatre-800.webp?v=v5 800w, ../assets/img/barkly-theatre-1600.webp?v=v5 1000w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="650" alt="" loading="lazy" decoding="async"></div><span>A single-screen cinema’s empty seats, archive photograph</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/windsor-theatre-800.webp?v=v5" data-srcset="../assets/img/windsor-theatre-800.webp?v=v5 800w, ../assets/img/windsor-theatre-1600.webp?v=v5 1000w" data-alt="A single-screen cinema with its stage and screen, archive photograph" data-credit="Photograph: State Library Victoria Collections, CC BY 2.0."><div class="ph "><img src="../assets/img/windsor-theatre-800.webp?v=v5" srcset="../assets/img/windsor-theatre-800.webp?v=v5 800w, ../assets/img/windsor-theatre-1600.webp?v=v5 1000w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="630" alt="" loading="lazy" decoding="async"></div><span>A single-screen cinema’s stage and screen, archive photograph</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/projector-booth-2-800.webp?v=v5" data-srcset="../assets/img/projector-booth-2-800.webp?v=v5 800w, ../assets/img/projector-booth-2-1600.webp?v=v5 1023w" data-alt="A film projector in a projection booth" data-credit="Photograph: Jace, CC BY-SA 2.0."><div class="ph "><img src="../assets/img/projector-booth-2-800.webp?v=v5" srcset="../assets/img/projector-booth-2-800.webp?v=v5 800w, ../assets/img/projector-booth-2-1600.webp?v=v5 1023w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="590" alt="" loading="lazy" decoding="async"></div><span>A film projector in its booth</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/projector-reels-800.webp?v=v5" data-srcset="../assets/img/projector-reels-800.webp?v=v5 800w, ../assets/img/projector-reels-1600.webp?v=v5 1024w" data-alt="A film projector with its reels turning" data-credit="Photograph: get directly down, CC BY 2.0."><div class="ph "><img src="../assets/img/projector-reels-800.webp?v=v5" srcset="../assets/img/projector-reels-800.webp?v=v5 800w, ../assets/img/projector-reels-1600.webp?v=v5 1024w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="600" alt="" loading="lazy" decoding="async"></div><span>A film projector with its reels</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/cine-camera-800.webp?v=v5" data-srcset="../assets/img/cine-camera-800.webp?v=v5 800w, ../assets/img/cine-camera-1600.webp?v=v5 1024w" data-alt="A film projector in a dark booth, its lamp glowing" data-credit="Photograph: big-ashb, CC BY 2.0."><div class="ph "><img src="../assets/img/cine-camera-800.webp?v=v5" srcset="../assets/img/cine-camera-800.webp?v=v5 800w, ../assets/img/cine-camera-1600.webp?v=v5 1024w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="600" alt="" loading="lazy" decoding="async"></div><span>A film projector in the dark</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/blank-screen-800.webp?v=v5" data-srcset="../assets/img/blank-screen-800.webp?v=v5 800w, ../assets/img/blank-screen-1600.webp?v=v5 1024w" data-alt="An audience in the dark facing a lit, blank screen" data-credit="Photograph: ToastyKen, CC BY 2.0."><div class="ph "><img src="../assets/img/blank-screen-800.webp?v=v5" srcset="../assets/img/blank-screen-800.webp?v=v5 800w, ../assets/img/blank-screen-1600.webp?v=v5 1024w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="467" alt="" loading="lazy" decoding="async"></div><span>A cinema audience facing a blank screen</span></button></li><li><button class="frame" type="button" data-frame aria-describedby="frame-hint" aria-pressed="false" data-src="../assets/img/cinema-hall-800.webp?v=v5" data-srcset="../assets/img/cinema-hall-800.webp?v=v5 800w, ../assets/img/cinema-hall-1600.webp?v=v5 1024w" data-alt="A cinema hall with red seats and an audience waiting" data-credit="Photograph: Direitos Urbanos, CC BY 2.0."><div class="ph "><img src="../assets/img/cinema-hall-800.webp?v=v5" srcset="../assets/img/cinema-hall-800.webp?v=v5 800w, ../assets/img/cinema-hall-1600.webp?v=v5 1024w" sizes="(min-width:768px) 22vw, 40vw" width="800" height="533" alt="" loading="lazy" decoding="async"></div><span>A cinema hall with its audience</span></button></li></ul>
+<section class="sec wrap" id="night" aria-labelledby="night-h">
+<div class="sec-h"><h2 id="night-h">A premiere night, minute by minute <span class="hand ar-dl" aria-hidden="true">bring your people</span></h2><p class="lede quiet">This is what we plan for every member film. The first one sets the pattern.</p></div>
+<ol class="night" role="list">
+<li class="nt"><p class="nt-time">7:30</p><h3>Doors</h3><p>Your name on the board outside. Chai at the counter.</p></li>
+<li class="nt"><p class="nt-time">8:00</p><h3>Lights down</h3><p>A two-minute hello from you, then the film. Phones away.</p></li>
+<li class="nt"><p class="nt-time">8:40</p><h3>Talk-back</h3><p>The room asks, you answer. Cast and crew come up too.</p></li>
+<li class="nt"><p class="nt-time">9:15</p><h3>After</h3><p>Photos, numbers swapped, the next film planned at the next table.</p></li>
+</ol>
 </section>
+
 
 <section class="sec wrap" id="make" aria-labelledby="make-h">
 <div class="slate">
 <div class="ph"><img src="../assets/img/projector-booth-800.webp?v=v5" srcset="../assets/img/projector-booth-800.webp?v=v5 800w, ../assets/img/projector-booth-1600.webp?v=v5 1024w" sizes="(min-width:1024px) 66vw, 100vw" width="800" height="532" alt="A projectionist working beside a film projector" loading="lazy" decoding="async"></div>
 <div class="slate-t">
-<h2 id="make-h">Screen your film</h2>
+<h2 id="make-h">Screen your film <span class="hand ar-dl" aria-hidden="true">first films welcome</span></h2>
 <p class="lede">Filmmakers screening work get the stage free. No rent, no fee, no cut of anything.</p>
 <ol class="reel" role="list">
 <li><p class="reel-n" aria-hidden="true">1</p><div><h3>Send the stage form</h3><p>With a link to your film.</p></div></li>
 <li><p class="reel-n" aria-hidden="true">2</p><div><h3>We handle the rest</h3><p>The room, the sound and the setup.</p></div></li>
 <li><p class="reel-n" aria-hidden="true">3</p><div><h3>Fill the room</h3><p>You tell your people, we tell ours.</p></div></li>
 </ol>
-<dl class="terms"><div><dt>Who</dt><dd>Members. First films are welcome.</dd></div><div><dt>Limits</dt><dd>Length and format go out with the first call for films.</dd></div><div><dt>What happens</dt><dd>It plays on the screen at the top of this page, on a dated night.</dd></div></dl>
+<dl class="terms"><div><dt>Who</dt><dd>Members. First films are welcome.</dd></div><div><dt>Limits</dt><dd>Length and format go out with the first call for films.</dd></div><div><dt>What happens</dt><dd>It plays on a real screen, on a dated night.</dd></div></dl>
 <p class="acts-row"><a class="btn" href="../experience/index.html?act=filmmakers#stage">Screen your film</a></p>
 </div>
 </div>
@@ -86,7 +103,7 @@
 <p class="foot-line">Walk in as a nobody. Walk out as somebody.</p>
 <div class="foot-row">
 <nav class="foot-nav" aria-label="Footer"><a href="../index.html">Home</a><a href="../merch/index.html">Merch</a><a href="../watch/index.html">Watch</a><a href="../experience/index.html">Experience</a><a href="../directory/index.html">Directory</a><a href="../join/index.html">Join</a></nav>
-<p class="foot-reach"><a href="https://www.instagram.com/thenobodyclubhyd/" rel="noopener">@thenobodyclubhyd</a><a href="mailto:reachthenobodyclub@gmail.com">reachthenobodyclub@gmail.com</a><a data-wa hidden>Message the club on WhatsApp</a></p>
+<p class="foot-reach"><a href="https://www.instagram.com/thenobodyclubhyd/" rel="noopener">@thenobodyclubhyd</a><span class="hand ar-l hn-ig" aria-hidden="true">say hi!</span><a href="mailto:reachthenobodyclub@gmail.com">reachthenobodyclub@gmail.com</a><a data-wa hidden>Message the club on WhatsApp</a></p>
 </div>
 <div class="foot-end">
 <a class="logo" translate="no" href="../index.html" aria-label="The Nobody Club, home"><svg class="mk" viewBox="0 0 454 426" aria-hidden="true" focusable="false"><path class="n" d="M0 0H127L322 209.6V0H454V426H339L124 170V426H0Z"/><path fill="#F5B700" fill-rule="evenodd" d="M343 69 454 1V346H343ZM360 82V346H429V47Z"/><path fill="#FAE8B8" d="M360 82 429 47V346H360Z"/><path fill="#F5B700" d="M343 346H433L339 426 302 381Z"/><g fill="#141414"><circle cx="397" cy="234" r="7"/><path d="M391 243H403L412 249L415 251L419 290L413 291L410 262L405 302L402 352H387L389 302L384 262L381 291L374 290L379 251L381 249ZM387 350H400L391 359H380Z"/></g></svg><span class="wm" translate="no"><span>The</span><span>Nobody</span><span>Club</span></span></a>

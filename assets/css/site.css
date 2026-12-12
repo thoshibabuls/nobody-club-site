@@ -853,3 +853,30 @@ html .form-foot{gap:16px}
 .rates11 p:last-child{color:var(--quiet)}
 @media (hover:hover) and (pointer:fine){.rates11 li:hover{transform:translateY(-4px)}.rates11 li:hover::before{transform:scaleY(1)}.rates11 li:hover,.rates11 li:hover p:last-child{color:#141414}.rates11 li:hover .r-k{background:rgb(20 20 20/.12)}}
 @media (prefers-reduced-motion:reduce){.people.dx.in .dx-card{animation:none}.rates11 li,.rates11 li::before{transition:none}}
+
+/* ===== v11.2: handwritten guides with curly arrows, anywhere on the site =====
+   <span class="hand ar-dr">text</span>  arrows: ar-dr ar-dl ar-ur ar-ul (curly), ar-r ar-l ar-d (sweep). Add .ink on light backgrounds. */
+@font-face{font-family:Caveat;font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/caveat-var-latin.woff2?v=v111) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2026}
+.hand{--a1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2056%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%208C22%202%2044%206%2046%2022C47%2034%2034%2040%2028%2032C22%2024%2038%2018%2046%2030C52%2039%2054%2046%2056%2050%22/%3E%3Cpath%20d%3D%22M46.5%2047.5L56%2051L57%2041%22/%3E%3C/svg%3E");--a2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2040%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2030C18%208%2040%204%2058%2020%22/%3E%3Cpath%20d%3D%22M48%2017L58%2020.5L55%2030%22/%3E%3C/svg%3E");display:inline-flex;align-items:flex-end;gap:2px;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-weight:600;font-size:1.5rem;line-height:1;color:#f5c842;rotate:-3deg;pointer-events:none;white-space:nowrap;text-transform:none;letter-spacing:0}
+.hand.ink{color:#c2410c}
+.hand::after{content:"";flex:none;width:48px;height:42px;background:currentColor;-webkit-mask:var(--a1) center/contain no-repeat;mask:var(--a1) center/contain no-repeat}
+.hand.ar-dl,.hand.ar-ul,.hand.ar-l{flex-direction:row-reverse}
+.hand.ar-dl::after{transform:scaleX(-1)}
+.hand.ar-ur::after{transform:scaleY(-1);align-self:flex-start}
+.hand.ar-ul::after{transform:scale(-1,-1);align-self:flex-start}
+.hand.ar-r::after,.hand.ar-l::after,.hand.ar-d::after{-webkit-mask-image:var(--a2);mask-image:var(--a2);height:30px}
+.hand.ar-l::after{transform:scaleX(-1)}
+.hand.ar-d{flex-direction:column;align-items:center}.hand.ar-d::after{transform:rotate(80deg);margin-top:4px}
+.hand-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+@media (prefers-reduced-motion:no-preference){.hand{animation:hand-in 900ms var(--eo) both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@keyframes hand-in{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+/* where the notes sit */
+h2 .hand,h3 .hand{font-size:1.75rem;vertical-align:middle;margin-left:12px;letter-spacing:0;font-stretch:normal}
+.hn-wrap{align-items:center}
+.hn-you{align-self:start;margin-left:24px;margin-bottom:-8px}
+.hn-search{justify-self:start;margin:0 0 -14px 190px}
+.mf-art{position:relative}
+.hn-walk{position:absolute;z-index:2;left:1%;top:40%;font-size:1.75rem}
+.foot-reach .hn-ig{font-size:1.25rem;margin-left:-4px}
+.foot-reach .hn-ig::after{width:36px;height:22px}
+@media (max-width:767.98px){h2 .hand{display:block;margin:6px 0 0}.hn-search{margin-left:60px}.hn-walk{top:18%;font-size:1.4rem}.foot-reach .hn-ig{display:none}}
