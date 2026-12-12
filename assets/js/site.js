@@ -8,7 +8,7 @@
   const d = document, root = d.documentElement;
   const $ = (s, r = d) => r.querySelector(s);
   const $$ = (s, r = d) => Array.from(r.querySelectorAll(s));
-  const C = Object.assign({ siteUrl: '', email: 'hello@thenobodyclub.com', instagram: 'https://www.instagram.com/thenobodyclubhyd/', whatsapp: '', formEndpoint: '' }, window.NC_CONFIG || {});
+  const C = Object.assign({ siteUrl: '', email: 'reachthenobodyclub@gmail.com', instagram: 'https://www.instagram.com/thenobodyclubhyd/', whatsapp: '', formEndpoint: '' }, window.NC_CONFIG || {});
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -348,16 +348,79 @@
     const n = nameIn(rows);
     return 'mailto:' + C.email + '?subject=' + encodeURIComponent((SUBJECT[kind] || 'Hello') + (n ? ': ' + n : '')) + '&body=' + encodeURIComponent(bodyOf(rows) + '\n\nSent from ' + location.href.split('#')[0]);
   };
-  const send = async (kind, rows) => {
-    if (C.formEndpoint) {
-      const ctl = 'AbortController' in window ? new AbortController() : null;
-      const t = setTimeout(() => ctl && ctl.abort(), 15000);
+  /* v11: the club's own API (Cloudflare Worker + D1). It answers /api/config on thenobodyclub.com; anywhere else
+     (GitHub Pages, a local file server) the forms keep the email-app route. Turnstile checks for bots, and loads only
+     on a page with a form, once someone starts filling it in. */
+  let apiCfg = null;
+  const api = () => apiCfg || (apiCfg = (location.protocol.startsWith('http') ? fetch('/api/config', { headers: { Accept: 'application/json' } })
+    .then(r => r.ok && (r.headers.get('Content-Type') || '').includes('json') ? r.json() : null).catch(() => null) : Promise.resolve(null)));
+  let tsLoad = null;
+  const turnstile = () => tsLoad || (tsLoad = new Promise((res, rej) => {
+    if (window.turnstile) return res(window.turnstile);
+    const sc = d.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true;
+    sc.onload = () => window.turnstile ? res(window.turnstile) : rej(new Error('turnstile'));
+    sc.onerror = () => { tsLoad = null; rej(new Error('turnstile')); };
+    d.head.append(sc);
+  }));
+  const tokens = new WeakMap();
+  /* One widget per form. Its callback keeps the latest token; a token is used once, then the widget is reset. */
+  const arm = async form => {
+    if (tokens.has(form)) return tokens.get(form);
+    const st = { token: '', id: null, waiters: [], failed: false };
+    st.next = ms => st.token ? Promise.resolve(st.token) : st.failed ? Promise.resolve('') :
+      new Promise(res => { st.waiters.push(res); setTimeout(() => res(''), ms); });
+    const give = t => { st.token = t; st.waiters.splice(0).forEach(f => f(t)); };
+    tokens.set(form, st);
+    const cfg = await api(); if (!cfg || !cfg.turnstile) { st.failed = true; return st; }
+    try {
+      const ts = await turnstile();
+      let box = $('.ts', form);
+      if (!box) { box = d.createElement('div'); box.className = 'ts'; const foot = $('.form-foot', form); (foot || form).before(box); }
+      st.id = ts.render(box, { sitekey: cfg.turnstile, appearance: 'interaction-only', theme: 'dark', size: 'flexible',
+        callback: give, 'expired-callback': () => { st.token = ''; }, 'error-callback': () => { st.failed = true; give(''); } });
+    } catch (e) { st.failed = true; give(''); }
+    return st;
+  };
+  const spend = st => { st.token = ''; if (st.id != null && window.turnstile) { try { window.turnstile.reset(st.id); } catch (e) {} } };
+  const ARR = { want: 'wants', craft: 'crafts', act: 'what' };
+  const payload = (kind, form) => {
+    const fd = new FormData(form), o = {};
+    for (const [k, v] of fd.entries()) { if (ARR[k]) (o[ARR[k]] = o[ARR[k]] || []).push(v); else o[k] = typeof v === 'string' ? v.trim() : v; }
+    if (kind === 'join') o.guide = !!$('input[name="guide"]', form)?.checked;
+    if (kind === 'stage') o.what = (o.what || []).join(', ');
+    return o;
+  };
+  const MEMBER = 'nc-member';
+  const send = async (kind, rows, form) => {
+    const cfg = await api();
+    if (cfg) {
+      const st = await arm(form);
+      const token = await st.next(12000);
+      const body = Object.assign(payload(kind, form), { token });
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+      let r, j = {};
       try {
-        const r = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ form: kind, page: location.href.split('#')[0], sentAt: new Date().toISOString(), answers: Object.fromEntries(rows) }), signal: ctl ? ctl.signal : undefined });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        r = await fetch('/api/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+        j = await r.json().catch(() => ({}));
+      } finally { clearTimeout(t); spend(st); }
+      if (r.ok) {
+        if (kind === 'join' && j.number) {
+          const m = { name: body.name, number: j.number };
+          try { localStorage.setItem(MEMBER, JSON.stringify(m)); } catch (e) {}
+          d.dispatchEvent(new CustomEvent('nc:member', { detail: m }));
+        }
         return 'ok';
-      } finally { clearTimeout(t); }
+      }
+      if (r.status === 409) return 'already';
+      if (r.status === 400 && j.field) {
+        const el = form.querySelector('[name="' + j.field + '"]'), fs = el && el.closest('fieldset');
+        const target = (el && (el.type === 'checkbox' || el.type === 'radio') && fs) ? fs : el;
+        if (target) { showErr(target, j.error || 'Check this one.'); (target.matches('fieldset') ? $('input', target) : target).focus(); }
+        return 'field';
+      }
+      const e = new Error(j.error === 'bot' ? 'The bot check didn’t pass. Reload the page and try again.' : (j.error || 'HTTP ' + r.status));
+      e.show = true; throw e;
     }
     location.href = mailto(kind, rows);
     return 'mail';
@@ -368,6 +431,7 @@
     let tried = false, last = '';
     form.noValidate = true;
     const checkable = () => $$('[required],[data-phone],input[type=email],input[type=url],fieldset[data-min]', form).filter(el => !el.disabled && !el.closest('[hidden]'));
+    form.addEventListener('focusin', () => { api().then(c => { if (c) arm(form); }); }, { once: true });
     form.addEventListener('focusout', e => { if (tried && checkable().includes(e.target)) check(e.target); });
     form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
     form.addEventListener('change', e => { const fs = e.target.closest('fieldset[data-min]'); if (fs && tried) check(fs); });
@@ -380,16 +444,18 @@
       const rows = collect(form);
       last = bodyOf(rows);
       const btn = $('button[type=submit]', form), label = btn ? btn.innerHTML : '';
-      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); if (C.formEndpoint) btn.textContent = 'Sending…'; }
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending…'; }
       const wasDirty = dirty; dirty = false;
       let how = 'fail';
-      try { how = await send(kind, rows); } catch (err) { how = 'fail'; }
+      let failMsg = '';
+      try { how = await send(kind, rows, form); } catch (err) { how = 'fail'; if (err && err.show) failMsg = err.message; }
       finally { if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = label; } }
-      if (how === 'fail') dirty = wasDirty;
+      if (how === 'fail' || how === 'field') dirty = wasDirty;
+      if (how === 'field') return;
       notes().forEach(n => { n.hidden = n.getAttribute('data-sent') !== how; });
       const note = notes().find(n => !n.hidden);
-      if (how === 'fail' && note) $$('a[data-mail-fallback]', note).forEach(a => { a.href = mailto(kind, rows); });
-      if (how !== 'fail') {
+      if (how === 'fail' && note) { $$('a[data-mail-fallback]', note).forEach(a => { a.href = mailto(kind, rows); }); const fm = $('[data-fail-msg]', note); if (fm) fm.textContent = failMsg; }
+      if (how === 'ok' || how === 'mail') {
         /* Join: what happens next lights up, one step after another (once; still under reduced motion). */
         const next = $('[data-next]'); if (next) next.classList.add('lit');
         if (kind === 'roulette') { const pick = $('input[name="film"]:checked', form), t = note && $('[data-film-title]', note); if (pick && t) t.textContent = pick.value; }

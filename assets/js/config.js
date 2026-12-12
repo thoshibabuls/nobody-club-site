@@ -5,7 +5,7 @@ window.NC_CONFIG = {
   siteUrl: 'https://www.thenobodyclub.com',
 
   /* Contact. These two are confirmed (pack §2.1). */
-  email: 'hello@thenobodyclub.com',
+  email: 'reachthenobodyclub@gmail.com',
   instagram: 'https://www.instagram.com/thenobodyclubhyd/',
 
   /* WhatsApp number in international form, digits only, for example 91XXXXXXXXXX.
