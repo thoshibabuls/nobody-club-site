@@ -18,6 +18,8 @@
   const json = id => { const el = d.getElementById(id); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { console.warn('The Nobody Club: could not read #' + id, e); return null; } };
 
   root.classList.add('js');
+  /* v11: a link to #credits opens the folded picture credits on Privacy. */
+  if (location.hash === '#credits') { const cd = d.querySelector('#credits details'); if (cd) cd.open = true; }
   d.addEventListener('touchstart', () => {}, { passive: true });
 
   /* ---------- Toast ---------- */
