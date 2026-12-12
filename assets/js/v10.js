@@ -28,7 +28,7 @@
 
 
   /* Experience: the docked next-event row (v10 §6, §13.2 item 12). Past the date it says so, honestly. */
-  document.querySelectorAll('.next-row[data-date]').forEach(row => {
+  document.querySelectorAll('.next-row[data-date], .xp-tk[data-date]').forEach(row => {
     const n = daysUntil(row.dataset.date);
     if (Number.isNaN(n)) return;
     if (n < 0) {

@@ -18,6 +18,15 @@
   const json = id => { const el = d.getElementById(id); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { console.warn('The Nobody Club: could not read #' + id, e); return null; } };
 
   root.classList.add('js');
+  /* v11.3: things marked [data-tilt] lean towards a mouse pointer, a little, like paper in the hand */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      let raf = 0, x = 0, y = 0;
+      const paint = () => { raf = 0; el.style.setProperty('--tx', x.toFixed(3)); el.style.setProperty('--ty', y.toFixed(3)); };
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); x = (e.clientX - r.left) / r.width - .5; y = (e.clientY - r.top) / r.height - .5; if (!raf) raf = requestAnimationFrame(paint); });
+      el.addEventListener('pointerleave', () => { x = 0; y = 0; if (!raf) raf = requestAnimationFrame(paint); });
+    });
+  }
   /* v11: a link to #credits opens the folded picture credits on Privacy. */
   if (location.hash === '#credits') { const cd = d.querySelector('#credits details'); if (cd) cd.open = true; }
   d.addEventListener('touchstart', () => {}, { passive: true });
