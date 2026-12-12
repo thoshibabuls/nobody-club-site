@@ -615,48 +615,104 @@
     lf.addEventListener('input', draw); lf.addEventListener('change', draw);
   }
 
-  /* ---------- Join: a Story card with your name on it (v3, 1080 x 1920) ---------- */
+  /* ---------- v11 Join: the member card beside the form, and the Story card (1080 x 1920) ----------
+     The number comes from the club's database when you join (see send() above) and is kept on this phone
+     (localStorage 'nc-member'), so the card still has it when you come back. */
+  const memberNow = () => { try { const m = JSON.parse(localStorage.getItem('nc-member') || 'null'); return m && Number.isInteger(m.number) ? m : null; } catch (e) { return null; } };
+  const pad3 = n => String(n).padStart(3, '0');
+  const mcard = $('[data-mcard]');
+  if (mcard) {
+    const nm = $('[data-mc-name]', mcard), no = $('[data-mc-no]', mcard), jn = $('#jn-name');
+    const paint = m => {
+      const typed = jn && jn.value.trim();
+      nm.textContent = (m && !typed ? m.name : typed) || 'Your name';
+      if (m) { no.textContent = pad3(m.number); mcard.classList.add('has-no'); $$('[data-mc-next]').forEach(x => { x.hidden = false; }); const h = $('[data-mc-hint]'); if (h) h.textContent = 'Welcome in, Nobody ' + pad3(m.number) + '.'; }
+    };
+    if (jn) jn.addEventListener('input', () => paint(memberNow()));
+    d.addEventListener('nc:member', e => { mcard.classList.remove('stamp'); void mcard.offsetWidth; mcard.classList.add('stamp'); paint(e.detail); });
+    paint(memberNow());
+  }
   const card = $('[data-card]');
   if (card) {
     const cv = $('canvas', card), box = $('input[name="card-name"]', card), save = $('[data-card-save]', card), share = $('[data-card-share]', card);
     const ctx = cv.getContext('2d'), W = 1080, H = 1920;
-    const DISPLAY = 'Archivo, "Arial Narrow", sans-serif', BODY = '"Atkinson Hyperlegible Next", Arial, sans-serif';
-    const font = (weight, size, family, narrow) => { ctx.font = (narrow ? 'extra-condensed ' : '') + weight + ' ' + size + 'px ' + family; if ('fontStretch' in ctx) ctx.fontStretch = narrow ? 'extra-condensed' : 'normal'; };
-    const fit = (t, max, size) => { let s = size; font(900, s, DISPLAY, true); while (ctx.measureText(t).width > max && s > 48) { s -= 4; font(900, s, DISPLAY, true); } };
-    const draw = () => {
-      const name = ((box.value || '').trim().slice(0, 40) || 'Your name').toUpperCase();
-      ctx.fillStyle = '#141414'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#f5b700'; ctx.fillRect(80, 300, W - 160, 1000);
-      ctx.fillStyle = '#141414'; ctx.textBaseline = 'alphabetic';
-      font(900, 96, DISPLAY, true); ctx.fillText('THE NOBODY CLUB', 140, 440);
-      fit(name, W - 280, 230); ctx.fillText(name, 140, 800);
-      font(900, 150, DISPLAY, true); ctx.fillText('NO.', 140, 1180); ctx.fillRect(140 + ctx.measureText('NO.').width + 28, 1166, 260, 14);
-      ctx.fillStyle = '#ffffff'; font(700, 64, BODY, false);
-      ctx.fillText('Walk in as a nobody.', 80, 1450); ctx.fillText('Walk out as somebody.', 80, 1540);
-      ctx.fillStyle = 'rgba(255,255,255,.74)'; font(700, 44, BODY, false);
-      ctx.fillText('Hyderabad. thenobodyclub.com', 80, 1640);
+    const DISPLAY = 'Archivo, "Arial Narrow", sans-serif', BODY = getComputedStyle(root).getPropertyValue('--ft') || 'Arial, sans-serif';
+    const font = (weight, size, family, narrow) => { ctx.font = (narrow ? 'condensed ' : '') + weight + ' ' + size + 'px ' + family; if ('fontStretch' in ctx) ctx.fontStretch = narrow ? 'condensed' : 'normal'; };
+    const fit = (t, max, size) => { let s = size; font(800, s, DISPLAY, true); while (ctx.measureText(t).width > max && s > 56) { s -= 4; font(800, s, DISPLAY, true); } return s; };
+    const LOOKS = {
+      sun: { bg: '#f5b700', fg: '#141414', soft: 'rgba(20,20,20,.72)', art: 'cut', mark: '#141414' },
+      night: { bg: '#141414', fg: '#f7f2e4', soft: 'rgba(247,242,228,.72)', accent: '#f5b700', art: 'cut', mark: '#f7f2e4' },
+      city: { bg: '#f8f2dd', fg: '#141414', soft: 'rgba(20,20,20,.7)', accent: '#e0a400', art: 'poster', mark: '#141414' }
     };
-    const ready = d.fonts && d.fonts.load ? Promise.all([d.fonts.load('extra-condensed 900 96px Archivo'), d.fonts.load('700 64px "Atkinson Hyperlegible Next"')]).catch(() => {}) : Promise.resolve();
+    const imgs = {};
+    const loadImg = (k, src) => imgs[k] || (imgs[k] = new Promise(res => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }));
+    const base = (($('link[rel=stylesheet][href*="site.css"]') || {}).href || '').replace(/css\/site\.css.*$/, '');
+    const markSvg = c => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 426"><path fill="' + c + '" d="M0 0H127L322 209.6V0H454V426H339L124 170V426H0Z"/><path fill="#F5B700" fill-rule="evenodd" d="M343 69 454 1V346H343ZM360 82V346H429V47Z"/><path fill="#FAE8B8" d="M360 82 429 47V346H360Z"/><path fill="#F5B700" d="M343 346H433L339 426 302 381Z"/></svg>');
+    const look = () => (($('input[name="look"]:checked', card) || {}).value) || 'sun';
+    let token = 0;
+    const draw = async () => {
+      const my = ++token, L = LOOKS[look()] || LOOKS.sun, m = memberNow();
+      const [art, mark] = await Promise.all([
+        L.art === 'poster' ? loadImg('poster', base + 'img/brand/poster-art-1000.webp') : loadImg('cut', base + 'img/brand/charminar-cut-800.webp'),
+        loadImg('mark-' + L.mark, markSvg(L.mark))]);
+      if (my !== token) return;
+      const name = ((box.value || '').trim().slice(0, 40) || (m && m.name) || 'Your name').toUpperCase();
+      ctx.fillStyle = L.bg; ctx.fillRect(0, 0, W, H);
+      if (art) {
+        if (L.art === 'poster') { const w = W * 1.12, h = art.height * w / art.width; ctx.drawImage(art, W - w + 30, H - h + 20, w, h); }
+        else { const w = W * .8, h = art.height * w / art.width; ctx.drawImage(art, W - w + 70, H - h + 50, w, h); }
+      }
+      if (mark) ctx.drawImage(mark, 80, 120, 128, 120);
+      ctx.fillStyle = L.fg; ctx.textBaseline = 'alphabetic';
+      font(800, 52, DISPLAY, false); ctx.fillText('THE NOBODY CLUB', 236, 178);
+      ctx.fillStyle = L.soft; font(700, 38, BODY, false); ctx.fillText('Hyderabad · Member', 236, 232);
+      /* The name: as big as it fits, on one line or two. */
+      ctx.fillStyle = L.fg;
+      const max = W - 160, words = name.split(' ');
+      let lines = [name], size = 210;
+      font(800, size, DISPLAY, true);
+      if (ctx.measureText(name).width > max && words.length > 1) {
+        let best = null;
+        for (let i = 1; i < words.length; i++) { const l = [words.slice(0, i).join(' '), words.slice(i).join(' ')]; const wd = Math.max(...l.map(t => ctx.measureText(t).width)); if (!best || wd < best.wd) best = { l, wd }; }
+        lines = best.l;
+      }
+      while (Math.max(...lines.map(t => ctx.measureText(t).width)) > max && size > 64) { size -= 6; font(800, size, DISPLAY, true); }
+      let y = 330 + size * .78;
+      lines.forEach((t, i) => { ctx.fillText(t, 80, y + i * size * .92); });
+      y += (lines.length - 1) * size * .92;
+      font(800, 132, DISPLAY, true); ctx.fillStyle = L.accent || L.fg;
+      y += 170; ctx.fillText('NO. ' + (m ? pad3(m.number) : ''), 80, y);
+      if (!m) { const x = 80 + ctx.measureText('NO. ').width; ctx.fillRect(x, y - 16, 230, 13); }
+      ctx.fillStyle = L.fg; font(700, 52, BODY, false);
+      y += 110; ctx.fillText('Walk in as a nobody.', 80, y); ctx.fillText('Walk out as somebody.', 80, y + 70);
+      ctx.fillStyle = L.soft; font(700, 36, BODY, false); ctx.fillText('thenobodyclub.com', 80, y + 150); ctx.fillText('@thenobodyclubhyd', 80, y + 200);
+      const hint = $('[data-card-no-hint]'); if (hint) hint.hidden = !!m;
+    };
+    const ready = d.fonts && d.fonts.load ? Promise.all([d.fonts.load('condensed 800 96px Archivo'), d.fonts.load('800 52px Archivo'), d.fonts.load('700 56px ' + BODY)]).catch(() => {}) : Promise.resolve();
     const joinName = $('#jn-name');
-    if (joinName) joinName.addEventListener('change', () => { if (!box.value) { box.value = joinName.value; draw(); } });
+    if (joinName) joinName.addEventListener('change', () => { if (!box.value) { box.value = joinName.value.trim(); draw(); } });
+    d.addEventListener('nc:member', e => { if (!box.value) box.value = e.detail.name; draw(); });
+    const mm = memberNow(); if (mm && !box.value) box.value = mm.name;
     box.addEventListener('input', draw);
+    card.addEventListener('change', e => { if (e.target.name === 'look') draw(); });
     const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
+    const fileName = () => 'nobody-club-' + (memberNow() ? pad3(memberNow().number) : 'card') + '.png';
     save.addEventListener('click', async () => {
       const b = await blob(); if (!b) return;
-      const a = d.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'nobody-club-card.png';
+      const a = d.createElement('a'); a.href = URL.createObjectURL(b); a.download = fileName();
       d.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      toast('Card saved. Post it to your Story.');
+      toast('Card saved. Post it to your Story and tag @thenobodyclubhyd.');
     });
     if (share) {
       share.hidden = !(navigator.canShare && navigator.share);
       share.addEventListener('click', async () => {
         const b = await blob(); if (!b) return;
-        const file = new File([b], 'nobody-club-card.png', { type: 'image/png' });
+        const file = new File([b], fileName(), { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'The Nobody Club' }); } catch (e) { /* closed */ } }
         else toast('This phone cannot share files. Save the card instead.');
       });
     }
-    /* The card is a 1080 x 1920 canvas: draw it only as it nears the screen, so it never competes with the first paint on a slow phone. */
+    /* Drawn only as it nears the screen, so it never competes with the first paint on a slow phone. */
     let drawn = false;
     const first = () => { if (drawn) return; drawn = true; draw(); ready.then(draw); };
     if ('IntersectionObserver' in window) {

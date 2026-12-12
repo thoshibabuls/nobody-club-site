@@ -18,10 +18,10 @@
 <script>(function(){var h=document.documentElement;h.classList.add('js');addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.entry&&a.from.index>a.entry.index)h.setAttribute('data-dir','back');else h.removeAttribute('data-dir');e.viewTransition.finished.finally(function(){h.removeAttribute('data-dir')})}catch(x){}})})();</script>
 <link rel="preload" href="../assets/fonts/archivo-var-latin.woff2?v=v5" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/atkinson-next-var-latin.woff2?v=v5" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=v108">
+<link rel="stylesheet" href="../assets/css/site.css?v=v110">
 <link rel="stylesheet" href="../assets/css/v7.css?v=v94">
 <script src="../assets/js/config.js?v=v8" defer></script>
-<script src="../assets/js/site.js?v=v106" defer></script>
+<script src="../assets/js/site.js?v=v110" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,8 +30,10 @@
 <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../merch/index.html">Merch</a><a href="../watch/index.html">Watch</a><a href="../experience/index.html">Experience</a><a href="../directory/index.html">Directory</a><a class="nav-join" href="../join/index.html" aria-current="page">Join</a></nav>
 </header>
 <main id="main">
-<div class="mast">
-<div class="sec-h"><h1>Join the club</h1><p class="lede">Scan it. Fill the form. That is the whole joining process.</p>
+<section class="jn wrap" aria-labelledby="jn-h">
+<div class="jn-copy">
+<h1 id="jn-h">Join the club</h1>
+<p class="lede">Your name, your email, and what you would turn up for. Press Join and your member number comes straight back.</p>
 <form class="form" data-form="join">
 <div class="fld"><label for="jn-name">Name</label><input class="inp" id="jn-name" name="name" type="text" autocomplete="name" autocapitalize="words" required data-err="Add your name."></div>
 <div class="fld"><label for="jn-email">Email</label><input class="inp" id="jn-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required data-err="Add an email we can reach you on."></div><div class="fld"><label for="jn-ig">Instagram (optional)</label><input class="inp" id="jn-ig" name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourhandle"></div>
@@ -44,13 +46,23 @@
 <div class="sent" data-sent-for="join" data-sent="already" hidden><p class="h4">You’re already in.</p><p class="copy">That email has a number already. Lost it? Write to <a href="mailto:reachthenobodyclub@gmail.com">reachthenobodyclub@gmail.com</a> and we will look it up.</p></div>
 <div class="sent" data-sent-for="join" data-sent="fail" hidden><p class="copy"><span data-fail-msg></span> That didn’t go through. Try again in a minute, or <a data-mail-fallback href="mailto:reachthenobodyclub@gmail.com">send it by email</a>.</p></div>
 </div>
-<div class="mast-ph"><div class="ph "><img src="../assets/img/crowd-behind-800.webp?v=v5" srcset="../assets/img/crowd-behind-800.webp?v=v5 800w, ../assets/img/crowd-behind-1600.webp?v=v5 1024w" sizes="(min-width:1024px) 50vw, 100vw" width="800" height="534" alt="An audience seen from behind, their heads against the light" fetchpriority="high" decoding="async"></div></div>
+<div class="jn-side">
+<div class="mcard" data-mcard aria-live="polite">
+<div class="mc-top"><svg class="mc-mk" viewBox="0 0 454 426" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0H127L322 209.6V0H454V426H339L124 170V426H0Z"/><path fill="#F5B700" fill-rule="evenodd" d="M343 69 454 1V346H343ZM360 82V346H429V47Z"/><path fill="#FAE8B8" d="M360 82 429 47V346H360Z"/><path fill="#F5B700" d="M343 346H433L339 426 302 381Z"/></svg><span class="mc-club" translate="no">The Nobody Club</span><span class="mc-k">Member</span></div>
+<p class="mc-name" data-mc-name translate="no">Your name</p>
+<p class="mc-no"><span>No.</span> <b data-mc-no>___</b></p>
+<p class="mc-tag">Walk in as a nobody.<br>Walk out as somebody.</p>
+<img class="mc-art" src="../assets/img/brand/charminar-cut-800.webp" width="800" height="1004" alt="" decoding="async">
 </div>
+<p class="small quiet jn-hint" data-mc-hint>Your card fills in as you type. The number arrives the moment you join.</p>
+<p class="acts-row" data-mc-next hidden><a class="btn" href="#card">Make your Story card</a></p>
+</div>
+</section>
 
 <section class="sec wrap" id="next" aria-labelledby="next-h">
 <div class="sec-h"><h2 id="next-h">What happens next</h2></div>
 <ol class="next" data-next role="list">
-<li>Your name and number reach the club.</li>
+<li>Your name and email reach the club, and your member number comes back at once.</li>
 <li>We send what you said you would turn up for. That is all we will ever send.</li>
 <li>Everyone gets a number: Nobody 001, Nobody 047. Nobody 001 is Mr Nobody, the founder.</li>
 <li>When your film gets into a festival, or somebody pays you for your craft, your number moves to the Somebodies wall.</li>
@@ -62,12 +74,20 @@
 </section>
 
 <section class="sec wrap sec-last" id="card" aria-labelledby="card-h">
-<div class="split rev">
-<div data-card class="sec-h"><h2 id="card-h">Put it on your Story</h2><p class="lede quiet">A card with your name on it. The number comes from the club.</p>
+<div class="story" data-card>
+<div class="story-ctl">
+<h2 id="card-h">Put it on your Story</h2>
+<p class="lede quiet">Your name and your number in the club’s colours. Save it, post it, tag <a href="https://www.instagram.com/thenobodyclubhyd/" rel="noopener">@thenobodyclubhyd</a>.</p>
 <div class="fld"><label for="card-name">Name on the card</label><input class="inp" id="card-name" name="card-name" type="text" autocomplete="off" maxlength="40"></div>
-<canvas class="story-cv" width="1080" height="1920" role="img" aria-label="Your Story card, with your name on it"></canvas>
-<p class="acts-row"><button class="btn" type="button" data-card-save>Save the card</button><button class="btn btn-2" type="button" data-card-share hidden>Share it</button></p></div>
-<div class="ph ph-45"><img src="../assets/img/laad-bazaar-800.webp?v=v5" srcset="../assets/img/laad-bazaar-800.webp?v=v5 800w, ../assets/img/laad-bazaar-1600.webp?v=v5 1023w" sizes="(min-width:1024px) 40vw, 100vw" width="800" height="351" alt="Laad Bazaar’s shops and shoppers, Charminar behind" loading="lazy" decoding="async"></div>
+<fieldset class="fs story-looks"><legend>Pick a look</legend><div class="looks">
+<label class="look"><input type="radio" name="look" value="sun" checked><span class="look-sw look-sun" aria-hidden="true"></span><span>Sun</span></label>
+<label class="look"><input type="radio" name="look" value="night"><span class="look-sw look-night" aria-hidden="true"></span><span>Night</span></label>
+<label class="look"><input type="radio" name="look" value="city"><span class="look-sw look-city" aria-hidden="true"></span><span>Charminar</span></label>
+</div></fieldset>
+<p class="small quiet" data-card-no-hint>No number yet? <a href="#jn-h">Join first</a> and it fills in here.</p>
+<p class="acts-row"><button class="btn" type="button" data-card-save>Save the card</button><button class="btn btn-2" type="button" data-card-share hidden>Share it</button></p>
+</div>
+<div class="phone"><div class="phone-in"><canvas class="story-cv" width="1080" height="1920" role="img" aria-label="Your Story card, with your name and member number"></canvas></div></div>
 </div>
 </section>
 </main>

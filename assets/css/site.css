@@ -725,3 +725,39 @@ html[data-cut=watch]::view-transition-new(root){animation:fade-in 200ms var(--eo
 
 /* Footer sign-off (13 Dec 2026): the last line on every page, under a dashed rule, in the user's own words */
 .foot-love{flex-basis:100%;order:10;margin:8px 0 0;padding-top:16px;border-top:1px dashed rgb(255 255 255/.22);color:var(--quiet);font-size:.875rem;letter-spacing:.02em;text-align:center}
+
+/* ===== v11 (13 Dec 2026): Join beside a live member card; the Story card in a phone ===== */
+.jn{display:grid;gap:32px;padding-block:24px 0}
+.jn h1{font-size:clamp(2.5rem,9vw,var(--heading-1));max-width:9em}
+.jn .lede{max-width:34em;color:var(--quiet)}
+.jn-copy{display:grid;gap:16px;align-content:start}
+.jn-side{display:grid;gap:16px;align-content:start;justify-items:start}
+@media (min-width:1024px){.jn{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;padding-top:40px}.jn-side{position:sticky;top:calc(var(--hdr) + 24px)}}
+.mcard{position:relative;isolation:isolate;overflow:hidden;width:min(100%,420px);aspect-ratio:5/7;padding:24px;border-radius:20px;background:#141414;color:#f7f2e4;box-shadow:var(--lift);display:grid;grid-template-rows:auto auto auto 1fr;gap:8px}
+.mc-top{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}
+.mc-mk{width:40px;height:38px;grid-row:span 2;color:#f7f2e4}
+.mc-club{font-family:var(--fd);font-weight:800;font-size:1rem;letter-spacing:.01em;text-transform:uppercase;line-height:1.1}
+.mc-k{font-size:.75rem;line-height:1rem;letter-spacing:.08em;text-transform:uppercase;color:rgb(247 242 228/.7)}
+.mc-name{margin-top:24px;font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:.95;text-transform:uppercase;overflow-wrap:anywhere;max-height:2.9em;overflow:hidden}
+.mc-no{font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:clamp(2.25rem,7vw,3.75rem);line-height:1;color:var(--frame);font-variant-numeric:tabular-nums}
+.mc-no b{display:inline-block;font-weight:inherit;min-width:3ch}
+.mc-tag{align-self:start;font-weight:700;font-size:.875rem;line-height:1.25rem;color:rgb(247 242 228/.85);position:relative;z-index:1}
+.mc-art{position:absolute;z-index:-1;right:-12%;bottom:-6%;width:78%;height:auto;pointer-events:none}
+.mcard.stamp .mc-no b{animation:mc-stamp 520ms var(--eo) both}
+@keyframes mc-stamp{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}60%{opacity:1;transform:scale(.94) rotate(1deg)}100%{transform:none}}
+.jn-hint{max-width:30em}
+.story{display:grid;gap:32px;align-items:center}
+@media (min-width:1024px){.story{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px}}
+.story-ctl{display:grid;gap:16px;align-content:start;max-width:36em}
+.looks{display:flex;flex-wrap:wrap;gap:12px}
+.look{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent);cursor:pointer;font-weight:600}
+.look input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.look:has(input:checked){box-shadow:inset 0 0 0 2px currentColor}
+.look:has(input:focus-visible){outline:2px solid var(--frame);outline-offset:2px}
+.look-sw{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.15)}
+.look-sun{background:#f5b700}.look-night{background:#141414;box-shadow:inset 0 0 0 3px #f5b700}.look-city{background:#f8f2dd url(../img/brand/charminar-cut-800.webp) 60% 30%/180% auto no-repeat}
+.phone{justify-self:center;width:min(78vw,340px);padding:12px;border-radius:44px;background:#0d0d0d;box-shadow:0 0 0 2px #2a2a2a,var(--lift)}
+.phone-in{overflow:hidden;border-radius:34px;aspect-ratio:9/16;background:#222}
+.phone .story-cv{display:block;width:100%;height:100%;border-radius:0;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.mcard.stamp .mc-no b{animation:none}}
+@media (max-width:1023px){.mcard{aspect-ratio:auto;min-height:300px;grid-template-rows:auto auto auto auto}.mc-art{width:52%;right:-8%;bottom:-10%}.mc-tag{max-width:55%}}
