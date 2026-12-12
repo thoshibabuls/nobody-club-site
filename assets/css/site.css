@@ -722,3 +722,6 @@ html[data-cut=watch]::view-transition-new(root){animation:fade-in 200ms var(--eo
 @media (prefers-reduced-motion:reduce){@supports selector(::details-content){:is(.faq details,.foot-cr)::details-content{transition:none}}}
 @media (prefers-reduced-motion:reduce){@starting-style{.pcard.me{scale:1}}}
 }
+
+/* Footer sign-off (13 Dec 2026): the last line on every page, under a dashed rule, in the user's own words */
+.foot-love{flex-basis:100%;order:10;margin:8px 0 0;padding-top:16px;border-top:1px dashed rgb(255 255 255/.22);color:var(--quiet);font-size:.875rem;letter-spacing:.02em;text-align:center}
