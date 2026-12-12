@@ -920,3 +920,37 @@ html[data-hero=dark] .top{transition-duration:160ms}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.xp-tk-wrap:hover .xp-stub{transform:rotate(5deg) translate(6px,4px)}}
 .xp-tk.is-past{grid-template-columns:1fr;padding:24px;gap:10px}
 @media (max-width:600px){.xp-tk{grid-template-columns:minmax(0,1fr) 120px}.xp-tk::before,.xp-tk::after{right:111px}.xp-tk .xt-when{font-size:1.75rem}}
+
+/* ===== v11.3 Watch: a canopy over the marquee, letters hung by hand, and three true stories ===== */
+.mq-canopy{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:-14px;padding:10px 26px 22px;border-radius:14px 14px 0 0;background:#2a1c12;box-shadow:inset 0 0 0 2px #4a3220;font-family:var(--fd);text-transform:uppercase;color:#ffd27a;text-shadow:0 0 12px rgb(255 190 80/.7),0 0 2px #fff3cf}
+.mq-canopy span{font-size:.8125rem;letter-spacing:.4em;font-weight:700}
+.mq-canopy b{font-size:1.375rem;letter-spacing:.18em;font-weight:800}
+@media (prefers-reduced-motion:no-preference){.mq-canopy b{animation:neon 6s steps(1) infinite}}
+@keyframes neon{0%,100%{opacity:1}61%{opacity:1}62%{opacity:.35}63%{opacity:1}64%{opacity:.5}65%{opacity:1}}
+.mq-c:nth-child(3n){rotate:-1.2deg}.mq-c:nth-child(4n+1){rotate:.9deg;translate:0 1px}.mq-c:nth-child(5n+2){rotate:-.5deg}
+.mq-form{justify-items:center;text-align:center}
+.mq-form label{text-align:center}
+.mq-form .inp{text-align:center}
+.tales{display:grid;gap:16px;margin-top:8px}
+@media (min-width:900px){.tales{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tale{position:relative;display:grid;gap:8px;align-content:start;padding:56px 20px 22px;border-radius:12px;background:#17120e;color:#f6efe2;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+.tale::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;border-radius:12px 12px 0 0;background:#0b0907 repeating-linear-gradient(90deg,transparent 0 10px,rgb(246 239 226/.55) 10px 22px,transparent 22px 32px) 0 50%/32px 12px repeat-x}
+.tale-y{font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:2.5rem;line-height:1;color:#f5b700}
+.tale h3{font-family:var(--fd);font-weight:800;font-size:1.5rem;line-height:1.05}
+.tale p:not(.tale-y){font-size:.9375rem;color:rgb(246 239 226/.75)}
+.tale-you{background:#f5b700;color:#141414;box-shadow:none}
+.tale-you .tale-y{color:#141414}
+.tale-you p:not(.tale-y){color:#2c2410}
+.tale-you .btn{--btn-bg:#141414;--btn-fg:#fff;justify-self:start;margin-top:6px}
+@media (prefers-reduced-motion:no-preference){.tale{animation:sc-in linear both;animation-timeline:view();animation-range:entry 0% entry 50%}}
+
+/* ===== v11.3 Merch: a new print is pulled through the screen, like at a print shop ===== */
+.shop .gal-f{position:relative;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .shop .tee-stage.swap .gal-f[data-g="tee"] img{animation:print-pull 760ms cubic-bezier(.65,0,.35,1) both}
+  .shop .tee-stage.swap .gal-f[data-g="tee"]::after{content:"";position:absolute;top:-4%;bottom:-4%;left:0;width:14px;border-radius:6px;background:linear-gradient(90deg,#c48f00,#f5b700 40%,#ffd75a);box-shadow:0 0 18px rgb(245 183 0/.55);animation:squeegee 760ms cubic-bezier(.65,0,.35,1) both;pointer-events:none;z-index:3}
+  .shop .tee-stage.swap .gal-f[data-g="print"] img{animation:ink-set 900ms var(--eo) 200ms both}
+}
+@keyframes print-pull{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes squeegee{0%{transform:translateX(-20px);opacity:1}92%{opacity:1}100%{transform:translateX(calc(var(--gw,420px)));opacity:0}}
+@keyframes ink-set{from{filter:blur(6px) saturate(.4);opacity:.4}}

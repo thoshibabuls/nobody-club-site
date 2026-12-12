@@ -553,6 +553,7 @@
       const swap = () => { apply(i); setParam('tee', t.slug); if (live) live.textContent = t.name + ', on a ' + t.colour + ' tee.'; };
       swap(); /* v10: no morph; the print arrives through a halftone instead (v10.js) */
       /* v11.1: the side panel answers too: the name and line rise in, the colour wash follows the tee */
+      const gt = stage.querySelector('.gal-f[data-g="tee"]'); if (gt) gt.style.setProperty('--gw', gt.offsetWidth + 20 + 'px');
       stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
       stage.dispatchEvent(new CustomEvent('teechange', { detail: { from } }));
     };
@@ -739,6 +740,34 @@
       io.observe(card);
     } else first();
     box.addEventListener('focus', first);
+  }
+
+
+  /* ---------- v11.3: a film fact, once a visit, after you have been reading a while. Small, closable, never in the way. ---------- */
+  const FACTS = [
+    ['RRR’s “Naatu Naatu” won the Oscar for Best Original Song in 2023, the first song from an Indian film to win it.', 'https://en.wikipedia.org/wiki/Naatu_Naatu'],
+    ['Ramoji Film City, on the edge of Hyderabad, holds the Guinness World Record as the world’s largest film studio complex.', 'https://en.wikipedia.org/wiki/Ramoji_Film_City'],
+    ['After Balagam (2023) opened, sarpanches across Telangana screened it on big screens in village squares.', 'https://www.gulte.com/movienews/235481/balagam-village-screenings-create-a-new-trend'],
+    ['C/o Kancharapalem (2018) was made with around 80 non-actors from the Visakhapatnam neighbourhood it is named after.', 'https://en.wikipedia.org/wiki/C/o_Kancharapalem'],
+    ['Pelli Choopulu (2016), a debut film, won the National Film Award for Best Feature Film in Telugu.', 'https://en.wikipedia.org/wiki/Pelli_Choopulu']
+  ];
+  const factSeen = () => { try { return sessionStorage.getItem('nc-fact') === '1'; } catch (e) { return true; } };
+  if (!factSeen() && !$('.adm') && !$('form[data-form]:focus-within')) {
+    let shown = false;
+    const showFact = () => {
+      if (shown || factSeen() || d.querySelector('input:focus, textarea:focus')) return; shown = true;
+      try { sessionStorage.setItem('nc-fact', '1'); } catch (e) {}
+      const [text, src] = FACTS[Math.floor(Math.random() * FACTS.length)];
+      const el = d.createElement('aside'); el.className = 'fact'; el.setAttribute('aria-label', 'Film fact');
+      el.innerHTML = '<p class="fact-k">Film fact</p><p class="fact-t"></p><p class="fact-s"><a rel="noopener" target="_blank">Source</a></p><button class="fact-x" type="button" aria-label="Close the film fact">×</button>';
+      $('.fact-t', el).textContent = text; $('a', el).href = src;
+      d.body.append(el); requestAnimationFrame(() => el.classList.add('on'));
+      const close = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); d.removeEventListener('keydown', esc1); };
+      const esc1 = e => { if (e.key === 'Escape') close(); };
+      $('.fact-x', el).addEventListener('click', close); d.addEventListener('keydown', esc1);
+      setTimeout(() => { if (d.body.contains(el) && !el.matches(':hover, :focus-within')) close(); }, 16000);
+    };
+    setTimeout(() => { const go = () => { if (scrollY > innerHeight * .6) { showFact(); removeEventListener('scroll', go); } }; addEventListener('scroll', go, { passive: true }); go(); }, 20000);
   }
 
   /* ---------- Movie Roulette poll (v3) ---------- */

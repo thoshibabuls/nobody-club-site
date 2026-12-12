@@ -7,6 +7,15 @@ Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../a
 
 
 
+
+## v11.3 (13 Dec 2026)
+
+- Home: "What's your thing?" chips aim the 3D followspot at that craft's prop and chalk "4. you · poetry" on the board; "Join as a poet" carries name and interest to Join. The photo cards moved to their own band under the stage. The manifesto lost the repeated doors for a short founder's note (draft, for the owner to approve). River photos are about the arts and the city's film walls. The Merch tile shows our tee. Joining is told as a four-scene screenplay.
+- Experience: hero over the string-light photo with a paper ticket for the next show that tilts with the pointer (`[data-tilt]`) and tears at the stub.
+- Watch: a "Picture House" canopy over the marquee, hand-hung letters, centred form; "Nobodies who filled rooms" tells three true stories (Pelli Choopulu, C/o Kancharapalem, Balagam), sources in the film-fact list.
+- Merch: a new print is pulled across the tee by a squeegee. Directory preview is listing-sized.
+- A film-fact card shows once a visit after 20 s of reading; closable with × or Escape; each fact links its source.
+
 ## v11.2 (13 Dec 2026)
 
 - Merch: the ten prints are a numbered list with full names and colours; the club mug is for sale, the carry bag is shown only. The poster wall is a dense wall of Telugu film posters (public domain or CC BY-SA, from Wikimedia Commons, credited in Privacy) with the club poster taped in the middle.
