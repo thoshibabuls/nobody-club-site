@@ -1,0 +1,15 @@
+# Files Cloudflare must never serve. The site itself is everything else in this folder.
+.git
+.gitignore
+.superpowers
+.wrangler
+.dev.vars*
+node_modules
+worker
+docs
+package.json
+package-lock.json
+wrangler.jsonc
+README.md
+*.test.js
+*.test.mjs

@@ -1,0 +1,32 @@
+{
+  // The Nobody Club site: static files from this folder, plus the API in worker/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nobody-club",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nobody-club",
+      // Filled in at go-live from: npx wrangler d1 create nobody-club
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    // Public Turnstile site key (not a secret). The test key always passes; replaced at go-live.
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    // Cloudflare Access team name and app audience tag, filled in at go-live.
+    "ACCESS_TEAM": "",
+    "ACCESS_AUD": "",
+    "ADMIN_EMAILS": "reachthenobodyclub@gmail.com"
+  },
+  "observability": { "enabled": true }
+  // Secrets (never in this file): TURNSTILE_SECRET, IP_SALT. Set with: npx wrangler secret put NAME
+}
