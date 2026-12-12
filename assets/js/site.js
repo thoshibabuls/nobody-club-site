@@ -448,13 +448,14 @@
   const stage = $('[data-tees]'), teeData = json('tee-data');
   if (stage && teeData) {
     const img = $('[data-tee-img]', stage), prt = $('[data-tee-print]', stage), frame = $('.tee-frame', stage), form = $('.tee-order', stage);
-    const picks = $$('.tee-pick', stage), live = $('[data-tee-live]', stage), base = '../assets/img/tees/', v = '?v=v9';
+    const picks = $$('.tee-pick', stage), live = $('[data-tee-live]', stage), base = '../assets/img/tees/', v = '?v=v106';
     const set = (sl, kind, ws) => ws.map(w => base + sl + '-' + kind + '-' + w + '.webp' + v + ' ' + w + 'w').join(', ');
     let cur = 0;
     const apply = i => {
       const t = teeData[i]; cur = i;
       img.srcset = set(t.slug, 'tee', [640, 1200]); img.src = base + t.slug + '-tee-640.webp' + v; img.alt = t.teeAlt;
       prt.srcset = set(t.slug, 'print', [520, 1000]); prt.src = base + t.slug + '-print-520.webp' + v; prt.alt = t.printAlt;
+      const mdl = $('[data-tee-model]', stage); if (mdl) { const mb = base + 'model/' + t.slug + '-model-'; mdl.srcset = mb + '480.webp?v=v10 480w, ' + mb + '960.webp?v=v10 896w'; mdl.src = mb + '960.webp?v=v10'; mdl.alt = 'An AI-generated model wearing the ' + t.colour + ' ' + t.name.replace(/[.?!]+$/, '') + ' tee'; }
       $('[data-tee-name]', stage).textContent = t.name;
       const line = $('[data-tee-line]', stage); line.textContent = t.line; line.hidden = !t.line;
       $('[data-tee-colour]', stage).textContent = 'Shown on a ' + t.colour + ' tee';
@@ -467,16 +468,8 @@
       if (i === cur) return;
       const t = teeData[i];
       const swap = () => { apply(i); setParam('tee', t.slug); if (live) live.textContent = t.name + ', on a ' + t.colour + ' tee.'; };
-      if (reduced() || !d.startViewTransition || !from) { swap(); return; }
-      /* load the new picture first, so the transition never grows into an empty frame */
-      const pre = new Image(); pre.sizes = img.sizes; pre.srcset = set(t.slug, 'tee', [640, 1200]); pre.src = base + t.slug + '-tee-640.webp' + v;
-      const thumb = $('img', from);
-      (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
-        thumb.style.viewTransitionName = 'tee-morph'; img.style.viewTransitionName = 'none';
-        d.documentElement.classList.add('vt-tee');
-        const vt = d.startViewTransition(() => { thumb.style.viewTransitionName = ''; swap(); img.style.viewTransitionName = 'tee-morph'; });
-        vt.finished.finally(() => { img.style.viewTransitionName = ''; d.documentElement.classList.remove('vt-tee'); });
-      });
+      swap(); /* v10: no morph; the print arrives through a halftone instead (v10.js) */
+      stage.dispatchEvent(new CustomEvent('teechange', { detail: { from } }));
     };
     picks.forEach((b, k) => b.addEventListener('click', () => pick(k, b)));
     /* the tee and print switch */

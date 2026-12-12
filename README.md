@@ -49,6 +49,19 @@ Each moving part has one job. With reduced motion turned on, nothing moves and n
 - **Focus.** A 3 px ring in each theme's `--focus` colour. Ink surfaces on light pages (the footer, Wear's ink band) set their own (`--glow`), so the ring is never ink on ink.
 - **Zoom** always works, strips included (`touch-action: manipulation`).
 
+## v10 (to v10.7): a 3D Home stage, a proper Merch page, new page names
+
+Plan: `../prompts/SITE-V10-REWORK-PROMPT.md`. Audits and build records: `../audit/v4-skill-audits/22-v10-rework.md` and `23-hero3d-merch-realism.md`.
+
+- **Home hero (`.hero3d`, `assets/js/hero3d.js`):** a small room after dark in three.js 0.170, self-hosted under `assets/js/vendor/` and loaded through the import map on Home only, after `load` in idle time. The pointer steers a weighted followspot across the stage; the light names the craft it finds (`.tag3d`). Typing a name in `#nm-i` answers in the headline and lights every bulb. Real surfaces and props are Poly Haven CC0: floor and brick textures in `assets/img/stage/`, glTF models in `assets/models/` (textures cut to 512 px). Desktop adds bloom, grain, a vignette and spot shadows. Reduced motion, Save-Data or no WebGL get the CSS still (`.static`). The app's browser pane caps WebGL at about 3 fps, so judge speed in a real browser.
+- **Header sync:** a page with a dark hero sets `data-hero="dark"` and `--hero-top` on `<html>`; the header matches until `.hdr-past` is set by an IntersectionObserver in `v10.js`.
+- **Names (user, 12 Dec 2026):** Watch is "Nobody’s premiere.", Merch is "Put it on.". Experience keeps "To be there".
+- **Merch (`.shop`):** title row across the top. Desktop: the person tall on the left, the tee and the print stacked on the right, the block sized to the screen; the pinned side column holds the tee name, the rack (`.tee-rail`, two rails of five hangers), size and order. Phones: title, a swipe rail, the swipe gallery, then name, size and order. Model shots in `assets/img/tees/model/` are AI-generated and labelled. Tee mockups were cleaned of speckle noise in v10.6.
+- **Watch:** an autoplaying carousel (`.cine-car`, 4 s, a timer bar, a pause button; holds only on keyboard focus).
+- **Experience:** `.next-row[data-date]` is the ticket row; `v10.js` writes the relative day, or "Next date to come." after the date.
+- **Directory:** a wall of eight craft photo cards (`.cr-grid`), each the "List yourself" link.
+- **Home "How joining works" (`.jm`):** a membership card builds as you scroll the four steps.
+
 ## v9.4: a wall that fills wide screens; Watch is a cinema; Merch is a rail of tees; creative page names
 
 - **Photo wall:** an explicit height (`min(62.5vw, 94svh)` on desktop). With `aspect-ratio`, `max-height` also capped the width, so wide screens got a narrow wall pushed to the left.

@@ -1,0 +1,669 @@
+/* v10: Home hero becomes a film stage (prompts/SITE-V10-REWORK-PROMPT.md §2, §13).
+   Native only. The film (or its poster) sits behind the headline; the fan overlaps its bottom edge. */
+
+/* Stage */
+.hero5{--film-cut:clamp(120px,24vw,230px);--dim:.6;padding-block-start:clamp(56px,11vh,128px);gap:clamp(40px,8vh,96px)}
+.hero5::before{content:none}
+.hero5-film{position:absolute;inset:0 0 var(--film-cut) 0;z-index:-1;overflow:hidden;background:var(--ink);transform-origin:50% 0}
+.hero5-film img,.hero5-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero5-film video{opacity:0;transition:opacity 600ms var(--eo)}
+.hero5-film video.on{opacity:1}
+.hero5-veil{position:absolute;inset:0;background:var(--ink);opacity:var(--dim)}
+
+/* Text on the film */
+.hero5-t{color:var(--stage);--focus:var(--glow)}
+.hero5-t .lede{color:rgb(255 255 255/.88)}
+.hero5-t .hero-proof{color:rgb(255 255 255/.8)}
+.hero5-t .btn{--btn-bg:var(--stage);--btn-fg:var(--ink)}
+.hero5-t .tl{color:var(--stage)}
+.hero5-t :focus-visible{outline-color:var(--glow)}
+
+/* Pause button: hidden until the film actually plays (§13.2 item 2) */
+.film-btn{position:absolute;right:max(var(--pad),16px);bottom:calc(var(--film-cut) + 16px);z-index:2}
+.film-btn[hidden]{display:none}
+
+/* Headline: masked word rise, first load only, never gating visibility */
+.hero5 h1 .hw{display:inline-block;overflow:clip;overflow-clip-margin:.2em;vertical-align:top}
+.hero5 h1 .hw>span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  html.first-look .hero5 h1 .hw>span{animation:hw-rise 500ms var(--eo) both;animation-delay:var(--d,0ms)}
+  @keyframes hw-rise{from{transform:translateY(105%)}}
+  /* the fan deals after the headline has landed (audit item 3) */
+  html.first-look .hero5 .fan-c{animation-delay:240ms,0s}
+  html.first-look .hero5 .fan-c:nth-child(3),html.first-look .hero5 .fan-c:nth-child(5){animation-delay:310ms,0s}
+  html.first-look .hero5 .fan-c:nth-child(2),html.first-look .hero5 .fan-c:nth-child(6){animation-delay:370ms,0s}
+  html.first-look .hero5 .fan-c:nth-child(1),html.first-look .hero5 .fan-c:nth-child(7){animation-delay:420ms,0s}
+}
+
+/* Scroll: the film recedes a little as the fan rises over it */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero5-film{animation:film-recede linear both;animation-timeline:--hero;animation-range:exit 0% exit 70%}
+    .hero5-veil{animation:veil-deepen linear both;animation-timeline:--hero;animation-range:exit 0% exit 70%}
+    @keyframes film-recede{to{transform:scale(.96);clip-path:inset(0 round 16px)}}
+    @keyframes veil-deepen{to{opacity:calc(var(--dim) + .15)}}
+  }
+}
+
+/* The ticket on the fan: relative day ("tomorrow", "in 2 days") and the honest past state */
+.hero-tk .rel{font-weight:600;opacity:.75;margin-left:.4em}
+.hero-tk.is-past b{background:var(--wall)}
+
+/* ---------- Watch (v10 §5): the projection. The headline is the title card on a lit screen ---------- */
+.proj{--screen-light:#f2ede3;text-align:center}
+.proj::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:url(../img/grain.png) 0 0/64px 64px;opacity:.06}
+.proj .cine-glow{opacity:.28}
+.proj .room-ph{background:var(--screen-light);box-shadow:0 0 0 1px rgb(255 255 255/.1),0 0 120px -10px rgb(242 237 227/.28),0 40px 100px -40px rgb(0 0 0/.95)}
+.proj .room-ph .ph{background:var(--screen-light)}
+.proj .room-ph .ph img{opacity:.26;filter:grayscale(.6)}
+.proj .room-ph::after{content:none}
+.proj-title{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:clamp(8px,1.2vw,16px);padding:6%;color:var(--ink)}
+.proj .proj-title h1{color:var(--ink);font-size:clamp(2.25rem,6.4vw,6rem);line-height:1;letter-spacing:-.022em;text-wrap:balance}
+.proj-empty{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.15;max-width:28ch;text-wrap:balance}
+.proj-empty[hidden]{display:none}
+.proj .room-t{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.proj .room-t .lede{max-width:none}
+.proj .room-t .acts-row{justify-content:center}
+.proj .room-cap{text-align:center;margin-inline:auto}
+/* the beam: light from the booth behind the seats, reaching the screen. Still, never animated */
+.proj-beam{position:absolute;left:50%;bottom:0;z-index:0;width:min(100%,1180px);height:72%;translate:-50% 0;pointer-events:none;
+  clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);background:linear-gradient(to top,rgb(255 244 222/.09),rgb(255 244 222/.02));filter:blur(6px)}
+/* the last row of seats, drawn in code */
+.proj-seats{position:relative;z-index:2;height:48px;margin:-8px calc(var(--pad) * -1) 0;pointer-events:none;
+  background:radial-gradient(28px 34px at 50% 100%,#000 97%,transparent) 0 100%/64px 48px repeat-x}
+.room.proj{gap:clamp(18px,2.4vw,32px)}
+@media (max-width:767.98px){
+  /* the screen is too small for the title: it sits under the screen, white on the room */
+  .proj .room-ph{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none}
+  .proj .room-ph .ph{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.1),0 0 60px -10px rgb(242 237 227/.3)}
+  .proj-title{position:static;padding:20px 0 0}
+  .proj .proj-title h1,.proj-empty{color:var(--stage)}
+}
+@layer motion{
+@media (prefers-reduced-motion:no-preference){
+  /* the projector strikes: the screen's light comes up with one soft dip, like a lamp catching. No curtain */
+  html.js .proj:not(.is-open) .room-ph img{animation:none}
+  .proj.is-open .room-ph img{animation:none}
+  html.js .proj:not(.is-open) .room-ph .ph{animation:proj-hold 0s 2.6s both}
+  .proj.is-open .room-ph .ph{animation:proj-strike 900ms linear both}
+  @keyframes proj-strike{0%{background-color:#141414}30%{background-color:var(--screen-light)}38%{background-color:#cfc9bf}100%{background-color:var(--screen-light)}}
+  @keyframes proj-hold{from{background-color:#141414}}
+  .proj.is-open .proj-title{animation:proj-title 900ms linear both}
+  @keyframes proj-title{0%,22%{opacity:0}30%{opacity:1}38%{opacity:.7}100%{opacity:1}}
+  /* the seats drift faster than the screen as you scroll */
+  @supports (animation-timeline:view()){
+    .proj-seats{animation:seats-drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    @keyframes seats-drift{to{translate:0 -40px}}
+  }
+}
+}
+
+/* ---------- Merch (v10 §4): the print shop. One tee, big; its name as the display line ---------- */
+@property --ht-dot{syntax:"<length>";inherits:false;initial-value:7px}
+.shop{padding-top:clamp(28px,5vw,64px)}
+.shop-h{display:grid;gap:12px;margin-bottom:clamp(16px,2.4vw,32px)}
+.shop-h h1{font-size:var(--heading-1);line-height:.94;letter-spacing:-.025em}
+.shop-h .lede{max-width:48ch;color:var(--quiet)}
+/* the mockups sit on black, so the stage is black too: no matte edge shows. The tee's own colour comes in as light (.tee-light) */
+.shop .tee-view{padding:clamp(16px,2vw,28px);border-radius:var(--r);background:#000;overflow:clip}
+.shop .tee-stage{grid-template-areas:"head" "view" "rail" "order"}
+.shop .shop-h{grid-area:head;margin:0}
+@media (min-width:1024px){.shop .tee-stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"view head" "view order" "rail rail";align-items:start;row-gap:24px}
+  .shop .tee-frame{width:min(100%,460px)}
+  .shop .shop-h{align-self:end}}
+/* the name is the display line; two lines reserved so the buttons never jump (audit items 7, 9) */
+.shop .tee-order h3{font-size:clamp(2.25rem,4.6vw,4.5rem);line-height:.98;min-height:1.96em;display:flex;align-items:flex-end}
+.shop .tee-line{min-height:1.5em}
+/* before/after: the artwork wipes in from the left over the mockup */
+.ab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:min(100%,560px);font-size:.875rem;font-weight:600;color:var(--quiet)}
+.ab-r{width:100%;min-height:44px;accent-color:var(--gold);background:transparent;cursor:ew-resize}
+.ab-r:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+/* a new print arrives through a halftone, like ink through a screen (pointer picks only; keyboard picks change at once) */
+@media (prefers-reduced-motion:no-preference){
+  .tee-frame.ht>.tee-img{-webkit-mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;animation:ht-in 620ms var(--eo) both}
+  @keyframes ht-in{from{--ht-dot:0px}to{--ht-dot:10px}}
+}
+
+/* ---------- Experience (v10 §6): the next thing on comes first ---------- */
+.room .room-warm{position:absolute;inset:0;z-index:0;pointer-events:none;background:rgb(255 176 72);mix-blend-mode:soft-light;opacity:0}
+.next-row{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"k k k" "when t go" "when w go" "when p go";column-gap:clamp(16px,2vw,28px);row-gap:2px;align-items:center;
+  width:100%;margin:clamp(16px,2.4vw,28px) 0 0;padding:16px clamp(16px,2vw,24px);border-radius:var(--r);background:var(--ink);color:var(--stage);box-shadow:0 24px 60px -30px rgb(0 0 0/.8)}
+.next-row p{margin:0}
+.nr-k{grid-area:k;font-size:.875rem;font-weight:600;color:rgb(255 255 255/.72);margin-bottom:6px!important}
+.nr-when{grid-area:when;display:grid;justify-items:start;gap:2px;padding-right:clamp(16px,2vw,28px);border-right:2px dashed rgb(255 255 255/.28)}
+.nr-when time{font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1;color:var(--frame)}
+.nr-when .rel{font-size:.875rem;font-weight:600;color:rgb(255 255 255/.8)}
+.nr-when .rel:empty{display:none}
+.nr-t{grid-area:t;font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.1}
+.nr-t a{color:inherit;text-decoration:none}
+.nr-t a:hover{text-decoration:underline}
+.nr-w{grid-area:w;font-size:.875rem;color:rgb(255 255 255/.8)}
+.nr-p{grid-area:p;font-size:.875rem;font-weight:600}
+.next-row .nr-go{grid-area:go;--btn-bg:var(--stage);--btn-fg:var(--ink)}
+.next-row :focus-visible{outline-color:var(--glow)}
+.next-row.is-past{grid-template-areas:"k k" "t go"}
+@media (max-width:639.98px){
+  .next-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k k" "when t" "when w" "when p" "go go"}
+  .next-row .nr-go{margin-top:12px;justify-self:stretch}
+  .next-row.is-past{grid-template-areas:"k" "t" "go";grid-template-columns:1fr}
+}
+/* the six sections: a plain list, no boxes, no separators (pack §6.7) */
+.pg-index{padding:clamp(20px,3vw,32px) var(--pad) 0}
+.pg-index ul{display:grid;grid-template-columns:1fr;gap:4px 32px;max-width:1180px;margin:0 auto;padding:0;list-style:none}
+@media (min-width:1024px){.pg-index ul{grid-template-columns:repeat(3,auto);justify-content:start}}
+.pg-index a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+@layer motion{
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    /* the terrace bulbs warm up as the next-event row reaches the middle of the screen (opacity only) */
+    .room .room-warm{animation:room-warm linear both;animation-timeline:view();animation-range:exit 0% exit 60%}
+    @keyframes room-warm{to{opacity:.35}}
+  }
+}
+}
+
+/* ---------- Directory (v10 §7): the spotlight index. The crafts are the hero; the light finds one at a time ---------- */
+.spot{position:relative;display:grid;gap:clamp(24px,4vw,56px);padding:clamp(40px,7vw,96px) var(--pad) clamp(40px,6vw,80px);background:var(--ink);color:var(--stage);isolation:isolate;overflow:clip}
+@media (min-width:1024px){.spot{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;min-height:min(86svh,900px)}}
+.spot-t{display:grid;gap:16px;align-content:center;--focus:var(--glow)}
+.spot-t h1{font-size:var(--heading-1);line-height:.94;letter-spacing:-.025em}
+.spot-t .lede{max-width:34ch;color:rgb(255 255 255/.86)}
+.spot-t .btn{--btn-bg:var(--stage);--btn-fg:var(--ink)}
+.spot-t .tl{color:var(--stage)}
+.spot-note{color:rgb(255 255 255/.72)}
+.spot-list{position:relative;display:grid;margin:0;padding:0;list-style:none;--focus:var(--glow)}
+.spot-list li{position:static}
+/* one photograph per craft, behind the whole list; only the lit one shows, through a soft spotlight centred on its row */
+.spot-ph{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 300ms var(--eo);
+  -webkit-mask:radial-gradient(48% 20% at 34% var(--y),#000 40%,transparent 100%);mask:radial-gradient(48% 20% at 34% var(--y),#000 40%,transparent 100%)}
+.spot-list a{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;min-height:44px;padding-block:2px;color:rgb(255 255 255/.4);text-decoration:none;transition:color 200ms var(--eo)}
+.spot-list b{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:clamp(2.25rem,5.2vw,4.5rem);line-height:1;letter-spacing:-.02em}
+.spot-list a span{font-size:.875rem;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em;opacity:0;transition:opacity 200ms var(--eo)}
+/* lit: the pointed or focused craft; with nothing pointed, the first one (keyboard focus moves it without travel) */
+.spot-list li:is(:hover,:focus-within) a,.spot-list:not(:hover):not(:focus-within) li:first-child a{color:var(--stage)}
+.spot-list li:is(:hover,:focus-within) a span,.spot-list:not(:hover):not(:focus-within) li:first-child a span{opacity:1}
+.spot-list li:is(:hover,:focus-within) .spot-ph,.spot-list:not(:hover):not(:focus-within) li:first-child .spot-ph{opacity:.6}
+.spot-list a:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:4px}
+/* phones: no hover, so a craft lights while it crosses the middle of the screen */
+@media (hover:none){
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){
+      .spot-list li{view-timeline:--craft block}
+      .spot-list li a{animation:craft-lit linear both;animation-timeline:--craft;animation-range:contain 35% contain 65%}
+      .spot-list li a span{animation:craft-lit-o linear both;animation-timeline:--craft;animation-range:contain 35% contain 65%}
+      .spot-list li .spot-ph{animation:craft-lit-p linear both;animation-timeline:--craft;animation-range:contain 35% contain 65%}
+      @keyframes craft-lit-p{0%,100%{opacity:0}30%,70%{opacity:.6}}
+      @keyframes craft-lit{0%,100%{color:rgb(255 255 255/.4)}30%,70%{color:var(--stage)}}
+      @keyframes craft-lit-o{0%,100%{opacity:0}30%,70%{opacity:1}}
+    }
+  }
+}
+
+/* ---------- How joining works (v10.1): the card gets made as you scroll ----------
+   One sticky card; each step's own view timeline builds one part of it. Without scroll timelines or with reduced motion,
+   the finished card simply sits beside the steps. */
+.jm{position:relative;display:grid;gap:clamp(24px,4vw,64px);timeline-scope:--jm1,--jm2,--jm3,--jm4}
+@media (min-width:900px){.jm{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.jm-steps{display:grid;margin:0;padding:0;list-style:none}
+.jm-step{display:grid;align-content:center;gap:8px;min-height:auto;padding-block:18px;border-top:2px solid var(--wall)}
+.jm-step:first-child{border-top:0}
+.jm-n{font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1rem;color:var(--grey)}
+.jm-step h3{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.05;text-wrap:balance}
+.jm-step p:last-child{max-width:38ch;color:var(--quiet)}
+.jm-s1{view-timeline:--jm1 block}.jm-s2{view-timeline:--jm2 block}.jm-s3{view-timeline:--jm3 block}.jm-s4{view-timeline:--jm4 block}
+.jm-stage{order:-1;perspective:1400px}
+@media (min-width:900px){.jm-stage{order:0;position:sticky;top:calc(50svh - 190px)}}
+.jm-card{position:relative;width:min(100%,520px);aspect-ratio:1.42;margin-inline:auto;transform-style:preserve-3d}
+.jm-face{position:absolute;inset:0;display:grid;border-radius:16px;backface-visibility:hidden;overflow:clip;box-shadow:0 30px 60px -30px rgb(20 20 20/.55)}
+.jm-front{grid-template-columns:clamp(64px,24%,124px) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:18px;padding:18px;background:var(--ink);color:var(--stage)}
+.jm-brand{grid-column:1 / -1;font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:.875rem;letter-spacing:.01em;color:var(--frame)}
+.jm-poster{position:relative;grid-column:1;grid-row:2 / span 2;width:100%;align-self:center;aspect-ratio:800/1132;border-radius:6px;overflow:clip;background:#000}
+.jm-poster img{width:100%;height:100%;object-fit:cover}
+.jm-scan{position:absolute;left:0;right:0;top:0;height:18%;background:rgb(245 183 0/.55);mix-blend-mode:screen;transform:translateY(560%);opacity:0}
+.jm-fields{grid-column:2;display:grid;gap:10px;align-content:center}
+.jm-f{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:end;gap:10px;font-size:.875rem;color:rgb(255 255 255/.78)}
+.jm-line{display:block;height:2px;background:var(--frame);transform-origin:0 50%}
+.jm-tags{grid-column:2;display:flex;flex-wrap:wrap;gap:5px;align-self:end;align-content:end}
+.jm-tag{padding:3px 8px;border:2px solid rgb(255 255 255/.55);border-radius:6px;font-size:.75rem;font-weight:700;rotate:calc((var(--k) - 2.5) * 1.6deg)}
+.jm-final{display:none}
+.jm-back{rotate:y 180deg;place-content:center;justify-items:center;gap:4px;background:var(--frame);color:var(--ink);text-align:center}
+.jm-back .jm-brand{color:var(--ink)}
+.jm-nobody{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1}
+.jm .odo{display:inline-flex;font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:clamp(4rem,9vw,7rem);line-height:1;height:1em;overflow:clip}
+.jm .odo i{display:flex;flex-direction:column;font-style:normal;transform:translateY(calc(var(--d) * -1em))}
+.jm .odo i span{height:1em}
+.jm-small{font-size:.75rem;font-weight:700}
+.jm-after{margin-top:clamp(20px,3vw,40px)}
+/* the finished state, for no scroll timelines and for reduced motion: the front shows the number too */
+.jm-back{display:none}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .jm-step{min-height:40svh;opacity:.38;animation:jm-step linear both;animation-timeline:view();animation-range:cover 25% cover 75%}
+    @keyframes jm-step{0%,100%{opacity:.38}35%,65%{opacity:1}}
+    .jm-back{display:grid}
+    .jm-card{animation:jm-flip linear both;animation-timeline:--jm4;animation-range:cover 20% cover 50%}
+    @keyframes jm-flip{from{rotate:y 0deg}to{rotate:y 180deg}}
+    .jm-scan{animation:jm-scan linear both;animation-timeline:--jm1;animation-range:cover 20% cover 60%}
+    @keyframes jm-scan{0%{transform:translateY(-100%);opacity:1}100%{transform:translateY(560%);opacity:0}}
+    .jm-line{animation:jm-line linear both;animation-timeline:--jm2;animation-range:cover 25% cover 50%}
+    .jm-f+.jm-f .jm-line{animation-range:cover 35% cover 60%}
+    @keyframes jm-line{from{transform:scaleX(0)}}
+    .jm-tag{animation:jm-stamp linear both;animation-timeline:--jm3;animation-range:cover calc(22% + var(--k) * 5%) cover calc(30% + var(--k) * 5%)}
+    @keyframes jm-stamp{from{opacity:0;scale:1.5}}
+    .jm .odo i{animation:jm-odo linear both;animation-timeline:--jm4;animation-range:cover 35% cover 60%}
+    @keyframes jm-odo{from{transform:translateY(0)}}
+  }
+}
+@media not all and (prefers-reduced-motion:no-preference){.jm-final{display:block;grid-column:2;font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1.5rem;color:var(--frame)}}
+@supports not (animation-timeline:view()){.jm-final{display:block;grid-column:2;font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1.5rem;color:var(--frame)}}
+@media (max-width:899.98px){
+  .jm-stage{position:sticky;top:72px;z-index:1;padding-block:8px;background:var(--ground)}
+  .jm-card{width:min(100%,340px)}
+}
+
+/* ---------- Home hero (v10.1): the deck deals itself as you scroll, and the film speaks in subtitles ----------
+   --open runs from a stacked deck (0) to the full fan (1). Hover and pointer depth still work on top. */
+@property --open{syntax:"<number>";inherits:true;initial-value:1}
+.hero5 .fan-c{
+  translate:calc(-50% + (var(--x) + var(--push)) * var(--open) + var(--mx) * var(--depth) * 18px) calc(var(--y) * var(--open) + (1 - var(--open)) * 40px + var(--lift) + var(--my) * var(--depth) * 10px);
+  rotate:calc(var(--rot) * var(--str) * (.12 + .88 * var(--open)));
+  scale:calc(1 - (1 - var(--open)) * var(--dir) * var(--dir) * .035)}
+.hero5-subs{position:absolute;left:50%;top:clamp(14px,2.4vw,24px);z-index:1;translate:-50% 0;display:grid;margin:0;padding:0;list-style:none;width:min(92%,640px);text-align:center}
+@media (min-width:900px){.hero5-subs{top:auto;bottom:clamp(20px,3vw,32px);left:var(--pad);translate:none;width:auto;max-width:36ch;text-align:left}.hero5-subs li{justify-self:start}}
+.hero5-subs li{grid-area:1 / 1;justify-self:center;padding:4px 12px;border-radius:6px;background:rgb(10 10 10/.62);color:var(--stage);font-size:clamp(.9375rem,1.4vw,1.125rem);font-weight:600;line-height:1.4;opacity:0}
+.hero5-subs li:first-child{opacity:1}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero5 .fan{animation:deck-open linear both;animation-timeline:scroll(root);animation-range:0 55vh}
+    @keyframes deck-open{from{--open:.06}}
+    .hero5 .fan-c{animation:none}
+    html.first-look .hero5 .fan-c{animation:none}
+    /* one subtitle at a time, like a film; the first is on screen before any scroll */
+    .hero5-subs li{animation:sub-show linear both;animation-timeline:scroll(root);animation-range:calc(var(--i) * 13vh - 4vh) calc(var(--i) * 13vh + 13vh)}
+    .hero5-subs li:first-child{animation-range:0 13vh}
+    @keyframes sub-show{0%{opacity:0;translate:0 6px}18%,82%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -6px}}
+    .hero5-subs li:first-child{animation-name:sub-first}
+    @keyframes sub-first{0%,82%{opacity:1}100%{opacity:0;translate:0 -6px}}
+    .hero5-subs li:last-child{animation-name:sub-last}
+    @keyframes sub-last{0%{opacity:0;translate:0 6px}20%,100%{opacity:1;translate:0 0}}
+  }
+}
+
+/* ---------- Merch (v10.1): on a person, then the tee, then the print ----------
+   All three sit in one 4:5 frame. Changing view never overlays one picture on another half-way:
+   the outgoing one recedes, the incoming one arrives, and the print lifts off the tee's chest. */
+.shop .tee-frame{position:relative;display:block;aspect-ratio:4/5;width:min(100%,480px);margin-inline:auto;border-radius:12px;overflow:clip;background:#000}
+.shop .tee-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 420ms var(--eo),scale 520ms var(--eo),translate 520ms var(--eo);clip-path:none}
+.shop .tee-frame>.tee-model{object-fit:cover;-webkit-mask:none;mask:none}
+.shop .tee-frame>.tee-print{-webkit-mask:none;mask:none}
+.shop .tee-frame>.tee-print{width:100%;justify-self:auto;align-self:auto;padding:10%;object-fit:contain}
+/* resting states per view */
+.shop .tee-frame[data-view=model]>.tee-model{opacity:1;scale:1}
+.shop .tee-frame[data-view=model]>.tee-img{opacity:0;scale:.9}
+.shop .tee-frame[data-view=model]>.tee-print{opacity:0;scale:.42;translate:0 -8%}
+.shop .tee-frame[data-view=tee]>.tee-model{opacity:0;scale:1.08}
+.shop .tee-frame[data-view=tee]>.tee-img{opacity:1;scale:1}
+.shop .tee-frame[data-view=tee]>.tee-print{opacity:0;scale:.42;translate:0 -8%}
+.shop .tee-frame[data-view=print]>.tee-model{opacity:0;scale:1.08}
+.shop .tee-frame[data-view=print]>.tee-img{opacity:0;scale:.86}
+.shop .tee-frame[data-view=print]>.tee-print{opacity:1;scale:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.shop .tee-frame>img{transition:opacity 150ms linear;scale:1!important;translate:none!important}}
+.shop .tee-frame.ht>img{-webkit-mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;animation:ht-in 620ms var(--eo) both}
+/* the view switch: three plain options, the chosen one underlined in gold */
+.views{display:flex;justify-content:center;gap:8px;margin:0;padding:0;border:0}
+.views label{position:relative;display:inline-flex}
+.views input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.views span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-btn);font-weight:600;font-size:.9375rem;color:var(--quiet);box-shadow:inset 0 -2px 0 transparent;transition:color 200ms var(--eo),box-shadow 200ms var(--eo)}
+.views input:checked+span{color:var(--fg);box-shadow:inset 0 -3px 0 var(--gold)}
+.views input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+@media (hover:hover){.views label:hover span{color:var(--fg)}}
+.shop .ab{display:none}
+
+/* ---------- Watch (v10.1): the strip runs through a gate as you scroll ---------- */
+.gate-reel{position:relative;display:block;height:calc(100svh + var(--n) * 32svh);padding-block:0;overflow:visible;view-timeline:--reel block}
+.reel-pin{position:sticky;top:64px;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2vw,24px);height:calc(100svh - 64px);padding-block:clamp(16px,3vw,32px);overflow:clip}
+.gate-reel .sec-h{padding-bottom:0}
+.reel-gate{position:relative;justify-self:center;width:min(calc(100% - 2 * var(--pad)),1100px);max-height:100%;aspect-ratio:2.39/1;border-radius:6px;overflow:clip;background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.1),0 0 90px -20px rgb(242 237 227/.25)}
+.reel-gate figure{position:absolute;inset:0;margin:0;opacity:0;animation:gate-frame linear both;animation-timeline:--reel;animation-range:contain var(--a) contain var(--b)}
+.reel-gate figure.first{animation-name:gate-first}
+.reel-gate figure.last{animation-name:gate-last}
+.reel-gate img{width:100%;height:100%;object-fit:cover}
+.reel-gate figcaption{position:absolute;left:12px;bottom:10px;padding:3px 10px;border-radius:6px;background:rgb(10 10 10/.66);color:var(--stage);font-size:.875rem;font-weight:600}
+@keyframes gate-frame{0%{opacity:0}12%,88%{opacity:1}100%{opacity:0}}
+@keyframes gate-first{0%,88%{opacity:1}100%{opacity:0}}
+@keyframes gate-last{0%{opacity:0}12%,100%{opacity:1}}
+.gate-reel .frames{overflow:visible;scroll-snap-type:none;cursor:auto;animation:none}
+/* the frames move, not the strip: the strip keeps its place (and its edge fade) while the film feeds through it */
+.gate-reel .frames>li{animation:reel-feed linear both;animation-timeline:--reel;animation-range:contain 0% contain 100%}
+@keyframes reel-feed{to{translate:calc(var(--shift) * -1px) 0}}
+.gate-reel .frames>li{--shift:inherit}
+.gate-reel .strip-ctl{display:none}
+@media (max-width:767.98px){.reel-pin{padding-bottom:calc(84px + env(safe-area-inset-bottom));grid-template-rows:auto auto auto;align-content:start}.reel-gate{aspect-ratio:16/10;width:calc(100% - 2 * var(--pad))}}
+
+/* ---------- Home hero (v10.2): full screen, and a ring of lit bulbs orbiting the headline ----------
+   Inspired by a light disk around a dark centre (singularitygroup.nl), in the club's own image: bulbs on a wire.
+   Pure CSS 3D: the bulbs are painted once; only the ring's transform changes as you scroll. */
+.hero5{--film-cut:0px;min-height:calc(100svh - 64px);align-content:center;padding-block:clamp(48px,9vh,112px) 0;row-gap:clamp(28px,6vh,72px)}
+.hero5-subs{display:none}
+.halo{position:absolute;left:50%;top:44%;z-index:0;width:min(118vw,1180px);aspect-ratio:1;translate:-50% -50%;perspective:1400px;perspective-origin:50% 40%;pointer-events:none}
+@property --tilt{syntax:"<angle>";inherits:true;initial-value:76deg}
+@property --spin{syntax:"<angle>";inherits:true;initial-value:0deg}
+.halo-ring{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tilt)) rotateZ(var(--spin));border-radius:50%;box-shadow:0 0 0 1.5px rgb(245 183 0/.32),0 0 60px 6px rgb(245 183 0/.14),inset 0 0 60px 6px rgb(245 183 0/.12)}
+.halo-ring i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ffe6a3;
+  box-shadow:0 0 6px 2px rgb(255 214 120/.9),0 0 22px 6px rgb(245 183 0/.45);
+  transform:rotateZ(calc(var(--i) * 360deg / var(--n))) translateY(calc(min(118vw,1180px) * -.5)) rotateX(calc(var(--tilt) * -1))}
+.hero5-t{position:relative;z-index:1}
+.hero5 .fan{position:relative;z-index:1}
+@media (max-width:767.98px){.halo{top:38%;width:150vw}.halo-ring i{width:7px;height:7px;margin:-3.5px;transform:rotateZ(calc(var(--i) * 360deg / var(--n))) translateY(-75vw) rotateX(calc(var(--tilt) * -1))}}
+@media (prefers-reduced-motion:no-preference){
+  /* on first load the bulbs switch on in a wave around the ring */
+  html.first-look .halo-ring i{animation:bulb-on 260ms var(--eo) both;animation-delay:calc(300ms + var(--i) * 26ms)}
+  @keyframes bulb-on{from{opacity:0;scale:.3}}
+  @supports (animation-timeline:scroll()){
+    /* scrolling tilts the camera: the ring turns from a thin disk behind the words to a halo around them, and slowly spins */
+    .halo{animation:halo-cam linear both;animation-timeline:scroll(root);animation-range:0 85vh}
+    @keyframes halo-cam{from{--tilt:76deg;--spin:0deg}to{--tilt:14deg;--spin:150deg}}
+    .halo-ring{animation:halo-glow linear both;animation-timeline:scroll(root);animation-range:0 85vh}
+    @keyframes halo-glow{to{opacity:.55}}
+  }
+}
+
+/* v10.2: desktop density. The steps sit closer, the card is bigger and fuller, and the stage is centred on the steps */
+@media (min-width:900px){
+  .jm{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(32px,5vw,96px)}
+  .jm-stage{top:calc(50svh - 220px)}
+  .jm-card{width:min(100%,640px)}
+  .jm-front{grid-template-columns:clamp(96px,30%,180px) minmax(0,1fr);column-gap:28px;padding:28px}
+  .jm-brand{font-size:1.125rem}
+  .jm-f{font-size:1rem;grid-template-columns:6.5em minmax(0,1fr)}
+  .jm-line{height:3px}
+  .jm-tag{font-size:.875rem;padding:4px 10px}
+  .jm-step h3{font-size:clamp(1.75rem,2.4vw,2.5rem)}
+  .jm-step{padding-block:24px}
+  .jm-steps{padding-block:8svh}
+}
+
+/* ---------- Merch (v10.2): a gallery, not a switch. Person first, then the print, then the tee ----------
+   Desktop: one large picture and two beside it. Choosing a small one morphs it into the large place. */
+.shop .tee-frame.gal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;width:100%;aspect-ratio:auto;border-radius:0;background:none;overflow:visible}
+.gal-f{position:relative;display:block;min-width:0;padding:0;border:0;border-radius:12px;overflow:clip;background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.1);cursor:zoom-in;aspect-ratio:4/5}
+.gal-f.is-main{grid-column:1;grid-row:1 / span 2;aspect-ratio:auto;cursor:default}
+.gal-f:not(.is-main){grid-column:2;aspect-ratio:auto}
+.gal-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask:none;mask:none;clip-path:none;opacity:1;scale:1;translate:none;transition:scale 500ms var(--eo)}
+.gal-f .tee-model{object-fit:cover}
+.gal-f .tee-print{padding:8%}
+.gal-l{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:6px;background:rgb(10 10 10/.7);color:var(--cream,#efe4cb);font-size:.8125rem;font-weight:700}
+.gal-f:not(.is-main):hover img{scale:1.04}
+.gal-f:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gal-f.is-main .gal-l{font-size:.875rem}
+.shop .tee-view{padding:clamp(12px,1.6vw,20px)}
+.shop .tee-view .tee-light{display:none}
+@media (min-width:1024px){.shop .tee-frame.gal{height:min(72svh,680px)}}
+@media (max-width:1023.98px){.shop .tee-frame.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto}
+  .gal-f.is-main{grid-column:1 / -1;grid-row:1;aspect-ratio:4/5}
+  .gal-f:not(.is-main){grid-column:auto;grid-row:2;aspect-ratio:1}}
+::view-transition-group(gal-model),::view-transition-group(gal-print),::view-transition-group(gal-tee){animation-duration:460ms;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+.shop .tee-frame.ht .gal-f.is-main img{-webkit-mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;animation:ht-in 620ms var(--eo) both}
+
+/* ---------- Watch (v10.2): the screening-room carousel ---------- */
+.cine-car{position:relative;display:grid;gap:18px;padding:8px 0 4px;outline:none}
+.cine-car:focus-visible .cc-slide.is-on{outline:3px solid var(--frame);outline-offset:4px}
+.cc-track{position:relative;height:clamp(220px,40vw,560px);overflow:clip}
+.cc-slide{--d:0;position:absolute;left:50%;top:0;width:min(62vw,980px);height:100%;margin:0;border-radius:8px;overflow:clip;background:#000;cursor:pointer;
+  transform:translateX(calc(-50% + var(--d) * 74%)) scale(calc(1 - min(1, max(var(--d), var(--d) * -1)) * .2));
+  opacity:calc(1 - min(2, max(var(--d), var(--d) * -1)) * .45);z-index:calc(10 - max(var(--d), var(--d) * -1));
+  filter:grayscale(.5) brightness(.6);transition:transform 640ms cubic-bezier(.23,1,.32,1),opacity 640ms cubic-bezier(.23,1,.32,1),filter 400ms ease-out}
+.cc-slide.is-on{filter:none;cursor:default;box-shadow:0 0 0 1px rgb(255 255 255/.1),0 0 100px -20px rgb(242 237 227/.3)}
+.cc-slide img{width:100%;height:100%;object-fit:cover}
+.cc-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:16px;width:min(62vw,980px);margin-inline:auto}
+.cc-cap{display:grid;gap:2px;margin:0}
+.cc-cap b{font-size:1.0625rem;color:var(--stage)}
+.cc-cap span{font-size:.8125rem;color:rgb(255 255 255/.62)}
+.cc-count{margin:0;font-family:var(--fd);font-stretch:75%;font-weight:800;color:var(--frame)}
+.cc-btn{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:var(--r-btn);background:rgb(255 255 255/.1);color:var(--stage);cursor:pointer;transition:background-color 200ms var(--eo)}
+.cc-btn::before{content:"";width:10px;height:10px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;rotate:45deg;margin-right:4px}
+.cc-prev::before{rotate:-135deg;margin:0 0 0 4px}
+.cc-btn:hover{background:rgb(255 255 255/.2)}
+.cc-btn:active{scale:.95}
+.cc-btn:focus-visible{outline:3px solid var(--frame);outline-offset:2px}
+.cc-prev{order:-1}
+@media (max-width:767.98px){.cc-slide{width:84vw;transform:translateX(calc(-50% + var(--d) * 92%)) scale(calc(1 - min(1, max(var(--d), var(--d) * -1)) * .12))}.cc-bar{width:calc(100% - 2 * var(--pad));grid-template-columns:auto minmax(0,1fr) auto;row-gap:8px}.cc-count{grid-column:1 / -1;grid-row:2;text-align:center}}
+@media (prefers-reduced-motion:reduce){.cc-slide{transition:opacity 150ms linear}}
+
+/* ---------- Directory (v10.2): the photos are no longer hidden behind the words ----------
+   Desktop: the list on the left of its column, a large preview of the lit craft on the right.
+   Phones: every craft row carries its own photo and its own "List yourself" link. */
+.spot-pick{display:grid;gap:10px;min-width:0}
+.spot-k{font-size:.875rem;font-weight:700;color:var(--frame)}
+.spot-ph{-webkit-mask:none;mask:none}
+@media (min-width:1024px){
+  .spot{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .spot-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,48px)}
+  .spot-list li{grid-column:1}
+  .spot-ph{left:auto;right:0;top:0;width:calc(50% - clamp(12px,1.5vw,24px));height:100%;border-radius:12px;opacity:0;z-index:0;box-shadow:0 0 0 1px rgb(255 255 255/.1),0 30px 80px -30px rgb(0 0 0/.8)}
+  .spot-list li:is(:hover,:focus-within) .spot-ph,.spot-list:not(:hover):not(:focus-within) li:first-child .spot-ph{opacity:1}
+  .spot-list b{font-size:clamp(2rem,3.6vw,3.5rem)}
+  .spot-list a{flex-direction:column;align-items:flex-start;row-gap:2px}
+  .spot-list a span{opacity:0}
+}
+@media (max-width:1023.98px){
+  .spot-list li{display:flex;align-items:center;gap:14px;padding-block:6px;border-top:1px solid rgb(255 255 255/.1)}
+  .spot-list li:first-child{border-top:0}
+  .spot-ph{position:static;flex:none;width:64px;height:64px;border-radius:8px;opacity:1!important;animation:none!important;z-index:auto}
+  .spot-list a{color:var(--stage)!important;animation:none!important}
+  .spot-list a span{opacity:.8!important;animation:none!important}
+  .spot-list b{font-size:clamp(1.5rem,6vw,2.25rem)}
+}
+
+/* ---------- Home hero (v10.3): an interactive 3D stage. The ring of bulbs and the film stage are retired ---------- */
+.hero3d{background:#0b0907;color:var(--stage);isolation:isolate;overflow:clip}
+.hero3d .halo,.hero3d .hero5-film{display:none}
+.stage3d{position:absolute;inset:0;z-index:-1}
+.stage3d canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 900ms ease-out}
+.stage3d.ready canvas{opacity:1}
+/* the still stage for reduced motion, Save-Data and no WebGL: one warm pool of light on a dark floor */
+.stage3d{background:radial-gradient(60% 45% at 50% 78%,rgb(255 207 134/.2),transparent 70%),radial-gradient(40% 70% at 50% 0%,rgb(255 214 160/.1),transparent 70%),#0b0907}
+.stage3d.ready{background:#0b0907}
+.hero3d .hero5-t{text-shadow:0 2px 28px rgb(0 0 0/.55)}
+.tag3d{position:absolute;left:0;top:0;padding:6px 12px;border-radius:6px;background:var(--frame);color:var(--ink);font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:1rem;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 200ms ease-out;text-shadow:none}
+.tag3d.on{opacity:1;pointer-events:auto}
+.nm{display:grid;justify-items:center;gap:6px;margin-top:4px}
+.nm label{font-size:.875rem;font-weight:600;color:rgb(255 255 255/.8)}
+.nm input{width:min(280px,80vw);min-height:44px;padding:8px 14px;border:2px solid rgb(255 255 255/.35);border-radius:var(--r-btn);background:rgb(11 9 7/.55);color:var(--stage);font:inherit;font-weight:600;text-align:center;transition:border-color 200ms var(--eo)}
+.nm input::placeholder{color:rgb(255 255 255/.5)}
+.nm input:focus-visible{outline:3px solid var(--glow);outline-offset:2px;border-color:var(--frame)}
+.hint3d{font-size:.8125rem;font-weight:600;color:rgb(255 255 255/.6)}
+.stage3d:not(.ready)~.hero5-t .hint3d,.stage3d.static~.hero5-t .hint3d{visibility:hidden}
+.hero3d .nm-o{color:var(--frame)}
+
+/* ---------- Merch (v10.3): a better hanger rail ----------
+   A real rail (a steel pipe), real hangers (hook, neck and shoulders drawn as one SVG), tees that hang from the shoulders,
+   and the picked tee lifted forward on its hanger while the others wait in the dark. */
+.shop .tee-rail{padding-top:34px}
+.shop .tee-rail::before{top:12px;height:6px;border-radius:3px;background:linear-gradient(#8f8a83,#4c4844 55%,#2a2724);box-shadow:0 2px 6px rgb(0 0 0/.6)}
+.shop .tee-pick{transform-origin:50% -22px;padding-top:26px;transition:rotate 700ms cubic-bezier(.2,.8,.25,1),translate 320ms var(--eo),scale 320ms var(--eo),filter 320ms var(--eo);filter:brightness(.62) saturate(.8)}
+.shop .tee-pick::before{top:-24px;width:84%;height:50px;border:0;border-radius:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50' fill='none' stroke='%23b8b2a9' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 22 V14 a6 6 0 1 0 -6 -6'/%3E%3Cpath d='M50 22 L6 44 Q3 46 7 47 H93 Q97 46 94 44 Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.shop .tee-pick img{opacity:1;margin-top:-16px;-webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 74%,transparent);mask:radial-gradient(70% 62% at 50% 46%,#000 74%,transparent)}
+.shop .tee-pick[aria-pressed=true]{filter:none;translate:0 -4px;scale:1.08;z-index:1}
+.shop .tee-pick[aria-pressed=true]::before{filter:drop-shadow(0 0 6px rgb(200 160 98/.7))}
+.shop .tee-pick[aria-pressed=true]::after{bottom:-12px;left:30%;right:30%}
+@media (hover:hover) and (pointer:fine){.shop .tee-pick:hover{filter:brightness(.9)}.shop .tee-pick[aria-pressed=true]:hover{filter:none}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.shop .tee-pick:hover{rotate:-5deg}.shop .tee-picks>li:nth-child(even) .tee-pick:hover{rotate:5deg}}
+@media (prefers-reduced-motion:no-preference){.shop .tee-pick[aria-pressed=true]{animation:hang-settle 900ms cubic-bezier(.2,.8,.25,1)}@keyframes hang-settle{0%{rotate:6deg}35%{rotate:-4deg}65%{rotate:2deg}100%{rotate:0deg}}}
+/* Watch (v10.3): playing on its own, with a timer bar, a pause button and a slow push-in on the frame on screen */
+.cc-bar{grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.cc-pp::before{width:10px;height:13px;border:0;border-inline:3.5px solid currentColor;rotate:none;margin:0}
+.cc-pp[aria-pressed=true]::before{width:0;height:0;border-block:7px solid transparent;border-left:11px solid currentColor;border-right:0;margin-left:3px}
+.cc-timer{display:block;justify-self:center;width:min(62vw,980px);height:3px;margin-top:-10px;border-radius:2px;background:var(--frame);transform-origin:0 50%;transform:scaleX(0)}
+.cine-car.is-playing .cc-timer{animation:cc-tick 5s linear both}
+@keyframes cc-tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){.cc-slide.is-on img{animation:cc-push 6s ease-out both}@keyframes cc-push{from{scale:1}to{scale:1.06}}}
+@media (max-width:767.98px){.cc-bar{grid-template-columns:auto minmax(0,1fr) auto auto}.cc-timer{width:calc(100% - 2 * var(--pad))}}
+
+/* ---------- Directory (v10.3): motion that shows the photos are there ----------
+   Desktop: when nobody is pointing, the light walks down the crafts on its own (JS sets .is-lit), so the preview is discovered.
+   The new photo sweeps up into the panel; the lit name steps forward over a growing line of light. */
+@media (min-width:1024px){
+  .spot-list:not(:hover):not(:focus-within) li:first-child .spot-ph{opacity:0}
+  .spot-list:not(:hover):not(:focus-within) li:first-child a{color:rgb(255 255 255/.4)}
+  .spot-list:not(:hover):not(:focus-within) li:first-child a span{opacity:0}
+  .spot-ph{clip-path:inset(100% 0 0 0 round 12px);scale:1.06;transition:clip-path 640ms cubic-bezier(.23,1,.32,1),scale 1100ms cubic-bezier(.23,1,.32,1),opacity 200ms ease-out}
+  .spot-list li:is(:hover,:focus-within) .spot-ph,.spot-list:not(:hover):not(:focus-within) li.is-lit .spot-ph{opacity:1;clip-path:inset(0 round 12px);scale:1}
+  .spot-list li:is(:hover,:focus-within) a,.spot-list:not(:hover):not(:focus-within) li.is-lit a{color:var(--stage)}
+  .spot-list li:is(:hover,:focus-within) a span,.spot-list:not(:hover):not(:focus-within) li.is-lit a span{opacity:1}
+  .spot-list b{position:relative;transition:translate 360ms cubic-bezier(.23,1,.32,1)}
+  .spot-list b::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:2px;background:var(--frame);transform:scaleX(0);transform-origin:0 50%;transition:transform 420ms cubic-bezier(.23,1,.32,1)}
+  .spot-list li:is(:hover,:focus-within) b,.spot-list:not(:hover):not(:focus-within) li.is-lit b{translate:12px 0}
+  .spot-list li:is(:hover,:focus-within) b::after,.spot-list:not(:hover):not(:focus-within) li.is-lit b::after{transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* the crafts arrive once, top to bottom, quickly; never on revisits within the session (first-look) */
+  html.first-look .spot-list li{animation:craft-in 520ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(120ms + var(--k, 0) * 55ms)}
+  @keyframes craft-in{from{opacity:0;translate:0 14px}}
+}
+@media (prefers-reduced-motion:reduce){.spot-ph,.spot-list b,.spot-list b::after{transition:none}}
+
+/* ---------- v10.4: the header belongs to the hero ----------
+   On a page whose hero is dark, the header takes the hero's own colour (--hero-top, set on <html>), so the two read as one surface.
+   Once the hero has scrolled away, v10.js adds .hdr-past and the header returns to the page's theme. Without JS it stays dark, which still matches the top. */
+html[data-hero=dark]:not(.hdr-past) .top{--top-bg:var(--hero-top,#141414);--fg:var(--stage);--btn-bg:var(--stage);--btn-fg:var(--ink);--focus:var(--glow);--tint:rgb(255 255 255/.12);--edge:rgb(255 255 255/.08)}
+html[data-hero=dark] .top{transition:background-color 320ms cubic-bezier(.23,1,.32,1),color 320ms cubic-bezier(.23,1,.32,1)}
+html[data-hero=dark] .top .nav-join{transition:background-color 320ms cubic-bezier(.23,1,.32,1),color 320ms cubic-bezier(.23,1,.32,1),transform var(--t-press) var(--eo)}
+/* the heroes themselves use the same colour at their top edge */
+html[data-hero=dark] .room.room-cinema{background:var(--hero-top)}
+/* Watch: the screen's coloured glow fades out before it reaches the header, so the header and the room meet in the same black */
+html[data-hero=dark] .room-cinema .cine-glow{-webkit-mask:linear-gradient(transparent 0,transparent 16%,#000 44%);mask:linear-gradient(transparent 0,transparent 16%,#000 44%)}
+html[data-hero=dark] .room-cinema::before{content:none}
+/* v10.5: the timer sits on the frame itself, along its bottom edge, and runs 4 s */
+.cc-timer{position:absolute;left:50%;bottom:0;z-index:20;width:min(62vw,980px);height:4px;margin:0;border-radius:0 0 8px 8px;translate:-50% 0;background:var(--frame);transform-origin:0 50%;transform:scaleX(0)}
+.cine-car.is-playing .cc-timer{animation:cc-tick 4s linear both}
+@media (max-width:767.98px){.cc-timer{width:84vw}}
+
+/* ---------- Merch (v10.5): browse by scrolling, not clicking ----------
+   Desktop: the person large, then the print and the tee side by side under it; the name, sizes and order button stay pinned beside them.
+   Phones: one swipe row, each picture snapping into place. */
+.shop .tee-frame.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px;height:auto}
+.gal-f{margin:0;cursor:default;aspect-ratio:4/5;grid-column:auto;grid-row:auto}
+.gal-f[data-g=model]{grid-column:1 / -1}
+.gal-f:not(.is-main){grid-column:auto;aspect-ratio:4/5}
+.gal-f[data-g=model]{aspect-ratio:4/5}
+.gal-f:not(.is-main):hover img{scale:1}
+.shop .tee-frame.ht .gal-f img{-webkit-mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;mask:radial-gradient(circle,#000 var(--ht-dot),transparent calc(var(--ht-dot) + .6px)) 0 0/14px 14px;animation:ht-in 620ms var(--eo) both}
+@media (min-width:1024px){
+  .shop .tee-frame.gal{height:auto}
+  .shop .tee-stage{grid-template-rows:auto 1fr;grid-template-areas:"view head" "view order" "rail rail";align-items:start}
+  .shop .tee-order{position:sticky;top:calc(var(--hdr) + 24px);align-self:start}
+  .shop .shop-h{align-self:start}
+}
+@media (max-width:1023.98px){
+  .shop .tee-frame.gal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .shop .tee-frame.gal::-webkit-scrollbar{display:none}
+  .gal-f,.gal-f[data-g=model],.gal-f:not(.is-main){grid-column:auto;aspect-ratio:4/5;scroll-snap-align:center}
+}
+/* v10.5: the side column (title, name, sizes, order) is one block, so its pinned part stops at the end of the pictures, never over the rail */
+.shop .tee-stage{grid-template-areas:"side" "view" "rail"}
+.shop-side{grid-area:side;display:grid;gap:20px;align-content:start;min-width:0}
+.shop .shop-side .tee-order{grid-area:auto}
+.shop .gal-f[data-g=model]{grid-column:1 / -1}
+@media (min-width:1024px){
+  .shop .tee-stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto;grid-template-areas:"view side" "rail rail";align-items:stretch}
+  .shop-side{align-self:stretch}
+  .shop .shop-side .tee-order{position:sticky;top:calc(var(--hdr) + 24px)}
+}
+@media (max-width:1023.98px){.shop .tee-stage{grid-template-areas:"view" "side" "rail"}.shop .shop-side{display:contents}.shop .shop-h{order:-2}.shop .tee-view{order:-1}}
+@media (max-width:1023.98px){.shop .tee-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "view" "rail" "order"}.shop .shop-side .tee-order{grid-area:order}.shop .shop-h{grid-area:head;order:0}.shop .tee-view{order:0}}
+@media (min-width:1024px){.shop .shop-side .shop-h{grid-area:auto;order:0}.shop .shop-side .tee-order{order:1}}
+
+/* ---------- Directory (v10.5): every craft is a photo card you can see and tap ----------
+   The words-over-hidden-photos list is retired. Desktop: title and intro on the left, a 4 x 2 wall of craft cards on the right.
+   Phones: two cards per row. Each card is the "List yourself as …" link itself. */
+.spot2{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0;padding-block:clamp(40px,6vw,88px)}
+@media (min-width:1024px){.spot2{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,72px);align-items:center}}
+.spot2 .spot-t h1{font-size:clamp(3rem,6vw,6rem)}
+.cr-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:768px){.cr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cr-card{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:clip;background:#000;color:var(--stage);text-decoration:none;box-shadow:0 0 0 1px rgb(255 255 255/.1);isolation:isolate}
+.cr-ph{position:absolute;inset:0;z-index:-1}
+.cr-ph img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.92);transition:scale 700ms cubic-bezier(.23,1,.32,1),filter 400ms ease-out}
+.cr-t{position:absolute;left:0;right:0;bottom:0;display:grid;gap:2px;padding:12px 14px 14px;background:rgb(10 10 10/.72)}
+.cr-t b{position:relative;justify-self:start;font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.05}
+.cr-t b::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:2px;background:var(--frame);transform:scaleX(0);transform-origin:0 50%;transition:transform 380ms cubic-bezier(.23,1,.32,1)}
+.cr-t>span{font-size:.8125rem;font-weight:600;color:rgb(255 255 255/.82);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.cr-card:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .cr-card:hover .cr-ph img,.cr-card:focus-visible .cr-ph img{scale:1.06;filter:none}
+  .cr-card:hover .cr-t b::after,.cr-card:focus-visible .cr-t b::after{transform:scaleX(1)}
+}
+.cr-card:active{scale:.98;transition:scale 120ms ease-out}
+@media (prefers-reduced-motion:no-preference){
+  html.first-look .cr-grid li{animation:craft-in 560ms cubic-bezier(.23,1,.32,1) both}
+  html.first-look .cr-grid li:nth-child(1){animation-delay:100ms}html.first-look .cr-grid li:nth-child(2){animation-delay:150ms}
+  html.first-look .cr-grid li:nth-child(3){animation-delay:190ms}html.first-look .cr-grid li:nth-child(4){animation-delay:225ms}
+  html.first-look .cr-grid li:nth-child(5){animation-delay:255ms}html.first-look .cr-grid li:nth-child(6){animation-delay:280ms}
+  html.first-look .cr-grid li:nth-child(7){animation-delay:300ms}html.first-look .cr-grid li:nth-child(8){animation-delay:318ms}
+}
+@media (prefers-reduced-motion:reduce){.cr-ph img,.cr-t b::after{transition:none}}
+
+/* ---------- Merch (v10.6): a proper product page ----------
+   Audit 23. The rack that picks the tee now sits beside the photos it changes (desktop) or right above them (phones).
+   Desktop: title across the top; photos left; on the right, pinned: the tee's name, the rack (two rails of five hangers), size, order.
+   Phones: title, the rack (one rail you swipe), the photos, then name, size and order. No panel behind the photos. */
+.shop .tee-stage{grid-template-areas:none;grid-template-columns:minmax(0,1fr);gap:20px}
+.shop .tee-stage>.shop-h,.shop .tee-stage .tee-view,.shop .tee-stage .shop-side,.shop .tee-stage .tee-order,.shop .tee-stage .tee-rail{grid-area:auto}
+.shop .tee-view{padding:0;background:none;border-radius:0;overflow:visible}
+.shop .tee-order h3{min-height:0;display:block;font-size:clamp(2.25rem,3.2vw,3.25rem)}
+.shop .tee-line{min-height:0}
+.tee-k{margin:0;font-weight:700;font-size:.875rem;letter-spacing:.02em;color:var(--quiet)}
+.shop .tee-rail{padding-top:0;display:grid;gap:10px}
+.shop .tee-rail::before{display:none}
+.shop .tee-picks{position:relative;padding-top:30px}
+.shop .tee-picks::before{content:"";position:absolute;left:0;right:0;top:8px;height:5px;border-radius:3px;background:linear-gradient(#8f8a83,#4c4844 55%,#2a2724);box-shadow:0 2px 6px rgb(0 0 0/.6)}
+.shop .tee-note{font-size:.8125rem;line-height:1.45;max-width:46ch}
+@media (max-width:1023.98px){
+  .shop .shop-side,.shop .shop-side .tee-order{display:contents}
+  .shop .tee-stage>.shop-h{order:1}
+  .shop .tee-stage .tee-rail{order:2}
+  .shop .tee-stage .tee-view{order:3}
+  .shop .tee-stage .tee-order>*:not(.tee-rail){order:4}
+  .shop .tee-stage .tee-order>h3{margin-top:4px}
+  .shop .tee-picks::before{left:var(--pad);right:var(--pad)}
+}
+@media (min-width:1024px){
+  .shop .tee-stage{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(36px,4vw,72px);row-gap:clamp(20px,2.4vw,36px);align-items:start}
+  .shop .tee-stage>.shop-h{grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:end}
+  .shop .tee-stage>.shop-h h1{grid-row:1 / span 2;font-size:clamp(3.5rem,5.4vw,5.5rem)}
+  .shop .tee-stage>.shop-h .lede,.shop .tee-stage>.shop-h .small{margin:0;max-width:52ch}
+  .shop .tee-stage .tee-view{grid-column:1;grid-row:2}
+  .shop .tee-stage .shop-side{grid-column:2;grid-row:2;position:sticky;top:calc(var(--hdr) + 20px);align-self:start}
+  .shop .shop-side .tee-order{position:static;gap:12px}
+  .shop .tee-picks{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:12px;row-gap:34px;padding:30px 0 6px;margin:0;overflow:visible}
+  .shop .tee-picks::before{display:none}
+  .shop .tee-picks>li{position:relative}
+  .shop .tee-picks>li::before{content:"";position:absolute;top:-22px;left:-7px;right:-7px;height:5px;background:linear-gradient(#8f8a83,#4c4844 55%,#2a2724);box-shadow:0 2px 5px rgb(0 0 0/.55)}
+  .shop .tee-picks>li:nth-child(5n+1)::before{left:0;border-radius:3px 0 0 3px}
+  .shop .tee-picks>li:nth-child(5n)::before{right:0;border-radius:0 3px 3px 0}
+  .shop .tee-pick{z-index:1}
+}
+@media (min-width:1024px){.shop .tee-pick[aria-pressed=true]::after{display:none}}
+/* v10.6 phones: the rail stays put while the tees slide along it */
+@media (max-width:1023.98px){.shop .tee-rail{position:relative}.shop .tee-picks::before{display:none}.shop .tee-rail::before{display:block;content:"";position:absolute;left:0;right:0;top:calc(1.25rem + 18px);height:5px;border-radius:3px}}
+
+/* ---------- Merch (v10.7): the three pictures as one neat block that fits the screen ----------
+   Desktop: the person tall on the left; the tee and the print stacked on the right, each the same size.
+   The block is as tall as the screen allows, so the photos, the rack and the order button are seen together. */
+@media (min-width:1024px){
+  .shop .tee-frame.gal{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;width:100%;height:clamp(480px,calc(100svh - var(--hdr) - 40px),760px);aspect-ratio:auto}
+  .shop .tee-frame.gal .gal-f{aspect-ratio:auto;height:100%;margin:0}
+  .shop .tee-frame.gal .gal-f[data-g=model]{grid-column:1;grid-row:1 / span 2}
+  .shop .tee-frame.gal .gal-f[data-g=tee]{grid-column:2;grid-row:1}
+  .shop .tee-frame.gal .gal-f[data-g=print]{grid-column:2;grid-row:2}
+  .shop .tee-frame.gal .tee-model{object-fit:cover;object-position:50% 18%}
+  .shop .tee-frame.gal .tee-img{padding:5% 7%}
+  .shop .tee-frame.gal .tee-print{padding:9% 14%}
+  .shop .tee-stage>.shop-h h1{font-size:clamp(3rem,4.4vw,4.5rem)}
+  .shop .tee-stage{row-gap:clamp(18px,2vw,28px)}
+  .gal-l{top:10px;bottom:auto}
+}
+@media (max-width:1023.98px){.shop .tee-frame.gal .gal-f[data-g=tee]{order:1}.shop .tee-frame.gal .gal-f[data-g=print]{order:2}}
