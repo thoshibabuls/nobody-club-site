@@ -734,19 +734,49 @@
     const rb = $('[data-board="roulette"]'); if (rb) rb.textContent = 'This week\u2019s poll is open';
   }
 
-  /* ---------- The Directory: rows from the data block (v3) ---------- */
+  /* ---------- v11 Directory: approved listings from the club's database (plus any in the data block),
+     with a search box and one-craft filter. Emails never reach this page; people ask the club for an intro. ---------- */
   const RATE = { free: 'Free, for the experience', food: 'Food and fuel', paid: 'Paid, let us talk' };
-  const people = json('people-data'), pl = $('[data-people]');
-  if (pl && Array.isArray(people) && people.length) {
-    pl.innerHTML = people.map(p => {
-      const crafts = (p.crafts || []).join(', ');
-      const meta = [p.area, (p.languages || []).join(', '), RATE[p.rate]].filter(Boolean).join('. ');
-      const pic = p.work && p.work.src ? '<div class="ph ph-45"><img src="' + esc(p.work.src) + '" alt="' + esc(p.work.alt || '') + '" width="320" height="400" loading="lazy" decoding="async"></div>' : '';
-      const wa = p.whatsapp && /^\d{8,15}$/.test(p.whatsapp) ? '<a class="btn btn-2" href="https://wa.me/' + p.whatsapp + '" rel="noopener">WhatsApp</a>' :
-        '<a class="tl" href="mailto:' + C.email + '?subject=' + encodeURIComponent('Intro to ' + (p.name || '')) + '">Ask the club for an intro</a>';
-      return '<article class="pcard">' + pic + '<p class="pc-craft"' + L(p.name) + '>' + esc(p.name) + '</p>' + (crafts ? '<p>' + esc(crafts) + '</p>' : '') + (meta ? '<p class="small quiet">' + esc(meta) + '.</p>' : '') + wa + '</article>';
-    }).join('');
-    $$('[data-people-empty]').forEach(x => { x.hidden = true; });
+  const pl = $('[data-people]');
+  if (pl) {
+    const tools = $('[data-dx-tools]'), q = $('#dx-q'), chips = $('[data-dx-chips]'), count = $('[data-dx-count]'), none = $('[data-dx-none]');
+    let people = Array.isArray(json('people-data')) ? json('people-data') : [], craft = '';
+    const short = c => c.replace(/\s*\(.*\)$/, '');
+    const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+    const card = p => {
+      const crafts = (p.crafts || []).map(c => '<li>' + esc(short(c)) + '</li>').join('');
+      const meta = [p.area, p.languages].filter(Boolean).map(esc).join(' · ');
+      const work = safeUrl(p.link) ? '<a class="btn btn-2" href="' + esc(p.link) + '" rel="noopener nofollow ugc" target="_blank">See the work</a>' : '';
+      const ig = /^[a-z0-9._]{1,30}$/.test(p.instagram || '') ? '<a class="tl" href="https://www.instagram.com/' + p.instagram + '/" rel="noopener nofollow" target="_blank">@' + esc(p.instagram) + '</a>' : '';
+      const intro = '<a class="tl" href="mailto:' + C.email + '?subject=' + encodeURIComponent('Intro to ' + (p.name || '')) + '">Ask for an intro</a>';
+      return '<article class="pcard dx-card"><p class="dx-rate dx-' + esc(p.rate || '') + '">' + esc(RATE[p.rate] || '') + '</p><h3 class="dx-name"' + L(p.name) + '>' + esc(p.name) + '</h3>' +
+        (crafts ? '<ul class="dx-tags" role="list">' + crafts + '</ul>' : '') + (meta ? '<p class="small quiet">' + meta + '</p>' : '') +
+        '<p class="dx-acts">' + work + ig + intro + '</p></article>';
+    };
+    const render = () => {
+      const t = (q && q.value || '').trim().toLowerCase();
+      const shown = people.filter(p => (!craft || (p.crafts || []).includes(craft)) &&
+        (!t || [p.name, (p.crafts || []).join(' '), p.area, p.languages].join(' ').toLowerCase().includes(t)));
+      pl.innerHTML = shown.map(card).join('');
+      if (count) count.textContent = shown.length === people.length ? people.length + (people.length === 1 ? ' person listed' : ' people listed') : shown.length + ' of ' + people.length;
+      if (none) none.hidden = shown.length > 0;
+    };
+    const setup = () => {
+      if (!people.length) return;
+      $$('[data-people-empty]').forEach(x => { x.hidden = true; });
+      if (tools) tools.hidden = false;
+      const all = [...new Set(people.flatMap(p => p.crafts || []))].sort();
+      if (chips) {
+        craft = ''; chips.innerHTML = ['<button type="button" class="dx-chip" aria-pressed="true" data-c="">Everyone</button>'].concat(all.map(c => '<button type="button" class="dx-chip" aria-pressed="false" data-c="' + esc(c) + '">' + esc(short(c)) + '</button>')).join('');
+      }
+      render();
+    };
+    if (chips) chips.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; craft = b.getAttribute('data-c'); $$('[data-c]', chips).forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+    if (q) q.addEventListener('input', render);
+    if (people.length) setup();
+    api().then(cfg => cfg && fetch('/api/listings', { headers: { Accept: 'application/json' } }).then(r => r.ok ? r.json() : []).then(list => {
+      if (Array.isArray(list) && list.length) { people = list.concat(people); setup(); }
+    })).catch(() => {});
   }
 
   /* ---------- Watch: originals from the data block; a light YouTube player loads only when pressed (v3) ---------- */

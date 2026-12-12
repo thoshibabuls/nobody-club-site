@@ -761,3 +761,23 @@ html[data-cut=watch]::view-transition-new(root){animation:fade-in 200ms var(--eo
 .phone .story-cv{display:block;width:100%;height:100%;border-radius:0;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.mcard.stamp .mc-no b{animation:none}}
 @media (max-width:1023px){.mcard{aspect-ratio:auto;min-height:300px;grid-template-rows:auto auto auto auto}.mc-art{width:52%;right:-8%;bottom:-10%}.mc-tag{max-width:55%}}
+
+/* v11 Directory index: search, one-craft filter, cards from the database */
+.dx-tools{display:grid;gap:16px;margin-block:8px 24px}
+.dx-search{max-width:560px}
+.dx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dx-chip{min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;font-size:.875rem;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 30%,transparent);cursor:pointer;transition:background var(--t-ui) var(--eo)}
+.dx-chip:hover{background:var(--tint)}
+.dx-chip[aria-pressed=true]{background:var(--frame);color:#141414;box-shadow:none}
+.dx-chip:focus-visible{outline:2px solid var(--frame);outline-offset:2px}
+@media (min-width:768px){.people.dx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){.people.dx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dx-card{gap:12px;min-height:0;padding:24px}
+.dx-name{font-family:var(--fd);font-stretch:var(--ds);font-weight:800;font-size:1.875rem;line-height:1.02;letter-spacing:-.015em;overflow-wrap:anywhere}
+.dx-rate{justify-self:start;padding:4px 10px;border-radius:999px;font-size:.75rem;line-height:1rem;font-weight:700;letter-spacing:.02em;background:var(--tint)}
+.dx-rate.dx-paid{background:var(--frame);color:#141414}
+.dx-tags{display:flex;flex-wrap:wrap;gap:6px}
+.dx-tags li{padding:4px 10px;border-radius:6px;font-size:.875rem;line-height:1.25rem;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
+.dx-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:4px}
+.dx-first{display:grid;gap:12px;justify-items:start;max-width:40em;padding:32px;border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--edge)}
+.dx-none{margin-block:16px}
