@@ -717,3 +717,30 @@ html[data-hero=dark] .room-cinema::before{content:none}
 
 /* v11: once the 3D stage runs, it is the whole hero; the photo fan stays only as the no-3D fallback */
 .hero3d:has(.stage3d.ready) .fan{display:none}
+
+/* ===== v11.1 Merch: a side panel that moves with the print; mug and bag shown whole; Telugu poster wall ===== */
+@property --sw{syntax:'<color>';inherits:true;initial-value:#d9a23a}
+.shop .tee-stage{transition:--sw 700ms var(--eo)}
+@media (min-width:1024px){
+  .shop .shop-side{position:relative;isolation:isolate}
+  .shop .shop-side::before{content:"";position:absolute;z-index:-1;inset:-24px -24px auto -24px;height:70%;border-radius:28px;background:radial-gradient(90% 70% at 30% 0%,color-mix(in srgb,var(--sw) 26%,transparent),transparent 72%);pointer-events:none}
+}
+.shop .tee-order .sw{transition:background-color 500ms var(--eo),transform 500ms var(--eo)}
+@media (prefers-reduced-motion:no-preference){
+  .shop .tee-stage.swap [data-tee-name]{animation:side-rise 520ms var(--eo) both}
+  .shop .tee-stage.swap [data-tee-line]{animation:side-rise 520ms var(--eo) 60ms both}
+  .shop .tee-stage.swap .tee-colour{animation:side-rise 520ms var(--eo) 110ms both}
+  .shop .tee-stage.swap .tee-order .sw{animation:sw-pop 600ms var(--eo) both}
+  .shop .tee-stage.swap .gal-f img{animation:gal-in 620ms var(--eo) both}
+  .shop .tee-stage.swap .gal-f:nth-child(2) img{animation-delay:70ms}.shop .tee-stage.swap .gal-f:nth-child(3) img{animation-delay:140ms}
+}
+@keyframes side-rise{from{opacity:0;transform:translateY(14px);filter:blur(3px)}}
+@keyframes sw-pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:none}}
+@keyframes gal-in{from{opacity:.25;transform:scale(1.035)}}
+.good-fit{aspect-ratio:var(--ar);height:auto}
+.good-fit img{object-fit:contain}
+.goods .good:last-child .good-ph-cream{background:#efe9dd}
+.not-sale{display:inline-block;padding:8px 14px;border-radius:12px;background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14);font-size:.875rem;line-height:1.25rem;max-width:36em}
+.wall11 .ph{width:auto;height:clamp(260px,34vw,440px);aspect-ratio:var(--ar,4/5)}
+.wall11 .ph img{width:100%;height:100%;object-fit:cover}
+.wall11 .ours{aspect-ratio:560/786}

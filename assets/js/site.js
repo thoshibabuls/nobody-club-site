@@ -537,6 +537,8 @@
       const t = teeData[i];
       const swap = () => { apply(i); setParam('tee', t.slug); if (live) live.textContent = t.name + ', on a ' + t.colour + ' tee.'; };
       swap(); /* v10: no morph; the print arrives through a halftone instead (v10.js) */
+      /* v11.1: the side panel answers too: the name and line rise in, the colour wash follows the tee */
+      stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
       stage.dispatchEvent(new CustomEvent('teechange', { detail: { from } }));
     };
     picks.forEach((b, k) => b.addEventListener('click', () => pick(k, b)));
