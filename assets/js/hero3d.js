@@ -9,13 +9,17 @@ const host = document.querySelector('.stage3d');
 const hero = document.querySelector('.hero5');
 const nameIn = document.getElementById('nm-i');
 const nameOut = document.querySelector('.nm-o');
-let flash = () => {};
+let flash = () => {}, chalk = () => {}, lookAtBoard = () => {};
+const joinAs = document.querySelector('[data-join-as]');
 
 if (nameIn && nameOut) {
   nameIn.addEventListener('input', () => {
     const v = nameIn.value.replace(/\s+/g, ' ').trim().slice(0, 24);
     nameOut.textContent = v ? `, ${v}` : '';
     if (v) flash();
+    chalk(v); if (v) lookAtBoard();
+    /* v11.1: your name goes on tonight's list, and Join carries it to the form */
+    if (joinAs) { joinAs.hidden = !v; joinAs.href = 'join/index.html' + (v ? '?name=' + encodeURIComponent(v) : ''); const b = joinAs.querySelector('b'); if (b) b.textContent = v; }
   });
   nameIn.form && nameIn.form.addEventListener('submit', e => e.preventDefault());
 }
@@ -129,7 +133,35 @@ async function start() {
 
   /* Open mic: a chalkboard with tonight's list, one line still empty */
   const board = prop('Open mic', 'experience/index.html', -1.95, -1.55, 1.75);
-  model('assets/models/standing_chalkboard_01/standing_chalkboard_01.gltf', board, { s: 1.05, ry: 0.32 }); blob(-1.95, -1.55, 1.3, 1.0);
+  model('assets/models/standing_chalkboard_01/standing_chalkboard_01.gltf', board, { s: 1.05, ry: 0.32, done: m => {
+    /* v11.1: line 4 of tonight's list is yours. The board's picture is mirrored on the model, so we write mirrored. */
+    let mat = null; m.traverse(o => { if (o.isMesh && /board/.test(o.material.name)) mat = o.material; });
+    const img = mat && mat.map && mat.map.image; if (!img) return;
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = mat.map.flipY; tx.anisotropy = aniso;
+    const hand = document.fonts && document.fonts.load ? document.fonts.load('600 34px Caveat').catch(() => {}) : Promise.resolve();
+    /* The board shows its picture turned half a circle, so build the board upright (U), then turn it for the model. */
+    const u = document.createElement('canvas'); u.width = u.height = 512; const ux = u.getContext('2d');
+    chalk = v => hand.then(() => {
+      ux.save(); ux.translate(512, 0); ux.scale(-1, 1); ux.drawImage(img, 0, 0, 512, 512); ux.restore();
+      /* only the right part of the picture lands on the board's face: letter tonight's list there */
+      ux.fillStyle = 'rgb(47,47,47)'; ux.fillRect(250, 118, 230, 236);
+      ux.font = '600 30px Caveat, "Segoe Print", cursive'; ux.fillStyle = 'rgba(232,230,220,.9)'; ux.shadowColor = 'rgba(232,230,220,.35)'; ux.shadowBlur = 2;
+      ux.fillText('tonight, 8 pm', 262, 150);
+      ux.fillRect(262, 160, 150, 2);
+      ['1. Meera', '2. Arjun', '3. Sana'].forEach((l, i) => ux.fillText(l, 262, 204 + i * 42));
+      if (v) {
+        ux.font = '700 34px Caveat, "Segoe Print", cursive'; ux.fillStyle = 'rgba(250,236,170,.98)';
+        let t = '4. ' + v; while (ux.measureText(t).width > 205 && t.length > 6) t = t.slice(0, -1);
+        ux.fillText(t + (t === '4. ' + v ? '' : '…'), 262, 334);
+      } else ux.fillText('4. ____ you?', 262, 330);
+      ux.shadowBlur = 0;
+      x.save(); x.translate(512, 512); x.rotate(Math.PI); x.drawImage(u, 0, 0); x.restore();
+      mat.map = tx; tx.needsUpdate = true; mat.needsUpdate = true;
+    });
+    chalk('');
+    if (nameIn && nameIn.value.trim()) chalk(nameIn.value.trim().slice(0, 24));
+  } }); blob(-1.95, -1.55, 1.3, 1.0);
 
   /* Poetry: a painted stool */
   const stool = prop('Poetry', 'directory/index.html', -5.0, -0.5, 1.0);
@@ -202,7 +234,8 @@ async function start() {
   };
   hero.addEventListener('pointermove', e => onMove(e.clientX, e.clientY), { passive: true });
   hero.addEventListener('pointerdown', e => onMove(e.clientX, e.clientY), { passive: true });
-  flash = () => { burst = 1; aim.set(0, STAGE, 0.6); lastMove = performance.now(); };
+  flash = () => { burst = Math.max(burst, 0.3); lastMove = performance.now(); };
+  lookAtBoard = () => { aim.set(-1.95, STAGE, -1.2); lastMove = performance.now(); };
 
   /* the film finish (desktop): bloom only on what is truly bright, still grain, a soft vignette, then the colour pass */
   let composer = null;
@@ -246,6 +279,10 @@ async function start() {
       const hx = Math.sin(t * 0.61) * 0.05 + Math.sin(t * 1.37 + 0.4) * 0.02, hy = Math.sin(t * 0.83 + 1.2) * 0.03 + Math.sin(t * 1.9) * 0.01;
       camera.position.x += ((camBase.x + par.x * 0.6 + hx) - camera.position.x) * 0.05;
       camera.position.y += ((camBase.y + par.y * 0.25 + hy) - camera.position.y) * 0.05;
+      /* v11.1: scrolling walks you up to the stage: the camera dollies in and settles lower, the room warms */
+      const sp = Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight * 0.9)));
+      camera.position.z += ((camBase.z - sp * 2.6) - camera.position.z) * 0.08;
+      camera.position.y += (-sp * 0.35) * 0.08;
       camera.lookAt(look);
       /* which craft is in the light */
       let best = null, bd = 0.9;

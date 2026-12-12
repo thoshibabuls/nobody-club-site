@@ -474,6 +474,9 @@
   });
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   const qs = new URLSearchParams(location.search);
+  /* v11.1: a name typed on Home arrives in the Join form */
+  const qn = (qs.get('name') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (qn) { const jn = $('#jn-name'); if (jn && !jn.value) jn.value = qn; }
   const want = qs.get('want');
   if (want && /^[a-z-]{2,24}$/.test(want)) $$('input[data-want~="' + want + '"]').forEach(i => { i.checked = true; });
   const act = qs.get('act');

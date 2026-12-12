@@ -715,8 +715,6 @@ html[data-hero=dark] .room-cinema::before{content:none}
 .wb-scene .mock{top:auto;bottom:12px;left:12px;background:rgb(255 255 255/.12)}
 @media (max-width:600px){.wb11{font-size:1rem;height:50px}}
 
-/* v11: once the 3D stage runs, it is the whole hero; the photo fan stays only as the no-3D fallback */
-.hero3d:has(.stage3d.ready) .fan{display:none}
 
 /* ===== v11.1 Merch: a side panel that moves with the print; mug and bag shown whole; Telugu poster wall ===== */
 @property --sw{syntax:'<color>';inherits:true;initial-value:#d9a23a}
@@ -744,3 +742,22 @@ html[data-hero=dark] .room-cinema::before{content:none}
 .wall11 .ph{width:auto;height:clamp(260px,34vw,440px);aspect-ratio:var(--ar,4/5)}
 .wall11 .ph img{width:100%;height:100%;object-fit:cover}
 .wall11 .ours{aspect-ratio:560/786}
+
+/* ===== v11.1 Home hero: a human hand on the page, and your name on tonight's list ===== */
+@font-face{font-family:Caveat;font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/caveat-var-latin.woff2?v=v111) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2026}
+.scrawl{font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-weight:600;font-size:1.5rem;line-height:1;color:#f5c842;letter-spacing:0;text-transform:none;rotate:-4deg;pointer-events:none}
+.hero5 .acts-row{position:relative}
+.sc-you{position:absolute;left:calc(100% + 10px);top:-18px;white-space:nowrap}
+.sc-you::before{content:"";position:absolute;right:calc(100% + 2px);top:16px;width:28px;height:14px;border-bottom:2px solid currentColor;border-left:2px solid currentColor;border-radius:0 0 0 18px;rotate:20deg}
+.hero5 .nm{position:relative}
+.hero5 .nm label{font-weight:600}
+.sc-board{position:absolute;right:calc(100% + 24px);top:auto;bottom:-64px;white-space:nowrap;rotate:6deg;opacity:0;transition:opacity 400ms var(--eo)}
+.hero5 .nm:has(input:not(:placeholder-shown)) .sc-board{opacity:1}
+.join-as-row{margin:0}
+.join-as[hidden]{display:none}
+.join-as{background:#f5b700;color:#141414}
+.join-as b{font-weight:800}
+.hint3d.scrawl{font-size:1.375rem;color:rgb(245 200 66/.9);rotate:-2deg}
+@media (max-width:767.98px){.sc-you{position:static;display:block;margin-top:6px}.sc-you::before{display:none}.sc-board{display:none}}
+@media (prefers-reduced-motion:no-preference){.sc-you{animation:scrawl-in 900ms var(--eo) 1.2s both}}
+@keyframes scrawl-in{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
