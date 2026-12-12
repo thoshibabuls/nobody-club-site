@@ -714,3 +714,6 @@ html[data-hero=dark] .room-cinema::before{content:none}
 .wb-clip{position:absolute;right:14px;top:50%;width:34px;height:34px;translate:0 -50%;border-radius:8px;background:linear-gradient(145deg,#d9d9d9,#7d7d7d);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgb(0 0 0/.5)}
 .wb-scene .mock{top:auto;bottom:12px;left:12px;background:rgb(255 255 255/.12)}
 @media (max-width:600px){.wb11{font-size:1rem;height:50px}}
+
+/* v11: once the 3D stage runs, it is the whole hero; the photo fan stays only as the no-3D fallback */
+.hero3d:has(.stage3d.ready) .fan{display:none}

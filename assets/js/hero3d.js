@@ -157,16 +157,27 @@ async function start() {
   const homes = props.map(p => p.position.clone());
 
   /* the string of bulbs above the stage: small and warm; the glow is the lens, not a sticker */
+  /* v11: a real festoon, not a row of perfect dots: the wire scallops between four hooks, the bulbs sit a little
+     unevenly on short drops, each one a slightly different warmth and brightness, and one has died. Seeded, so
+     every visit looks the same. */
   const bulbs = [], N = small ? 14 : 22, wire = [];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const bulbGeo = new THREE.SphereGeometry(0.042, 14, 10);
+  const dropGeo = new THREE.CylinderGeometry(0.004, 0.004, 1, 4);
+  const cordMat = new THREE.MeshStandardMaterial({ color: 0x15110d, roughness: 0.7 });
+  const top = small ? 6.7 : 4.95, sagAt = t => top - Math.abs(Math.sin(t * Math.PI * 3)) * 0.34 - Math.sin(t * Math.PI) * 0.12;
+  for (let i = 0; i <= 120; i++) { const t = i / 120; wire.push(new THREE.Vector3(-6.6 + t * 13.2, sagAt(t) + 0.06, -1.9 + Math.sin(t * 9) * 0.04)); }
+  const warm = [0xffa244, 0xffb257, 0xffbe6a, 0xffaa50];
   for (let i = 0; i < N; i++) {
-    const t = i / (N - 1), x = -6.6 + t * 13.2, y = (small ? 6.7 : 4.95) - Math.sin(t * Math.PI) * 0.42 + (i % 3 === 1 ? -0.03 : 0), z = -1.9;
-    wire.push(new THREE.Vector3(x, y + 0.06, z));
-    const b = new THREE.Mesh(bulbGeo, new THREE.MeshStandardMaterial({ color: 0xfff0d0, emissive: 0xffb257, emissiveIntensity: 3 }));
-    b.position.set(x, y, z); scene.add(b);
-    bulbs.push({ b, phase: Math.random() * Math.PI * 2 });
+    const t = Math.min(1, Math.max(0, (i + (rnd() - 0.5) * 0.35) / (N - 1)));
+    const x = -6.6 + t * 13.2, drop = 0.07 + rnd() * 0.07, y = sagAt(t) + 0.06 - drop, z = -1.9 + Math.sin(t * 9) * 0.04;
+    const cord = new THREE.Mesh(dropGeo, cordMat); cord.scale.y = drop; cord.position.set(x, y + drop / 2, z); scene.add(cord);
+    const base = 0.72 + rnd() * 0.42, dead = i === (small ? 9 : 15);
+    const b = new THREE.Mesh(bulbGeo, new THREE.MeshStandardMaterial({ color: 0xfff0d0, emissive: warm[i % warm.length], emissiveIntensity: dead ? 0.04 : 3 * base }));
+    b.position.set(x, y, z); b.rotation.z = (rnd() - 0.5) * 0.3; scene.add(b);
+    bulbs.push({ b, phase: rnd() * Math.PI * 2, base, dead });
   }
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wire), 120, 0.006, 5), new THREE.MeshStandardMaterial({ color: 0x15110d, roughness: 0.7 })));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wire), 240, 0.006, 5), cordMat));
 
   /* dust: only where the light is, a few motes turning slowly in the beam */
   const D = small ? 70 : 140, dpos = new Float32Array(D * 3), motes = [];
@@ -242,8 +253,10 @@ async function start() {
       if (best !== lit) { lit = best; tag.classList.toggle('on', !!lit); if (lit) { tag.textContent = lit.userData.craft; tag.href = lit.userData.href; } }
       if (lit) { tmp.copy(lit.position); tmp.y += lit.userData.h; tmp.project(camera); tag.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * host.clientWidth}px, ${(-tmp.y * 0.5 + 0.5) * host.clientHeight}px) translate(-50%, -100%)`; }
       /* bulbs breathe a little; your name lights them all; one old bulb is tired */
-      bulbs.forEach(({ b, phase }, i) => { let k = 2.6 + Math.sin(t * 1.3 + phase) * 0.3 + burst * 4;
-        if (i === 6 && Math.sin(t * 2.3) + Math.sin(t * 5.1) > 1.55 && Math.random() < 0.5) k *= 0.2;
+      bulbs.forEach(({ b, phase, base, dead }, i) => {
+        if (dead) { b.material.emissiveIntensity = 0.04 + burst * 0.4; return; }
+        let k = 2.7 * base + Math.sin(t * 0.7 + phase) * 0.06 + burst * 4;
+        if (i === 6 && Math.sin(t * 2.3) + Math.sin(t * 5.1) > 1.55 && Math.random() < 0.5) k *= 0.25;
         b.material.emissiveIntensity = k; });
       spill.forEach((l, i) => { l.intensity = 2.6 + burst * 8 + Math.sin(t * 1.1 + i) * 0.4; });
       burst = Math.max(0, burst - dt * 0.6);
