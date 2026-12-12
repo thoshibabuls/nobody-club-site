@@ -4,6 +4,19 @@ Plain HTML, CSS and JavaScript. There is no framework, no npm and no build step.
 
 Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../audit/SITE-V4-AUDIT.md` and the plan, with every decision and its reason, in `../audit/SITE-V4-PLAN.md`. Screenshots of both versions are in `../audit/img/site-v4/before/` and `after/`, with side-by-side pairs named `compare-<page>-<width>.jpg`.
 
+
+## v11 (13 Dec 2026): own domain, members database, polish
+
+- Hosting moves to Cloudflare: a Worker (`worker/index.js`) serves this folder as static files and answers `/api/*`; D1 (`worker/schema.sql`) keeps members, Directory listings and stage requests; Turnstile checks every form for bots; Cloudflare Access guards `/admin/`. Steps: `docs/GO-LIVE.md`.
+- No phone numbers anywhere. Join asks for name, email, optional Instagram and what you would turn up for, and hands back the next member number (001 is Mr Nobody). The number fills the member card and the Story card (three looks: Sun, Night, Charminar).
+- Directory index loads approved listings from the database, with search and a one-craft filter. `/admin/` lists members, listings (approve or hide) and stage requests, with CSV export.
+- Credits page folded into Privacy and terms (`/credits/` redirects). Contact email: reachthenobodyclub@gmail.com.
+- Movie Roulette and the Weekend Guide marked coming soon. Home: the club poster art replaces the Charminar clip; the AI microphone clip is gone from the hero; festoon bulbs look like a real string.
+- Merch: numbered print tiles replace the hanger rail; the club mug, the carry bag, the latest A4 poster and drawn wristbands.
+- Body text in Poppins (the typeface on the club's mugs and bags). Footer: "Made with ♥ in Hyderabad, by nobodies on their way to somebody."
+- Security: CSP with hashed inline scripts, HSTS, frame denial (`_headers`, made by `worker/make-headers.py`); server-side validation, same-origin and rate limits on every POST.
+- Local: `npx wrangler dev --local --port 8788`, tests `npm test` and `node --test worker/api.test.mjs`.
+
 ## What changed from version 3
 
 - **v8 (11 Dec 2026): polish.** Every font size is on one type scale. Home's hero fills exactly one screen, with a proof line and captions on the fan. The FAQ is in two columns. Some copy is warmer. See `../audit/v4-skill-audits/17-v8-home-polish.md`.
