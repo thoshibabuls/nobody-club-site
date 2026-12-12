@@ -6,6 +6,13 @@ Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../a
 
 
 
+
+## v11.2 (13 Dec 2026)
+
+- Merch: the ten prints are a numbered list with full names and colours; the club mug is for sale, the carry bag is shown only. The poster wall is a dense wall of Telugu film posters (public domain or CC BY-SA, from Wikimedia Commons, credited in Privacy) with the club poster taped in the middle.
+- Handwritten guide notes with curly arrows (`.hand` with `ar-dr`, `ar-dl`, `ar-ur`, `ar-ul`, `ar-r`, `ar-l`, `ar-d`; add `.ink` on light backgrounds) on Home, Merch, Join, Directory, Experience, Watch and every footer.
+- Watch rebuilt: a cinema marquee whose letters flip to the film title you type (carried to the stage form), then a premiere night as four ticket stubs. The old screen hero, its photo carousel and the leader countdown are gone.
+
 ## v11.1 (13 Dec 2026): owner's second pass
 
 - Join, Directory and stage forms ask for WhatsApp (required) and email (optional); no Instagram field, a follow-us line instead. Member numbers 002 to 018 are kept back: the first public join is 019.
