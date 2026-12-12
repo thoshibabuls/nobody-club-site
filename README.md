@@ -5,6 +5,15 @@ Plain HTML, CSS and JavaScript. There is no framework, no npm and no build step.
 Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../audit/SITE-V4-AUDIT.md` and the plan, with every decision and its reason, in `../audit/SITE-V4-PLAN.md`. Screenshots of both versions are in `../audit/img/site-v4/before/` and `after/`, with side-by-side pairs named `compare-<page>-<width>.jpg`.
 
 
+
+## v11.1 (13 Dec 2026): owner's second pass
+
+- Join, Directory and stage forms ask for WhatsApp (required) and email (optional); no Instagram field, a follow-us line instead. Member numbers 002 to 018 are kept back: the first public join is 019.
+- Forms sized for a desk (two fields per row, 600 px wide). Directory index is search-first: nobody shows until you search or pick a craft. Three rates rewritten as three cards.
+- Merch: wristbands gone; the mug and the poster are shown, not sold; no Mockup labels; the walls show Telugu cinema posters (public domain and CC BY-SA, credited in Privacy); the side panel animates when the print changes.
+- Home: the photo cards are back under the 3D stage; type your name and it is chalked on tonight's list on the board, with "Join as you"; scrolling walks the camera to the stage; handwritten notes (Caveat). The board picture was upside down and is fixed. FAQ loses "Whose photographs are these?".
+- Watch: a film leader counts 5 to 1 on the screen before the title. New poster everywhere, and as the share image.
+
 ## v11 (13 Dec 2026): own domain, members database, polish
 
 - Hosting moves to Cloudflare: a Worker (`worker/index.js`) serves this folder as static files and answers `/api/*`; D1 (`worker/schema.sql`) keeps members, Directory listings and stage requests; Turnstile checks every form for bots; Cloudflare Access guards `/admin/`. Steps: `docs/GO-LIVE.md`.
