@@ -953,3 +953,23 @@ html .mcard{width:min(100%,380px)}
 #guide .big-line{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.15;max-width:22em}
 #guide h2{font-size:clamp(2.25rem,4.4vw,3.5rem)}
 #guide .ph{--ar:1/1;max-width:480px;justify-self:end}
+
+/* ===== v11.7 Directory: the listing preview is a film slate ===== */
+.cslate{position:relative;width:min(100%,420px);margin-top:34px;border-radius:10px;background:#151515;color:#f3efe6;box-shadow:0 26px 50px -24px rgb(0 0 0/.75);font-family:'Courier Prime','Courier New',Courier,monospace}
+.sl-clap{position:absolute;left:0;right:0;top:-30px;height:30px;transform-origin:8px 100%;transform:rotate(-14deg);border-radius:6px 6px 0 0;background:repeating-linear-gradient(-55deg,#f3efe6 0 18px,#151515 18px 36px);box-shadow:0 2px 0 rgb(0 0 0/.4)}
+.cslate.clap .sl-clap{animation:clap 520ms cubic-bezier(.6,0,.4,1)}
+@keyframes clap{0%{transform:rotate(-14deg)}35%{transform:rotate(0)}55%{transform:rotate(-4deg)}75%,100%{transform:rotate(-14deg)}}
+.sl-body{padding:22px 18px 14px;border-radius:10px;background:linear-gradient(90deg,#f3efe6 0 25%,#151515 25% 50%,#f3efe6 50% 75%,#151515 75%) 0 0/72px 14px repeat-x,#151515}
+.sl-prod{font-family:var(--fd);font-weight:800;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 12px}
+.sl-prod span{color:#f5b700;font-size:.875rem}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;border:2px solid rgb(243 239 230/.85)}
+.sl-grid p{display:grid;gap:2px;padding:8px 10px;border:1px solid rgb(243 239 230/.55)}
+.sl-grid .sl-wide{grid-column:span 2}
+.sl-grid span,.sl-foot span{font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:rgb(243 239 230/.6)}
+.sl-grid b{font-family:Caveat,'Segoe Print',cursive;font-weight:700;font-size:1.625rem;line-height:1.05;color:#fff;overflow-wrap:anywhere}
+.sl-grid .sl-wide:first-child b{font-size:2.125rem;color:#f5b700}
+.sl-foot{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:.875rem}
+.sl-foot b{font-family:Caveat,cursive;font-size:1.25rem;margin-right:12px}
+.sl-hint{margin-top:10px;max-width:420px}
+@media (prefers-reduced-motion:reduce){.cslate.clap .sl-clap{animation:none}}
+html .list-side>.hand{margin-bottom:30px}

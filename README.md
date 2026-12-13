@@ -10,6 +10,14 @@ Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../a
 
 
 
+
+## v11.7 (13 Dec 2026)
+
+- Experience: Indian performance photos (dancers in stage light, a singer with guitar, saree dancers, a string-lit stage) cross-fade under a warm film grade with grain; amber accents through the page.
+- Directory: the hero is a casting board, craft photos pinned as polaroids on cork under a "Casting call" stamp. The listing preview is a film slate (name, craft, rate, area, scene, take, date) that claps when the name goes on and when the listing is sent.
+- Merch: the order panel is a print-shop job docket on a clipboard (job number follows the print, "On press" stamp). The poster card is taped and tilted. "How ordering works" shows the real DM the order button writes, updated live with the chosen print and size.
+- Watch: the marquee hangs from chains on a lit brick wall beside the headline, swaying slightly.
+
 ## v11.6 (13 Dec 2026)
 
 - Home opens on a closed velvet curtain on every visit (not with reduced motion). "Raise the curtain", a click, a key, a scroll or five seconds parts it; the drapes stay tied back at the sides under the valance, the photo cards fade in, the carpet rolls and the light tours the crafts.

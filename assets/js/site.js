@@ -507,6 +507,9 @@
     /* v9: read the item each time, because the tee stage changes it when a different tee is picked */
     const msg = () => { const s = $('input[name="size"]:checked', f); return 'Hi, I would like ' + f.getAttribute('data-order') + (s ? ', size ' + s.value : '') + '. Is it available, and how much is it?'; };
     const wa = $('[data-order-wa]', f), ig = $('[data-order-ig]', f), out = $('[data-order-msg]', f);
+    const chat = f.classList.contains('tee-order') ? $('[data-chat-msg]') : null;
+    const showChat = () => { if (chat) chat.textContent = msg(); };
+    f.addEventListener('change', showChat); showChat();
     const sync = () => { if (wa && /^\d{8,15}$/.test(String(C.whatsapp || ''))) wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg()); };
     f.addEventListener('change', sync); sync();
     f.addEventListener('submit', e => e.preventDefault());
@@ -540,6 +543,7 @@
       prt.srcset = set(t.slug, 'print', [520, 1000]); prt.src = base + t.slug + '-print-520.webp' + v; prt.alt = t.printAlt;
       const mdl = $('[data-tee-model]', stage); if (mdl) { const mb = base + 'model/' + t.slug + '-model-'; mdl.srcset = mb + '480.webp?v=v10 480w, ' + mb + '960.webp?v=v10 896w'; mdl.src = mb + '960.webp?v=v10'; mdl.alt = 'An AI-generated model wearing the ' + t.colour + ' ' + t.name.replace(/[.?!]+$/, '') + ' tee'; }
       $('[data-tee-name]', stage).textContent = t.name;
+      const jb = $('[data-job]', stage); if (jb) jb.textContent = String(i + 1).padStart(2, '0');
       const line = $('[data-tee-line]', stage); line.textContent = t.line; line.hidden = !t.line;
       $('[data-tee-colour]', stage).textContent = 'Shown on a ' + t.colour + ' tee';
       stage.style.setProperty('--sw', t.hex);
@@ -622,17 +626,28 @@
     if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
   }));
   if (lf && me) {
-    const nm = $('[data-me-name]', me), cr = $('[data-me-craft]', me), rt = $('[data-me-rate]', me);
-    const draw = () => {
+    /* v11.7: the listing preview is a film slate. It fills in as you type, counts a new take when the name is
+       changed after a pause, and claps when the listing is sent. */
+    const nm = $('[data-me-name]', me), cr = $('[data-me-craft]', me), rt = $('[data-me-rate]', me), ar = $('[data-me-area]', me), tk = $('[data-me-take]', me), dt = $('[data-me-date]', me);
+    const RATES = { free: 'Free', food: 'Food and fuel', paid: 'Paid' };
+    if (dt) dt.textContent = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' });
+    let take = 1, lastName = '', idle = 0;
+    const clap = () => { me.classList.remove('clap'); void me.offsetWidth; me.classList.add('clap'); };
+    const draw = e => {
       const n = ($('#ls-name', lf).value || '').trim();
       const crafts = $$('input[name="craft"]:checked', lf).map(i => i.value.replace(/\s*\(.*\)\s*/, ''));
-      const r = $('input[name="rate"]:checked', lf);
+      const r = $('input[name="rate"]:checked', lf), a = ($('#ls-area', lf) || {}).value || '';
       nm.textContent = n || 'Your name';
-      cr.textContent = crafts.length ? crafts.slice(0, 2).join(', ') + (crafts.length > 2 ? ' and more' : '') : 'Your craft';
-      rt.textContent = r ? r.value : 'Your rate';
-      me.hidden = false;
+      cr.textContent = crafts.length ? crafts.slice(0, 2).join(', ') + (crafts.length > 2 ? ' +' + (crafts.length - 2) : '') : 'Your craft';
+      rt.textContent = r ? (RATES[r.value] || r.value) : 'Your rate';
+      if (ar) ar.textContent = a.trim() || 'Hyderabad';
+      if (e && e.target && e.target.id === 'ls-name') {
+        clearTimeout(idle);
+        idle = setTimeout(() => { if (n && lastName && n !== lastName && tk) { take++; tk.textContent = take; } if (n && !lastName) clap(); lastName = n; }, 900);
+      }
     };
-    lf.addEventListener('input', draw); lf.addEventListener('change', draw);
+    lf.addEventListener('input', draw); lf.addEventListener('change', draw); draw();
+    lf.addEventListener('submit', () => setTimeout(clap, 50));
   }
 
   /* ---------- v11 Join: the member card beside the form, and the Story card (1080 x 1920) ----------
