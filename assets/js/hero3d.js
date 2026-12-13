@@ -42,16 +42,24 @@ if (nameIn) {
   nameIn.form && nameIn.form.addEventListener('submit', e => e.preventDefault());
 }
 
-/* v11.5: on a first visit the curtain parts when the stage is lit (or by itself, from CSS, if it never is) */
+/* v11.6: every visit opens on a closed curtain. "Raise the curtain" (or a tap, a key, a scroll, or five seconds)
+   parts it; the drapes stay gathered at the sides like a real theatre, and the show starts once the stage is lit. */
 const root = document.documentElement, curtainEl = document.querySelector('.curtain');
-let showStart = () => {};
+let showStart = () => {}, stageLit = false, curtainUp = false;
 const openCurtain = () => {
-  if (!root.classList.contains('curtain-on') || !curtainEl || curtainEl.classList.contains('open')) return false;
+  if (curtainUp) return false;
+  curtainUp = true;
+  if (!root.classList.contains('curtain-on') || !curtainEl) { root.classList.add('shown'); return false; }
   curtainEl.classList.add('open');
-  setTimeout(() => { root.classList.remove('curtain-on'); root.classList.add('shown'); }, 2300);
+  setTimeout(() => root.classList.add('shown'), 1800);
+  if (stageLit) setTimeout(() => showStart(), 650);
   return true;
 };
-setTimeout(openCurtain, 3200);
+if (curtainEl) {
+  curtainEl.addEventListener('click', openCurtain);
+  ['keydown', 'wheel', 'touchmove'].forEach(ev => addEventListener(ev, openCurtain, { once: true, passive: true }));
+}
+setTimeout(openCurtain, 5000);
 
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const conn = navigator.connection || {};
@@ -201,15 +209,24 @@ async function start() {
   model('assets/models/wooden_crate_02/wooden_crate_02.gltf', film, { s: 1, ry: 1.45, done: () => model('assets/models/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf', film, { s: 1.45, ry: -2.6, on: 0.44 }) });
   blob(3.2, 0.35, 1.5, 0.9);
 
-  /* Music: a plastic chair with a cassette player on its seat */
-  const music = prop('Music', 'directory/index.html', 5.15, -0.7, 1.25);
-  model('assets/models/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf', music, { s: 1, ry: -0.5, done: () => model('assets/models/portable_cassette_player/portable_cassette_player.gltf', music, { s: 1.6, ry: -0.2, z: 0.03, on: 0.445 }) });
-  blob(5.15, -0.7, 0.9, 0.9);
+  /* Music: an old painted wooden chair with a cassette player on its seat */
+  const music = prop('Music', 'directory/index.html', 4.55, -0.75, 1.25);
+  model('assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf', music, { s: 1, ry: -0.5, done: m => { box.setFromObject(m); const seat = (box.max.y - STAGE) * 0.52; model('assets/models/portable_cassette_player/portable_cassette_player.gltf', music, { s: 1.6, ry: -0.2, z: 0.03, on: seat }); } });
+  blob(4.55, -0.75, 0.9, 0.9);
 
-  /* empty plastic chairs on the hall floor, turned toward the stage: one is kept for you */
-  const seats = small ? [-3.4, 3.4] : [-5.7, -4.5, -3.3, 3.3, 4.5, 5.7];
-  loader.load('assets/models/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf', gl => {
-    seats.forEach((x, k) => { const z = 3.4 + (k % 2) * 0.18; const c = gl.scene.clone(true); shadowed(c); c.position.set(x, 0, z); c.rotation.y = Math.PI + Math.sin(k * 7.3) * 0.12; scene.add(c); blob(x, z, 0.95, 0.95, 0); });
+  /* v11.6: worn painted wooden chairs on the hall floor, turned to the stage, none quite in line; one has a
+     handwritten card taped to its back, kept for you */
+  const seats = small ? [-3.0, 3.0] : [-4.9, -3.85, -2.8, 2.8, 3.85, 4.9];
+  loader.load('assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf', gl => {
+    seats.forEach((x, k) => { const z = 3.4 + (k % 2) * 0.22 + Math.sin(k * 3.1) * 0.06; const c = gl.scene.clone(true); shadowed(c); c.position.set(x, 0, z); c.rotation.y = Math.PI + Math.sin(k * 7.3) * 0.16; scene.add(c); blob(x, z, 0.9, 0.9, 0); });
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160; const g = cv.getContext('2d');
+    g.fillStyle = '#f4eedf'; g.fillRect(0, 0, 256, 160); g.fillStyle = 'rgba(0,0,0,.06)'; for (let i = 0; i < 9; i++) g.fillRect(0, 18 + i * 16, 256, 1);
+    g.fillStyle = '#1d1a14'; g.font = '600 46px Caveat, "Segoe Print", cursive'; g.textAlign = 'center'; g.fillText('Reserved', 128, 70); g.fillStyle = '#c2410c'; g.font = '700 54px Caveat, "Segoe Print", cursive'; g.fillText('for you', 128, 128);
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = aniso;
+    const hold = small ? 1 : 3, cx = seats[hold], cz = 3.4 + (hold % 2) * 0.22 + Math.sin(hold * 3.1) * 0.06;
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.19), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.85 }));
+    card.position.set(cx, 0.72, cz + 0.2); card.rotation.set(-0.12, Math.sin(hold * 7.3) * 0.16, 0.06); card.castShadow = true; scene.add(card);
+    if (document.fonts && document.fonts.load) document.fonts.load('700 54px Caveat').then(() => { g.fillStyle = '#f4eedf'; g.fillRect(0, 0, 256, 160); g.fillStyle = 'rgba(0,0,0,.06)'; for (let i = 0; i < 9; i++) g.fillRect(0, 18 + i * 16, 256, 1); g.fillStyle = '#1d1a14'; g.font = '600 46px Caveat'; g.fillText('Reserved', 128, 70); g.fillStyle = '#c2410c'; g.font = '700 54px Caveat'; g.fillText('for you', 128, 128); tx.needsUpdate = true; }).catch(() => {});
   });
 
   /* a brass diya at the front edge, its flame a small living light */
@@ -363,7 +380,7 @@ async function start() {
         a[i * 3 + 2] = spot.position.z + dir.z * f + (m.oz - wob) * rad * f; }
       dgeo.attributes.position.needsUpdate = true;
       if (composer) composer.render(dt); else renderer.render(scene, camera);
-      if (first) { first = false; host.classList.add('ready'); const op = openCurtain(); if (carpetT < 0) setTimeout(() => showStart(), op ? 700 : 100); }
+      if (first) { first = false; host.classList.add('ready'); stageLit = true; if (curtainUp && carpetT < 0) setTimeout(() => showStart(), 300); }
       raf = requestAnimationFrame(frame);
     });
   }

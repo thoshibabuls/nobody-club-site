@@ -9,6 +9,12 @@ Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../a
 
 
 
+
+## v11.6 (13 Dec 2026)
+
+- Home opens on a closed velvet curtain on every visit (not with reduced motion). "Raise the curtain", a click, a key, a scroll or five seconds parts it; the drapes stay tied back at the sides under the valance, the photo cards fade in, the carpet rolls and the light tours the crafts.
+- Plastic chairs replaced by Poly Haven's CC0 Painted Wooden Chair 02 (textures cut to 512 px), set slightly out of line, with a handwritten "Reserved for you" card on one.
+
 ## v11.5 (13 Dec 2026)
 
 - Home: on a first visit (once per session, not with reduced motion) velvet curtains part when the stage is lit, a red carpet rolls down the middle of the boards, and the light tours each craft. The page-root flag is `curtain-on` (a root class named `curtain` would hide the page). A two-row ticker of crafts runs under "Everyone here started as a nobody". Joining scenes flow in two columns with no empty boxes.
