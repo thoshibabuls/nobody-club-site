@@ -914,3 +914,42 @@ html .list-side>.hand{justify-self:start;margin:0 0 -8px 12px}
 .fact-x{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#141414;font-size:1.375rem;line-height:1;cursor:pointer}
 .fact-x:hover{background:rgb(0 0 0/.07)}.fact-x:focus-visible{outline:2px solid #c2410c}
 @media (prefers-reduced-motion:reduce){.fact{transition:opacity 150ms linear;transform:none}}
+
+/* ===== v11.5 fixes ===== */
+/* joining: scenes flow in two columns at their own height, no empty boxes */
+@media (min-width:900px){.script{display:block;columns:2 360px;column-gap:16px}.script .sc{break-inside:avoid;margin-bottom:16px;translate:none!important}}
+.script .sc{display:block}
+/* Weekend Guide sits on yellow: dark note and rules */
+#guide .guide-what li{border-left-color:#141414}
+#guide .hand{color:#141414}
+/* forms: one calm size everywhere */
+html .form{gap:18px;max-width:560px}
+html .form .fld{gap:6px}
+html .form label,html .form .fs legend{font-size:.875rem;line-height:1.25rem;font-weight:600}
+html .form .hint{font-size:.8125rem}
+html .form .inp{min-height:44px;padding:9px 12px;font-size:.9375rem}
+html .form textarea.inp{min-height:84px}
+html .form .chips{gap:6px}
+html .form .chip span{min-height:36px;padding:5px 12px;font-size:.8125rem;line-height:1.125rem;border-radius:8px}
+html .form .check span{font-size:.9375rem}
+html .form .btn{min-height:46px}
+html .form-foot .price{font-size:1rem}
+@media (min-width:1024px){html .list7{grid-template-columns:minmax(0,560px) minmax(0,400px)}html .jn{grid-template-columns:minmax(0,560px) minmax(0,400px)}}
+html .jn h1{font-size:clamp(2.5rem,6vw,4rem)}
+html .mcard{width:min(100%,380px)}
+/* v11.5 Home: every craft that walks in, rolling past in outline */
+.crafts-tick{position:relative;display:grid;gap:6px;margin-top:clamp(28px,4vw,48px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ct-row{overflow:hidden}
+.ct-track{display:flex;align-items:center;gap:22px;width:max-content;font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:clamp(2.25rem,6vw,5rem);line-height:1.05;text-transform:uppercase;white-space:nowrap}
+.ct-track span{color:transparent;-webkit-text-stroke:1.5px currentColor;-webkit-text-fill-color:transparent;color:#141414;transition:-webkit-text-fill-color 200ms var(--eo)}
+.ct-track span:hover{-webkit-text-fill-color:#f5b700}
+.ct-track i{font-style:normal;font-size:.5em;color:#f5b700}
+.ct-rev .ct-track span{-webkit-text-fill-color:#141414;-webkit-text-stroke:0}
+.ct-rev .ct-track span:hover{-webkit-text-fill-color:#c2410c}
+@media (prefers-reduced-motion:no-preference){.ct-track{animation:tick 60s linear infinite}.ct-rev .ct-track{animation-direction:reverse;animation-duration:70s}.crafts-tick:hover .ct-track{animation-play-state:paused}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.crafts-tick{padding-bottom:34px}
+.ct-note{position:absolute;right:max(var(--pad),6%);bottom:0;font-size:1.75rem;background:#f4f4f4;padding:0 6px;border-radius:6px}
+#guide .big-line{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.15;max-width:22em}
+#guide h2{font-size:clamp(2.25rem,4.4vw,3.5rem)}
+#guide .ph{--ar:1/1;max-width:480px;justify-self:end}

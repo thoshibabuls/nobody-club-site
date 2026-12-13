@@ -971,3 +971,93 @@ html{--ov:clamp(120px,19vh,200px)}
 .hero3d .sc-you{top:-20px}
 @media (max-width:767.98px){.hero5.hero3d{padding-block:28px calc(var(--ov) + 56px)}}
 @media (max-width:767.98px){.hero3d .hero-tk{white-space:normal;width:calc(100vw - 32px);max-width:420px;font-size:.875rem}.hero3d .hero-tk>span{flex:1;padding-inline:12px}.hero3d .hero-tk>b{flex:none;padding-inline:12px}}
+/* v11.5 Merch: mug, bag and poster as three equal cards, pictures the same height */
+@media (min-width:1024px){.goods{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.goods .good-ph,.goods .good-fit{aspect-ratio:4/3;height:auto;padding:14px}
+.goods .good-ph img{width:100%;height:100%;object-fit:contain}
+.goods #poster .good-ph{background:#2a2622}
+.goods .good-t .h4{font-size:1.375rem}
+
+/* ===== v11.5 Home: the curtain parts on your first visit, then the show starts ===== */
+.curtain{display:none}
+html.curtain-on .curtain{display:block;position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.cur-l,.cur-r{position:absolute;top:0;bottom:0;width:51%;background:
+  linear-gradient(90deg,rgb(0 0 0/.55),transparent 18%,transparent 82%,rgb(0 0 0/.45)),
+  repeating-linear-gradient(90deg,#5c0a10 0 22px,#8e1720 34px,#a71d27 42px,#7a1018 54px,#4a070c 72px);
+  box-shadow:inset 0 -60px 80px -40px rgb(0 0 0/.7)}
+.cur-l{left:0;transform-origin:0 50%}
+.cur-r{right:0;transform-origin:100% 50%}
+.cur-top{position:absolute;left:0;right:0;top:0;height:clamp(54px,9vh,90px);background:repeating-linear-gradient(90deg,#6a0c12 0 30px,#9c1b24 44px,#6a0c12 60px);box-shadow:0 10px 24px rgb(0 0 0/.6)}
+.cur-top::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:repeating-linear-gradient(90deg,#d4a63c 0 3px,transparent 3px 7px);filter:drop-shadow(0 2px 2px rgb(0 0 0/.5))}
+.cur-k{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:Caveat,cursive;font-weight:700;font-size:clamp(1.75rem,3vw,2.5rem);color:#ffd27a;text-shadow:0 2px 10px rgb(0 0 0/.6);white-space:nowrap}
+/* opens on its own after 3.2 s even if the 3D stage never arrives; JS opens it sooner, the moment the stage is lit */
+html.curtain-on .cur-l{animation:cur-l 1.7s cubic-bezier(.7,0,.2,1) 3.2s forwards}
+html.curtain-on .cur-r{animation:cur-r 1.7s cubic-bezier(.7,0,.2,1) 3.2s forwards}
+html.curtain-on .cur-top{animation:cur-up 1.2s cubic-bezier(.7,0,.2,1) 3.9s forwards}
+html.curtain-on .cur-k{animation:cur-k 500ms ease 3.2s forwards}
+html.curtain-on .curtain.open .cur-l,html.curtain-on .curtain.open .cur-r,html.curtain-on .curtain.open .cur-k{animation-delay:0s}
+html.curtain-on .curtain.open .cur-top{animation-delay:.7s}
+@keyframes cur-l{to{transform:translateX(-86%) scaleX(.35) skewY(-2deg)}}
+@keyframes cur-r{to{transform:translateX(86%) scaleX(.35) skewY(2deg)}}
+@keyframes cur-up{to{transform:translateY(-110%)}}
+@keyframes cur-k{to{opacity:0;transform:translateY(-10px)}}
+/* the crafts come on one by one once the curtain is open, and the light's tour marks each */
+html.curtain-on .pick3d .pk{opacity:0;transform:translateY(10px)}
+html.curtain-on .curtain.open ~ .hero5-t .pk,html.shown .pick3d .pk{opacity:1;transform:none;transition:opacity 400ms var(--eo),transform 500ms var(--eo)}
+.pick3d .pk:nth-child(2){transition-delay:90ms}.pick3d .pk:nth-child(3){transition-delay:180ms}.pick3d .pk:nth-child(4){transition-delay:270ms}.pick3d .pk:nth-child(5){transition-delay:360ms}
+.pk.tour{box-shadow:inset 0 0 0 2px #f5b700;background:rgb(245 183 0/.2)}
+html.curtain-on .pick3d .pk{animation:pk-in 400ms var(--eo) 4.8s forwards}
+html.curtain-on .curtain.open ~ .hero5-t .pk{animation:none}
+@keyframes pk-in{to{opacity:1;transform:none}}
+
+/* ===== v11.5 Experience: the nights behind the headline change slowly; the ticket breathes ===== */
+.xp-bg img{position:absolute;inset:0;opacity:0}
+.xp-bg img:first-child{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .xp-bg img{animation:xp-slide 28s linear infinite;animation-delay:calc(var(--i) * 7s - 1s)}
+  .xp-bg img:first-child{animation-delay:-1s}
+  .xp-tk .xt-when .rel{display:inline-block;animation:rel-pop 2.6s var(--eo) 1.2s infinite}
+  .xp-note{animation:note-wiggle 4s ease-in-out infinite}
+  .xp-bar{animation:bar-scan 3.2s linear infinite}
+}
+@keyframes xp-slide{0%{opacity:0;transform:scale(1.1)}4%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes rel-pop{0%,70%,100%{transform:none}78%{transform:rotate(-6deg) scale(1.12)}86%{transform:rotate(3deg) scale(1)}}
+@keyframes note-wiggle{0%,100%{rotate:-3deg}50%{rotate:-5deg;translate:0 -2px}}
+@keyframes bar-scan{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.55}52%{opacity:1}}
+
+/* ===== v11.5 Merch: each print sits in its own screen-printing frame, with a paper tag; they drop in on load ===== */
+.shop .tee-rail.frames12 .tee-picks{grid-auto-columns:150px}
+@media (min-width:1024px){.shop .tee-rail.frames12 .tee-picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}}
+@media (min-width:1500px){.shop .tee-rail.frames12 .tee-picks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.shop .tee-rail.frames12 .tee-pick{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;gap:0;padding:0;background:none;box-shadow:none;border-radius:0;transition:transform 300ms var(--eo)}
+.shop .tee-rail.frames12 .fr{position:relative;display:block;aspect-ratio:4/5;padding:9px;border-radius:6px;background:linear-gradient(135deg,#b88655,#8a5a32 60%,#a7744a);box-shadow:0 10px 18px -10px rgb(0 0 0/.8),inset 0 1px 0 rgb(255 255 255/.25)}
+.shop .tee-rail.frames12 .fr::before{content:"";position:absolute;inset:9px;border-radius:2px;background:#161412 radial-gradient(rgb(255 255 255/.05) 1px,transparent 1.2px) 0 0/4px 4px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.6)}
+.shop .tee-rail.frames12 .fr img{position:relative;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;padding:6px;border-radius:0;background:none;box-shadow:none;opacity:.9;transition:opacity 220ms var(--eo),transform 400ms var(--eo)}
+.shop .tee-rail.frames12 .tp-cap{display:grid;grid-template-columns:auto 1fr;column-gap:6px;row-gap:0;align-items:baseline;justify-self:center;width:92%;margin-top:-6px;padding:8px 10px 7px;background:#f3ecdc;color:#1d1a14;border-radius:2px;box-shadow:0 4px 8px -4px rgb(0 0 0/.6);rotate:-1.5deg;position:relative;z-index:1}
+.shop .tee-rail.frames12 .tee-picks>li:nth-child(even) .tp-cap{rotate:1.2deg}
+.shop .tee-rail.frames12 .tp-n{grid-column:1;grid-row:1 / span 2;font-size:.8125rem;color:#8a6a00}
+.shop .tee-rail.frames12 .tp-t{grid-column:2;grid-row:1;font-size:.8125rem;line-height:1.15;color:#141414;padding:0;white-space:normal}
+.shop .tee-rail.frames12 .tp-c{grid-column:2;grid-row:2;font-size:.6875rem;color:#5a5141;padding:2px 0 0}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true]{transform:translateY(-6px)}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true] .fr{box-shadow:0 0 0 3px #f5b700,0 18px 28px -12px rgb(0 0 0/.9)}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true] .fr::after{content:"On press";position:absolute;top:-10px;left:50%;translate:-50% 0;rotate:-3deg;padding:2px 10px;background:#f5b700;color:#141414;font-weight:800;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 4px rgb(0 0 0/.4);z-index:2}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true] .fr img{opacity:1}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true] .tp-cap{background:#f5b700}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true] .tp-n{color:#141414}
+@media (hover:hover) and (pointer:fine){.shop .tee-rail.frames12 .tee-pick:hover{transform:translateY(-4px) rotate(-.6deg);background:none}.shop .tee-rail.frames12 .tee-pick:hover .fr img{opacity:1;transform:scale(1.04)}}
+.shop .tee-rail.frames12 .tee-pick:focus-visible{outline:none}.shop .tee-rail.frames12 .tee-pick:focus-visible .fr{box-shadow:0 0 0 3px #fff,0 0 0 6px #f5b700}
+@media (prefers-reduced-motion:no-preference){
+  .shop .tee-rail.frames12 .tee-picks>li{animation:fr-drop 620ms cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(var(--k,0) * 55ms + 200ms)}
+}
+@keyframes fr-drop{from{opacity:0;transform:translateY(-22px) rotate(-3deg)}}
+@media (min-width:1024px){.shop .tee-rail.frames12 .tee-picks,.shop .tee-rail.frames12 .tee-picks{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 10px}}
+.shop .tee-rail.frames12 .fr{padding:6px;border-radius:5px}
+.shop .tee-rail.frames12 .fr::before{inset:6px}
+.shop .tee-rail.frames12 .fr img{padding:3px}
+.shop .tee-rail.frames12 .tp-cap{width:100%;margin-top:-4px;padding:5px 6px 4px;grid-template-columns:auto minmax(0,1fr)}
+.shop .tee-rail.frames12 .tp-t{font-size:.6875rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop .tee-rail.frames12 .tp-n{font-size:.6875rem;grid-row:1}
+.shop .tee-rail.frames12 .tp-c{display:none}
+.shop .tee-rail.frames12 .tee-pick[aria-pressed=true] .fr::after{font-size:.5625rem;padding:1px 6px;top:-8px}
+@media (max-width:1023.98px){.shop .tee-rail.frames12 .tee-picks{grid-auto-columns:120px}}
+.goods .good-ph img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}

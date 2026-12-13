@@ -8,6 +8,15 @@ Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../a
 
 
 
+
+## v11.5 (13 Dec 2026)
+
+- Home: on a first visit (once per session, not with reduced motion) velvet curtains part when the stage is lit, a red carpet rolls down the middle of the boards, and the light tours each craft. The page-root flag is `curtain-on` (a root class named `curtain` would hide the page). A two-row ticker of crafts runs under "Everyone here started as a nobody". Joining scenes flow in two columns with no empty boxes.
+- Experience: four night photos cross-fade slowly behind the headline; the ticket's "tonight" and note move a little.
+- Watch: no title box; the marquee reads YOUR FILM. "Your film" card says 2027.
+- Merch: prints shown in screen-printing frames with paper tags, dropped in on load, "On press" on the chosen one. Mug, bag and poster are three equal cards.
+- Forms: one calmer size everywhere (560 px, 44 px fields, smaller chips).
+
 ## v11.3 (13 Dec 2026)
 
 - Home: "What's your thing?" chips aim the 3D followspot at that craft's prop and chalk "4. you · poetry" on the board; "Join as a poet" carries name and interest to Join. The photo cards moved to their own band under the stage. The manifesto lost the repeated doors for a short founder's note (draft, for the owner to approve). River photos are about the arts and the city's film walls. The Merch tile shows our tee. Joining is told as a four-scene screenplay.

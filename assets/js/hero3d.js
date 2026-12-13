@@ -42,13 +42,24 @@ if (nameIn) {
   nameIn.form && nameIn.form.addEventListener('submit', e => e.preventDefault());
 }
 
+/* v11.5: on a first visit the curtain parts when the stage is lit (or by itself, from CSS, if it never is) */
+const root = document.documentElement, curtainEl = document.querySelector('.curtain');
+let showStart = () => {};
+const openCurtain = () => {
+  if (!root.classList.contains('curtain-on') || !curtainEl || curtainEl.classList.contains('open')) return false;
+  curtainEl.classList.add('open');
+  setTimeout(() => { root.classList.remove('curtain-on'); root.classList.add('shown'); }, 2300);
+  return true;
+};
+setTimeout(openCurtain, 3200);
+
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const conn = navigator.connection || {};
 if (host && !rm && !conn.saveData) {
-  const go = () => start().catch(() => host.classList.add('static'));
+  const go = () => start().catch(() => { host.classList.add('static'); openCurtain(); });
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
-} else if (host) host.classList.add('static');
+} else if (host) { host.classList.add('static'); openCurtain(); }
 
 async function start() {
   const THREE = await import('three');
@@ -276,6 +287,32 @@ async function start() {
   new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) loop(); }, { threshold: 0.01 }).observe(host);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && running) loop(); });
 
+  /* v11.5: the show starts. A red carpet rolls down the middle of the boards, and the light visits each craft once. */
+  const carpetMat = new THREE.MeshStandardMaterial({ color: 0x7a0c14, roughness: 0.9 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.35, metalness: 0.85 });
+  const CW = 1.1, CL = 4.2, CZ = 2.06;
+  const carpet = new THREE.Group(); carpet.position.set(0, STAGE + 0.004, CZ); scene.add(carpet);
+  const runM = new THREE.Mesh(new THREE.PlaneGeometry(CW, CL), carpetMat); runM.rotation.x = -Math.PI / 2; runM.position.z = -CL / 2; runM.receiveShadow = true; carpet.add(runM);
+  [-1, 1].forEach(k => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.035, CL), trimMat); m.rotation.x = -Math.PI / 2; m.position.set(k * (CW / 2 - 0.07), 0.001, -CL / 2); carpet.add(m); });
+  const roll = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, CW, 28), carpetMat); roll.rotation.z = Math.PI / 2; roll.castShadow = true; scene.add(roll);
+  let carpetT = root.classList.contains('curtain-on') ? -1 : 9;
+  const setCarpet = e => { carpet.scale.z = Math.max(0.001, e); const r = 0.1 * (1 - e) + 0.012; roll.scale.set(r, 1, r); roll.position.set(0, STAGE + r, CZ - CL * e); roll.visible = e < 0.999; };
+  setCarpet(carpetT > 1 ? 1 : 0);
+  let touched = false;
+  ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
+  const tour = () => {
+    const chips = [...document.querySelectorAll('.pick3d .pk')];
+    let i = 0;
+    const step = () => {
+      chips.forEach(c => c.classList.remove('tour'));
+      if (touched || i >= chips.length) return;
+      aimCraft(chips[i].dataset.craft); chips[i].classList.add('tour'); i++;
+      setTimeout(step, 950);
+    };
+    setTimeout(step, 600);
+  };
+  showStart = () => { carpetT = 0; tour(); };
+
   const clock = new THREE.Clock(); const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), tmp = new THREE.Vector3();
   let raf = 0, first = true;
   function loop() {
@@ -283,6 +320,7 @@ async function start() {
     raf = requestAnimationFrame(function frame() {
       if (!running || document.hidden) return;
       const dt = Math.min(clock.getDelta() || 0.016, 0.05), t = clock.elapsedTime;
+      if (carpetT >= 0 && carpetT <= 1.7) { carpetT += dt; const k = Math.min(1, carpetT / 1.6); setCarpet(1 - Math.pow(1 - k, 3)); }
       if (performance.now() - lastMove > 3500) aim.set(Math.sin(t * 0.27) * 4.6, STAGE, Math.sin(t * 0.19) * 0.9 - 0.1);
       /* a person on the light: it follows with weight, overshoots a touch and settles */
       vel.x += (aim.x - target.position.x) * 24 * dt; vel.z += (aim.z - target.position.z) * 24 * dt;
@@ -325,7 +363,7 @@ async function start() {
         a[i * 3 + 2] = spot.position.z + dir.z * f + (m.oz - wob) * rad * f; }
       dgeo.attributes.position.needsUpdate = true;
       if (composer) composer.render(dt); else renderer.render(scene, camera);
-      if (first) { first = false; host.classList.add('ready'); }
+      if (first) { first = false; host.classList.add('ready'); const op = openCurtain(); if (carpetT < 0) setTimeout(() => showStart(), op ? 700 : 100); }
       raf = requestAnimationFrame(frame);
     });
   }
