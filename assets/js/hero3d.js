@@ -42,32 +42,52 @@ if (nameIn) {
   nameIn.form && nameIn.form.addEventListener('submit', e => e.preventDefault());
 }
 
-/* v11.6: every visit opens on a closed curtain. "Raise the curtain" (or a tap, a key, a scroll, or five seconds)
-   parts it; the drapes stay gathered at the sides like a real theatre, and the show starts once the stage is lit. */
-const root = document.documentElement, curtainEl = document.querySelector('.curtain');
+/* v11.8: the house curtain. The hero is pinned while you scroll the first stretch of the page, and that scroll
+   pulls the curtain open frame by frame (scroll back up and it closes again, until it has fully opened once).
+   "Raise the curtain" plays the same move at film pace. A timecode counts the frames, 24 to the second.
+   When it is open the pin lets go without moving the view, the headline comes up, and the show starts.
+   The curtain is velvet in the 3D room once the stage is lit; until then (or with no WebGL) CSS drapes stand in. */
+const root = document.documentElement, pin = document.querySelector('.hero-pin');
+const tcEl = document.querySelector('[data-tc]'), tcLab = document.querySelector('[data-tc-label]');
 let showStart = () => {}, stageLit = false, curtainUp = false;
-const openCurtain = () => {
-  if (curtainUp) return false;
-  curtainUp = true;
-  if (!root.classList.contains('curtain-on') || !curtainEl) { root.classList.add('shown'); return false; }
-  curtainEl.classList.add('open');
-  setTimeout(() => root.classList.add('shown'), 1800);
-  if (stageLit) setTimeout(() => showStart(), 650);
-  return true;
+const cur = { p: 0, goal: 0, auto: -1, done: false, last: performance.now() };
+const pinned = () => root.classList.contains('pin3d');
+const pinPx = () => (pin && hero ? Math.max(1, pin.offsetHeight - hero.offsetHeight) : 1);
+const scrollP = () => (pinned() ? Math.min(1, Math.max(0, scrollY / pinPx())) : 1);
+const setUi = v => {
+  if (hero) hero.style.setProperty('--cp', v.toFixed(3));
+  if (tcEl) { const f = Math.round(v * 72); tcEl.textContent = '00:00:' + String(Math.floor(f / 24)).padStart(2, '0') + ':' + String(f % 24).padStart(2, '0'); }
 };
-if (curtainEl) {
-  curtainEl.addEventListener('click', openCurtain);
-  ['keydown', 'wheel', 'touchmove'].forEach(ev => addEventListener(ev, openCurtain, { once: true, passive: true }));
-}
-setTimeout(openCurtain, 5000);
+const finishCurtain = () => {
+  if (cur.done) return;
+  cur.done = true; curtainUp = true; cur.p = cur.goal = 1; setUi(1);
+  if (pinned()) { const extra = pinPx(), y = scrollY; root.classList.remove('pin3d'); scrollTo(0, Math.max(0, y - extra)); }
+  root.classList.add('shown');
+  if (tcLab) tcLab.textContent = 'Reel 1 · Action';
+  if (stageLit) setTimeout(() => showStart(), 250);
+};
+const raise = () => { if (cur.auto < 0 && !cur.done) cur.auto = performance.now(); };
+document.querySelectorAll('[data-raise]').forEach(btn => btn.addEventListener('click', raise));
+const easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const stepCurtain = () => {
+  if (cur.done) return;
+  const now = performance.now(), dt = Math.min(0.05, (now - cur.last) / 1000); cur.last = now;
+  const auto = cur.auto >= 0 ? easeIO(Math.min(1, (now - cur.auto) / 2800)) : 0;
+  cur.goal = Math.max(scrollP(), auto);
+  cur.p += (cur.goal - cur.p) * (1 - Math.exp(-dt * 7));
+  if (cur.p > 0.995 && cur.goal >= 1) { finishCurtain(); return; }
+  setUi(cur.p);
+  requestAnimationFrame(stepCurtain);
+};
+if (pinned()) requestAnimationFrame(stepCurtain); else finishCurtain();
 
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const conn = navigator.connection || {};
 if (host && !rm && !conn.saveData) {
-  const go = () => start().catch(() => { host.classList.add('static'); openCurtain(); });
+  const go = () => start().catch(() => { host.classList.add('static'); });
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
-} else if (host) { host.classList.add('static'); openCurtain(); }
+} else if (host) { host.classList.add('static'); finishCurtain(); }
 
 async function start() {
   const THREE = await import('three');
@@ -202,11 +222,11 @@ async function start() {
 
   /* Poetry: a painted stool */
   const stool = prop('Poetry', 'directory/index.html', -5.0, -0.5, 1.0);
-  model('assets/models/painted_wooden_stool/painted_wooden_stool.gltf', stool, { s: 1.15, ry: 0.5 }); blob(-5.0, -0.5, 0.75, 0.75);
+  model('assets/models/painted_wooden_stool/painted_wooden_stool.gltf', stool, { s: 1.15, ry: 0.5, done: m => { box.setFromObject(m); model('assets/models/binder_notebook/binder_notebook.gltf', stool, { s: 1, ry: 0.9, on: box.max.y - STAGE }); } }); blob(-5.0, -0.5, 0.75, 0.75);
 
   /* Film: an 8mm projector on a wooden crate, pointed at you */
   const film = prop('Film', 'watch/index.html', 3.2, 0.35, 1.25);
-  model('assets/models/wooden_crate_02/wooden_crate_02.gltf', film, { s: 1, ry: 1.45, done: () => model('assets/models/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf', film, { s: 1.45, ry: -2.6, on: 0.44 }) });
+  model('assets/models/wooden_crate_02/wooden_crate_02.gltf', film, { s: 1, ry: 1.45, done: () => { model('assets/models/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf', film, { s: 1.45, ry: -2.6, x: -0.18, on: 0.44 }); model('assets/models/vintage_video_camera/vintage_video_camera.gltf', film, { s: 1, ry: -2.3, x: 0.42, z: 0.05, on: 0.44 }); } });
   blob(3.2, 0.35, 1.5, 0.9);
 
   /* Music: an old painted wooden chair with a cassette player on its seat */
@@ -232,6 +252,7 @@ async function start() {
   /* a brass diya at the front edge, its flame a small living light */
   const flame = new THREE.PointLight(0xff9a3c, 2.4, 4, 2); flame.position.set(1.25, STAGE + 0.36, 1.75); scene.add(flame);
   model('assets/models/brass_diya_lantern/brass_diya_lantern.gltf', scene, { s: 1.35, x: 1.25, z: 1.75, on: STAGE }); blob(1.25, 1.75, 0.35, 0.35);
+  if (!small) { model('assets/models/tea_set_01/tea_set_01.gltf', scene, { s: 0.9, ry: 0.4, x: 2.05, z: 1.62, on: STAGE }); blob(2.05, 1.62, 0.5, 0.4); }
   const homes = props.map(p => p.position.clone());
 
   /* the string of bulbs above the stage: small and warm; the glow is the lens, not a sticker */
@@ -304,6 +325,50 @@ async function start() {
   new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) loop(); }, { threshold: 0.01 }).observe(host);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && running) loop(); });
 
+  /* v11.8: the house curtain, in velvet. Two drapes on a track just in front of the stage edge. Opening, the top
+     leads and the hem trails, the cloth bunches into deeper folds towards the sides, and at the end each drape is
+     pinched by a tie-back. Footlights light it while it is closed. */
+  const velvet = new THREE.MeshPhysicalMaterial({ color: 0x6a0a12, roughness: 0.8, sheen: 1, sheenColor: new THREE.Color(0xff5a5a), sheenRoughness: 0.5, side: THREE.DoubleSide });
+  const CT = 5.9, CZ2 = 2.34, HW = 6.95, SX = small ? 44 : 76, SY = small ? 20 : 30, FOLDS = small ? 14 : 22;
+  const drape = side => {
+    const g = new THREE.PlaneGeometry(HW, CT, SX, SY), pos = g.attributes.position, n = pos.count;
+    const uv = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) { uv[i * 2] = pos.getX(i) / HW + 0.5; uv[i * 2 + 1] = pos.getY(i) / CT + 0.5; }
+    if (side > 0) for (let i = 0; i < n; i++) uv[i * 2] = 1 - uv[i * 2]; /* u: 0 at the outer edge, 1 at the middle */
+    const m = new THREE.Mesh(g, velvet); m.castShadow = true; m.receiveShadow = true; m.position.z = CZ2; scene.add(m);
+    return { m, pos, uv, side, n };
+  };
+  const drapes = [drape(-1), drape(1)];
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hang = p => {
+    drapes.forEach(({ m, pos, uv, side, n }) => {
+      for (let i = 0; i < n; i++) {
+        const u = uv[i * 2], v = uv[i * 2 + 1];
+        const o = Math.min(1, Math.max(0, p * (1.12 - 0.2 * (1 - v)))); /* the track pulls the top first */
+        const tie = ss(0.72, 1, p) * Math.exp(-Math.pow((v - 0.34) / 0.14, 2)); /* the tie-back pinch */
+        const keep = (1 - o * 0.87) * (1 - tie * 0.45);
+        const xo = u * HW * keep;
+        const amp = 0.05 + 0.2 * o + tie * 0.1;
+        const z = Math.sin(u * FOLDS * Math.PI * 2 + side) * amp * (0.75 + 0.25 * v) + (1 - v) * 0.06 * Math.sin(p * Math.PI);
+        const lift = (1 - v) * 0.18 * Math.sin(p * Math.PI) * u; /* the hem swings up a little as it travels */
+        pos.setXYZ(i, side < 0 ? -HW + xo : HW - xo, v * CT + lift, z);
+      }
+      pos.needsUpdate = true; m.geometry.computeVertexNormals();
+      m.visible = p < 0.999 || true;
+    });
+  };
+  /* the pelmet across the top, with a gold fringe */
+  const pel = new THREE.Mesh(new THREE.PlaneGeometry(HW * 2 + 0.4, 0.75, 120, 1), velvet);
+  { const pp = pel.geometry.attributes.position; for (let i = 0; i < pp.count; i++) pp.setZ(i, Math.sin(pp.getX(i) * 9) * 0.05); pel.geometry.computeVertexNormals(); }
+  pel.position.set(0, CT - 0.3, CZ2 + 0.08); scene.add(pel);
+  const fr = document.createElement('canvas'); fr.width = 256; fr.height = 32; { const g = fr.getContext('2d'); for (let x = 0; x < 256; x += 4) { g.fillStyle = x % 8 ? '#b88a2a' : '#f1cf72'; g.fillRect(x, 0, 2, 32); } }
+  const frTex = new THREE.CanvasTexture(fr); frTex.colorSpace = THREE.SRGBColorSpace; frTex.wrapS = THREE.RepeatWrapping; frTex.repeat.set(20, 1);
+  const fringe = new THREE.Mesh(new THREE.PlaneGeometry(HW * 2 + 0.4, 0.14), new THREE.MeshStandardMaterial({ map: frTex, metalness: 0.7, roughness: 0.35, transparent: true }));
+  fringe.position.set(0, CT - 0.73, CZ2 + 0.1); scene.add(fringe);
+  /* footlights along the stage edge, warm on the cloth */
+  const foot = [-3.6, 0, 3.6].map(x => { const l = new THREE.PointLight(0xffa64a, 5, 5, 2); l.position.set(x, STAGE + 0.15, CZ2 + 0.7); scene.add(l); return l; });
+  hang(cur.p);
+
   /* v11.5: the show starts. A red carpet rolls down the middle of the boards, and the light visits each craft once. */
   const carpetMat = new THREE.MeshStandardMaterial({ color: 0x7a0c14, roughness: 0.9 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.35, metalness: 0.85 });
@@ -312,7 +377,7 @@ async function start() {
   const runM = new THREE.Mesh(new THREE.PlaneGeometry(CW, CL), carpetMat); runM.rotation.x = -Math.PI / 2; runM.position.z = -CL / 2; runM.receiveShadow = true; carpet.add(runM);
   [-1, 1].forEach(k => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.035, CL), trimMat); m.rotation.x = -Math.PI / 2; m.position.set(k * (CW / 2 - 0.07), 0.001, -CL / 2); carpet.add(m); });
   const roll = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, CW, 28), carpetMat); roll.rotation.z = Math.PI / 2; roll.castShadow = true; scene.add(roll);
-  let carpetT = root.classList.contains('curtain-on') ? -1 : 9;
+  let carpetT = cur.done ? 9 : -1;
   const setCarpet = e => { carpet.scale.z = Math.max(0.001, e); const r = 0.1 * (1 - e) + 0.012; roll.scale.set(r, 1, r); roll.position.set(0, STAGE + r, CZ - CL * e); roll.visible = e < 0.999; };
   setCarpet(carpetT > 1 ? 1 : 0);
   let touched = false;
@@ -337,15 +402,18 @@ async function start() {
     raf = requestAnimationFrame(function frame() {
       if (!running || document.hidden) return;
       const dt = Math.min(clock.getDelta() || 0.016, 0.05), t = clock.elapsedTime;
+      hang(cur.p); foot.forEach(l => { l.intensity = 5 * (1 - cur.p * 0.85); });
       if (carpetT >= 0 && carpetT <= 1.7) { carpetT += dt; const k = Math.min(1, carpetT / 1.6); setCarpet(1 - Math.pow(1 - k, 3)); }
-      if (performance.now() - lastMove > 3500) aim.set(Math.sin(t * 0.27) * 4.6, STAGE, Math.sin(t * 0.19) * 0.9 - 0.1);
+      if (!cur.done) aim.set(Math.sin(t * 0.5) * 0.6, STAGE, 2.2 - cur.p * 2.0);
+      else if (performance.now() - lastMove > 3500) aim.set(Math.sin(t * 0.27) * 4.6, STAGE, Math.sin(t * 0.19) * 0.9 - 0.1);
       /* a person on the light: it follows with weight, overshoots a touch and settles */
       vel.x += (aim.x - target.position.x) * 24 * dt; vel.z += (aim.z - target.position.z) * 24 * dt;
       vel.multiplyScalar(Math.pow(0.02, dt)); target.position.addScaledVector(vel, dt);
       flame.intensity = 2.0 + Math.sin(t * 13.1) * 0.2 + Math.sin(t * 7.3 + 1.1) * 0.3 + (Math.random() - 0.5) * 0.35;
       /* the beam follows the light */
       dir.subVectors(target.position, spot.position); const len = dir.length();
-      spot.angle = 0.24 + burst * 0.16; spot.intensity = 1150 + burst * 600; beamMat.uniforms.uOp.value = 0.34 + burst * 0.12;
+      const house = cur.done ? 1 : 0.2 + 0.8 * cur.p; /* a softer light on the closed cloth */
+      spot.angle = 0.24 + burst * 0.16; spot.intensity = (1150 + burst * 600) * house; beamMat.uniforms.uOp.value = (0.34 + burst * 0.12) * (0.5 + 0.5 * house);
       const rad = Math.tan(spot.angle) * len;
       cone.scale.set(rad, len, rad); cone.position.copy(spot.position).addScaledVector(dir, 0.5);
       cone.quaternion.setFromUnitVectors(up, tmp.copy(dir).normalize().negate());
@@ -354,7 +422,7 @@ async function start() {
       camera.position.x += ((camBase.x + par.x * 0.6 + hx) - camera.position.x) * 0.05;
       camera.position.y += ((camBase.y + par.y * 0.25 + hy) - camera.position.y) * 0.05;
       /* v11.1: scrolling walks you up to the stage: the camera dollies in and settles lower, the room warms */
-      const sp = Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight * 0.9)));
+      const sp = cur.done ? Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight * 0.9))) : 0;
       camera.position.z += ((camBase.z - sp * 2.6) - camera.position.z) * 0.08;
       camera.position.y += (-sp * 0.35) * 0.08;
       camera.lookAt(look);
@@ -380,7 +448,7 @@ async function start() {
         a[i * 3 + 2] = spot.position.z + dir.z * f + (m.oz - wob) * rad * f; }
       dgeo.attributes.position.needsUpdate = true;
       if (composer) composer.render(dt); else renderer.render(scene, camera);
-      if (first) { first = false; host.classList.add('ready'); stageLit = true; if (curtainUp && carpetT < 0) setTimeout(() => showStart(), 300); }
+      if (first) { first = false; host.classList.add('ready'); hero && hero.classList.add('cur3d'); stageLit = true; if (curtainUp && carpetT < 0) setTimeout(() => showStart(), 300); }
       raf = requestAnimationFrame(frame);
     });
   }

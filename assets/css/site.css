@@ -973,3 +973,22 @@ html .mcard{width:min(100%,380px)}
 .sl-hint{margin-top:10px;max-width:420px}
 @media (prefers-reduced-motion:reduce){.cslate.clap .sl-clap{animation:none}}
 html .list-side>.hand{margin-bottom:30px}
+
+/* ===== v11.8 the crafts, set like a gig poster: every word in its own hand ===== */
+.ct2 .ct-track{gap:26px;align-items:center;font-family:inherit;font-size:inherit;text-transform:none;line-height:1}
+.ct2 .ct-track span{-webkit-text-stroke:0;-webkit-text-fill-color:currentColor;color:#141414;white-space:nowrap;transition:transform 260ms var(--eo),color 200ms var(--eo)}
+.ct2 .ct-track span:hover{transform:rotate(-3deg) scale(1.06)}
+.ct2 .tA{font-family:var(--fd);font-stretch:75%;font-weight:800;font-size:clamp(2.75rem,6.2vw,5.5rem);letter-spacing:-.02em;text-transform:uppercase}
+.ct2 .tB{font-family:Caveat,'Segoe Print',cursive;font-weight:700;font-size:clamp(2.5rem,5.6vw,5rem);color:#c2410c!important;rotate:-4deg}
+.ct2 .tC{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(2.25rem,5vw,4.5rem);letter-spacing:-.01em}
+.ct2 .tD{font-family:var(--fd);font-stretch:100%;font-weight:800;font-size:clamp(2.5rem,5.6vw,5rem);text-transform:uppercase;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:1.6px #141414!important}
+.ct2 .tD:hover{-webkit-text-fill-color:#f5b700!important}
+.ct2 .tE{font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size:clamp(1.5rem,3.2vw,2.75rem);text-transform:uppercase;letter-spacing:.06em;padding:.12em .4em;background:#f5b700;border-radius:3px;box-shadow:2px 2px 0 #141414}
+.ct2 .tF{font-family:var(--fd);font-stretch:87.5%;font-weight:800;font-size:clamp(1.375rem,2.8vw,2.375rem);text-transform:uppercase;letter-spacing:.12em;padding:.15em .5em;border:3px solid #b3261e;border-radius:6px;color:#b3261e!important;rotate:-3deg}
+.ct2 .ct-rev .tA{font-size:clamp(2rem,4.4vw,3.75rem)}
+.ct2 .ct-rev .tB,.ct2 .ct-rev .tD{font-size:clamp(1.875rem,4vw,3.5rem)}
+.ct2 .ct-rev .tC{font-size:clamp(1.75rem,3.8vw,3.25rem)}
+.ct2 .perf{flex:none;width:12px;height:16px;border-radius:3px;background:#141414;opacity:.85;box-shadow:0 22px 0 #141414,0 -22px 0 #141414;transform:scale(.6)}
+.ct2 .ct-rev .perf{background:#f5b700;box-shadow:0 22px 0 #f5b700,0 -22px 0 #f5b700}
+.ct2 .ct-row{padding-block:6px}
+.ct2 .ct-rev{border-top:2px dashed rgb(20 20 20/.18);border-bottom:2px dashed rgb(20 20 20/.18)}

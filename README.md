@@ -11,6 +11,13 @@ Version 4 rebuilds version 3 (`../site/`, kept as it was). The audit is in `../a
 
 
 
+
+## v11.8 (13 Dec 2026)
+
+- Home reveal: the house curtain is velvet in the 3D room (`hang()` in hero3d.js). The hero is pinned for 90svh of scroll (`html.pin3d .hero-pin`); that scroll opens the curtain frame by frame, "Raise the curtain" plays it in 2.8 s. A timecode counts 72 frames. When open, the pin collapses and the scroll position is corrected so the view does not move; then the headline, carpet and craft tour follow. CSS drapes stand in before WebGL is ready; reduced motion skips it.
+- Real props: Poly Haven CC0 vintage video camera beside the projector, a notebook on the poet's stool, a chai tea set at the stage edge (desktop).
+- The crafts ticker is set like a gig poster: condensed caps, handwriting, serif italic, outline, label-maker tape and a rubber stamp, with film perforations between.
+
 ## v11.7 (13 Dec 2026)
 
 - Experience: Indian performance photos (dancers in stage light, a singer with guitar, saree dancers, a string-lit stage) cross-fade under a warm film grade with grain; amber accents through the page.

@@ -1221,3 +1221,36 @@ html[data-page-theme=cut-out] .pg-index a:hover{color:#c2410c}
 .mq-sign::before,.mq-sign::after{height:calc(clamp(40px,7vh,90px) + 16px)}
 .mq-sign .mq,.mq-sign .mq-canopy{text-align:center}
 .mq-sign .mq-k{text-align:center}
+
+/* ===== v11.8 Home: the curtain reveal. The hero is pinned for a stretch of scroll; --cp (0 closed, 1 open) is set by JS ===== */
+html.pin3d .hero-pin{height:calc(100svh - var(--hdr) + 90svh)}
+html.pin3d .hero-pin>.hero5{position:sticky;top:var(--hdr)}
+.cur-ui{display:none}
+html.pin3d .cur-ui{display:block;position:absolute;inset:0;z-index:20;pointer-events:none}
+/* CSS drapes stand in until the 3D stage is lit (or if it never is) */
+.vel{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(180deg,rgb(255 255 255/.06),transparent 30%,transparent 70%,rgb(0 0 0/.4)),linear-gradient(90deg,rgb(0 0 0/.5),transparent 14%,transparent 86%,rgb(0 0 0/.4)),repeating-linear-gradient(90deg,#4f080d 0,#7d121a 14px,#b0222c 24px,#c63340 27px,#9a1a23 33px,#62090f 46px,#4a070b 52px);transition:opacity 500ms var(--eo)}
+.vel-l{left:0;transform-origin:0 50%;transform:scaleX(calc(1 - var(--cp,1) * .88))}
+.vel-r{right:0;transform-origin:100% 50%;transform:scaleX(calc(1 - var(--cp,1) * .88))}
+.vel-top{position:absolute;left:0;right:0;top:0;height:clamp(48px,8vh,84px);background:repeating-linear-gradient(90deg,#6a0c12 0 30px,#9c1b24 44px,#6a0c12 60px);box-shadow:0 10px 24px rgb(0 0 0/.6);transition:opacity 500ms var(--eo)}
+.vel-top::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:repeating-linear-gradient(90deg,#d4a63c 0 3px,transparent 3px 7px)}
+.hero3d.cur3d .vel,.hero3d.cur3d .vel-top{opacity:0}
+/* the prompt in the middle, gone as soon as the cloth moves */
+.cur-ui .cur-c{position:absolute;left:50%;top:46%;translate:-50% -50%;display:grid;justify-items:center;gap:12px;text-align:center;opacity:clamp(0,calc(1 - var(--cp,1) * 5),1);transform:translateY(calc(var(--cp,1) * -30px))}
+.cur-ui .cur-k{position:static;translate:none;font-family:Caveat,cursive;font-weight:700;font-size:clamp(1.625rem,2.8vw,2.5rem);color:#ffd27a;text-shadow:0 2px 12px rgb(0 0 0/.6);animation:none;opacity:1}
+.cur-ui .cur-go{pointer-events:auto}
+.cur-ui .cur-s{display:flex;align-items:center;gap:10px;font-size:.875rem;color:rgb(255 232 196/.85);text-shadow:0 1px 6px rgb(0 0 0/.6)}
+.cur-mouse{position:relative;width:18px;height:28px;border:2px solid currentColor;border-radius:10px}
+.cur-mouse::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;translate:-50% 0;border-radius:2px;background:currentColor}
+@media (prefers-reduced-motion:no-preference){.cur-mouse::after{animation:wheel 1.6s ease-in-out infinite}}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}70%{opacity:0;transform:translateY(8px)}100%{opacity:0}}
+/* timecode, bottom left, like a camera monitor */
+.tc{position:absolute;left:var(--pad);bottom:clamp(18px,3vh,30px);display:flex;align-items:center;gap:12px;padding:6px 12px;border-radius:6px;background:rgb(0 0 0/.55);backdrop-filter:blur(6px);font-family:'Courier Prime','Courier New',monospace;font-size:.8125rem;letter-spacing:.08em;color:#ffd27a;text-transform:uppercase}
+.tc::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 8px #e5484d}
+@media (prefers-reduced-motion:no-preference){.tc::before{animation:rec 1s steps(1) infinite}}
+@keyframes rec{50%{opacity:.25}}
+.tc b{font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+/* the room's words come up as the curtain clears */
+.hero3d .hero5-t,.hero3d .hero-tk{opacity:clamp(0,calc((var(--cp,1) - .6) * 3),1);transform:translateY(calc((1 - clamp(0,calc((var(--cp,1) - .6) * 3),1)) * 26px))}
+.hero3d .hero-tk{translate:-50% 0}
+html.pin3d .deck .fan,html.pin3d .deck-note{opacity:0}
+@media (max-width:767.98px){.tc{top:12px;bottom:auto;left:12px;font-size:.6875rem}}
