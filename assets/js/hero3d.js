@@ -20,10 +20,11 @@ const sync = () => {
   if (nameOut) nameOut.textContent = st.name ? `, ${st.name}` : '';
   chalk(line);
   if (!joinAs) return;
-  joinAs.hidden = !st.name && !c;
+  /* the main button follows your pick: "Join as a poet", with the interest ticked on the form */
   const q = new URLSearchParams(); if (st.name) q.set('name', st.name); if (c) q.set('want', c.dataset.want.toLowerCase().replace(/\s+/g, '-'));
   joinAs.href = 'join/index.html' + (q.toString() ? '?' + q : '');
-  const b = joinAs.querySelector('b'); if (b) b.textContent = st.name || (c ? c.dataset.as : '');
+  joinAs.textContent = c ? 'Join as ' + c.dataset.as : 'Join the club';
+  joinAs.classList.toggle('picked', !!c);
 };
 picks.forEach(btn => btn.addEventListener('click', () => {
   const on = st.craft !== btn; st.craft = on ? btn : null;

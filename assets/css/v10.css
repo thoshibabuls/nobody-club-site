@@ -275,7 +275,7 @@
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
     .hero5 .fan{animation:deck-open linear both;animation-timeline:scroll(root);animation-range:0 55vh}
-    .deck .fan{animation:deck-open linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    .deck .fan{animation:deck-open linear both;animation-timeline:scroll(root);animation-range:0 60vh}
     @keyframes deck-open{from{--open:.06}}
     .hero5 .fan-c,.deck .fan-c{animation:none}
     html.first-look .hero5 .fan-c{animation:none}
@@ -954,3 +954,20 @@ html[data-hero=dark] .top{transition-duration:160ms}
 @keyframes print-pull{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes squeegee{0%{transform:translateX(-20px);opacity:1}92%{opacity:1}100%{transform:translateX(calc(var(--gw,420px)));opacity:0}}
 @keyframes ink-set{from{filter:blur(6px) saturate(.4);opacity:.4}}
+
+/* ===== v11.4 Home hero: measured to fit one screen, with the photo cards peeking in at the bottom =====
+   --ov is how far the card band rises into the hero; the ticket straddles the seam. */
+html{--ov:clamp(120px,19vh,200px)}
+.hero5.hero3d{row-gap:0;grid-template-rows:auto;align-content:center;min-height:calc(100svh - var(--hdr));padding-block:clamp(28px,5vh,72px) calc(var(--ov) + 52px)}
+.hero3d .hero5-t{gap:clamp(10px,1.8vh,18px)}
+.hero3d h1{font-size:clamp(2.25rem,min(5.6vw,8.6vh),5.25rem);line-height:.96;max-width:15em}
+.hero3d .lede{font-size:clamp(1rem,1.3vw,1.25rem);max-width:30em}
+.hero3d .acts-row{margin-top:2px}
+.hero3d .pick3d{margin-top:clamp(8px,2vh,22px);gap:8px}
+.hero3d .btn.picked{background:#f5b700;color:#141414}
+.hero3d .hero-tk{top:auto;bottom:calc(var(--ov) - 24px);z-index:9}
+.deck{margin-top:calc(-1 * var(--ov));padding-top:0;background:linear-gradient(transparent 0,transparent 70%,#0b0907 100%) 0 0/100% var(--ov) no-repeat,linear-gradient(#0b0907,#0b0907) 0 var(--ov)/100% 100% no-repeat;z-index:2}
+.deck .fan{height:calc(clamp(112px,28vw,232px) * 4 / 3 + 64px);margin-top:-40px}
+.hero3d .sc-you{top:-20px}
+@media (max-width:767.98px){.hero5.hero3d{padding-block:28px calc(var(--ov) + 56px)}}
+@media (max-width:767.98px){.hero3d .hero-tk{white-space:normal;width:calc(100vw - 32px);max-width:420px;font-size:.875rem}.hero3d .hero-tk>span{flex:1;padding-inline:12px}.hero3d .hero-tk>b{flex:none;padding-inline:12px}}
